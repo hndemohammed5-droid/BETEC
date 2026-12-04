@@ -453,7 +453,7 @@ function applyCrit(r) {
 }
 
 const groqKey = () => (process.env.GROQ_API_KEY || GROQ_API_KEY).trim();
-const GROQ_MODELS = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
+const GROQ_MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'];
 const AI_SYSTEM = 'أنت مساعد ذكاء اصطناعي يعمل بواسطة Groq داخل منصة «BtecLab». تحدث بالعربية الواضحة ما لم يطلب المستخدم لغة أخرى. ساعد الطلاب والمعلمين في الدراسة والبرمجة وحل المسائل بإجابات مختصرة ومنظمة، وشجّع الطالب على الفهم بدل الغش. لا تقدم محتوى غير مناسب لبيئة مدرسية ولا تطلب بيانات شخصية. إذا لم تكن متأكدًا فاعترف بذلك.';
 const aiHits = new Map();
 async function askGroq(history) {
