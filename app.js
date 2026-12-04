@@ -2646,6 +2646,107 @@ function vInit() {
 }
 
 initOpts();
+var ENGLISH = {
+    'وزارة التربية والتعليم': 'Ministry of Education', 'المملكة الأردنية الهاشمية': 'The Hashemite Kingdom of Jordan', 'منصة رسمية لتسهيل التواصل بين الطلاب والمعلمين ومتابعة الواجبات': 'An official platform to ease communication between students and teachers and follow assignments', 'منصة رسمية لتسهيل التواصل بين الطلاب والمعلمين ومتابعة الواجبات': 'An official platform to ease communication between students and teachers and follow assignments', 'إعادة تحميل الكابتشا': 'Reload CAPTCHA', 'جميع الحقوق محفوظة': 'All rights reserved', 'صنع من قبل': 'Made by', 'محمد نضال عبد الحليم الإبراهيم': 'Mohammed Nidal Abdul Halim Al-Ibrahim',
+    'تسجيل دخول الطالب': 'Student login', 'تسجيل دخول المعلم': 'Teacher login', 'أدخل رمز الطالب الخاص بك': 'Enter your student code', 'أدخل اسمك الكامل وكلمة المرور': 'Enter your full name and password', 'رمز الطالب': 'Student code', 'الاسم الكامل': 'Full name', 'كلمة المرور': 'Password', 'دخول': 'Login', 'هل أنت معلم سجل دخولك من هنا': 'Are you a teacher? Log in here', 'هل أنت طالب سجل دخولك من هنا': 'Are you a student? Log in here',
+    'واجبات الأساتذة': 'Teachers\' assignments', 'المحادثة': 'Chat', 'الغرفة الصوتية': 'Voice room', 'لوحة الإدارة': 'Admin panel', 'إدارة الطلاب': 'Manage students', 'معايير D': 'Criteria D', 'الحقوق': 'Credits', 'الإعدادات': 'Settings', 'المراجع': 'References',
+    'اختر الأستاذ': 'Choose a teacher', 'رجوع': 'Back', 'الواجبات': 'Assignments', 'التصويتات': 'Polls', 'أدمن': 'Admin', 'معلم': 'Teacher', 'طالب': 'Student', 'الإدارة': 'Administration',
+    'نشر واجب جديد': 'Post a new assignment', 'عنوان الواجب': 'Assignment title', 'اكتب التعليمات هنا': 'Write instructions here', 'إرفاق ملفات': 'Attach files', 'نشر': 'Publish', 'اكتب عنوانا': 'Enter a title', 'لا توجد واجبات بعد': 'No assignments yet', 'تنزيل': 'Download', 'حذف': 'Delete', 'حذف المنشور': 'Delete this post?', 'جار الرفع': 'Uploading', 'فشل الرفع': 'Upload failed',
+    'إنشاء تصويت جديد': 'Create a new poll', 'اكتب عنوان التصويت وخياراته (اثنان أو أكثر) وحدد المدة': 'Write the poll title, two or more options, and set the duration', 'عنوان التصويت': 'Poll title', 'مثال ما أنسب موعد للاختبار': 'Example: What is the best date for the exam?', 'الخيارات': 'Options', 'الخيار': 'Option', 'إضافة خيار': 'Add option', 'مدة التصويت': 'Poll duration', '10 دقائق': '10 minutes', '30 دقيقة': '30 minutes', 'ساعة واحدة': '1 hour', '6 ساعات': '6 hours', 'يوم واحد': '1 day', '3 أيام': '3 days', 'أسبوع': '1 week', 'نشر التصويت': 'Publish poll', 'لا توجد تصويتات بعد': 'No polls yet', 'حذف التصويت': 'Delete this poll?', 'تم نشر التصويت': 'Poll published',
+    'اكتب عنوان التصويت': 'Enter the poll title', 'أضف خيارين على الأقل': 'Add at least two options', 'حدد مدة التصويت': 'Set the poll duration', 'انتهى وقت التصويت': 'Voting has ended', 'خيار غير صالح': 'Invalid option',
+    'المحادثة العامة': 'General chat', 'اكتب رسالة': 'Type a message', 'إرسال': 'Send', 'متصل': 'online', 'انضمام للغرفة': 'Join room', 'مغادرة': 'Leave', 'كتم المايك': 'Mute microphone', 'كتم الصوت (لا تسمع أحدا)': 'Deafen (hear no one)', 'مشاركة الشاشة': 'Share screen', 'إعدادات الصوت': 'Voice settings', 'لا أحد في الغرفة': 'Nobody in the room', 'شاشتك': 'Your screen', 'تكبير': 'Fullscreen', 'اسمح باستخدام الميكروفون': 'Please allow microphone access',
+    'الميكروفون': 'Microphone', 'مكبر الصوت': 'Speaker', 'مستوى الميكروفون': 'Microphone level', 'مستوى صوت الجميع': 'Master volume', 'إلغاء الضوضاء': 'Noise suppression', 'إلغاء الصدى': 'Echo cancellation', 'ضبط مستوى الصوت تلقائيا': 'Auto gain control', 'تم': 'Done',
+    'الطلاب': 'Students', 'المعلمون': 'Teachers', 'المنشورات': 'Posts', 'إضافة طالب': 'Add a student', 'اكتب اسم الطالب فقط وسينشأ له رمز دخول تلقائيا': 'Type the student name only; a sign-in code is generated automatically', 'الاسم الكامل للطالب': 'Student full name', 'إنشاء رمز': 'Generate code', 'قائمة الطلاب': 'Students list', 'ابحث بالاسم': 'Search by name', 'الاسم': 'Name', 'أضافه': 'Added by', 'نسخ': 'Copy', 'نسخ الرمز': 'Copy code', 'رمز جديد': 'New code', 'لا يوجد طلاب بعد': 'No students yet',
+    'إضافة معلم': 'Add a teacher', 'يدخل المعلم باسمه الكامل وكلمة المرور التي تحددها له': 'The teacher signs in with their full name and the password you set', 'الاسم الكامل للمعلم': 'Teacher full name', 'كلمة المرور (6 أحرف على الأقل)': 'Password (at least 6 characters)', 'إضافة': 'Add', 'قائمة المعلمين': 'Teachers list', 'النوع': 'Type', 'تعيين كلمة مرور جديدة': 'Set a new password', 'تمت إضافة المعلم': 'Teacher added', 'تم إنشاء رمز جديد': 'New code created', 'إنشاء رمز جديد سيتوقف الرمز القديم': 'Create a new code? The old one will stop working', 'حذف الحساب': 'Delete this account?', 'تاريخ الإضافة': 'Date added', 'آخر دخول': 'Last sign-in', 'لم يدخل بعد': 'Never signed in', 'المساعد الذكي': 'AI assistant', 'سجل النشاط': 'Activity log', 'كل ما يحدث في الموقع': 'Everything that happens on the site', 'صيانة الموقع': 'Site maintenance', 'غير مفعلة': 'Not active', 'صيانة الغرف': 'Room maintenance', 'إغلاق غرفة مؤقتا': 'Close a room temporarily', 'إعادة التعيين': 'Reset', 'الشات والواجبات والتصويتات': 'Chat, assignments and polls', 'طلبات معايير D': 'Criteria D requests', 'لا توجد طلبات': 'No requests',
+    'هذه الغرفة تحت الصيانة': 'This room is under maintenance', 'سنعود قريبا': 'We will be back soon', 'الموقع تحت الصيانة': 'The site is under maintenance', 'الوقت المتوقع للعودة': 'Expected return time', 'العودة للصفحة الرئيسية': 'Back to home page', 'الموقع ما زال تحت الصيانة': 'The site is still under maintenance', 'مختبر بيتك للأداء والتميز': 'BtecLab for Performance and Excellence', 'أدوات الإدارة': 'Admin tools', 'حذف الملف': 'Remove file', 'عرض': 'View', 'حفظ باسم': 'Save as', 'صيانة': 'Maintenance',
+    'قرأت سياسة الخصوصية وشروط الاستخدام وأوافق عليهما': 'I have read and agree to the Privacy Policy and Terms of Use', 'سياسة الخصوصية': 'Privacy Policy', 'شروط الاستخدام': 'Terms of Use', 'سياسة الكوكيز': 'Cookie Policy', 'الكوكيز': 'Cookies', 'موافق': 'Accept', 'يجب الموافقة على سياسة الخصوصية وشروط الاستخدام': 'You must agree to the Privacy Policy and Terms of Use',
+    'يستخدم الموقع كوكيز أساسيا لتسجيل الدخول وتخزينا محليا لحفظ إعداداتك ولا نستخدم كوكيز إعلانية': 'The site uses an essential cookie for sign-in and local storage for your settings, and no advertising cookies',
+    'معدلة': 'edited', 'تعديل': 'Edit', 'طلب تعديل': 'Request edit', 'إنهاء التعديل': 'Finish editing', 'إضافة نقطة': 'Add item', 'إرسال الطلب للأدمن': 'Send request to admin', 'حذف هذه الرسالة': 'Delete this message?', 'اختصارات لوحة المفاتيح': 'Keyboard shortcuts', 'تحديد': 'Set', 'اضغط الاختصار': 'Press the shortcut',
+    'الحقوق والسياسات': 'Credits and policies', 'فتح': 'Open', 'محادثة جديدة': 'New chat', 'مساعد Groq الذكي': 'Groq AI assistant', 'يعمل بنموذج Llama عبر Groq': 'Runs a Llama model via Groq', 'قد يخطئ المساعد تحقق من المعلومات المهمة': 'The assistant can make mistakes, verify important information', 'إغلاق': 'Close', 'اسأل مساعد Groq': 'Ask the Groq assistant', 'مساعد Groq': 'Groq assistant', 'جار التفكير': 'Thinking', 'مرحبا أنا مساعد Groq الذكي كيف أساعدك': 'Hello, I am the Groq AI assistant, how can I help',
+    'مفعل': 'Active', 'غير مفعل': 'Not active',
+    'كل الأحداث': 'All events', 'الدخول والخروج': 'Sign-ins and sign-outs', 'الشات والملفات': 'Chat and files', 'الغرفة الصوتية': 'Voice room', 'الواجبات والتصويتات': 'Assignments and polls', 'الحسابات': 'Accounts', 'الإدارة': 'Administration', 'ابحث بالاسم أو النص': 'Search by name or text', 'تحديث': 'Refresh', 'لا توجد سجلات': 'No records',
+    'تفعيل الصيانة': 'Start maintenance', 'إيقاف الصيانة': 'Stop maintenance', 'الرسالة التوضيحية للمستخدمين': 'Explanation message for users', 'مدة الصيانة': 'Maintenance duration', 'تم تفعيل الصيانة': 'Maintenance started', 'تم إيقاف الصيانة': 'Maintenance stopped', 'تم تفعيل صيانة الغرفة': 'Room maintenance on', 'تم إيقاف صيانة الغرفة': 'Room maintenance off',
+    'مسح': 'Clear', 'قبول': 'Approve', 'رفض': 'Reject', 'بانتظار الموافقة': 'Pending', 'مقبول': 'Approved', 'مرفوض': 'Rejected', 'هذا الإجراء لا يمكن التراجع عنه متأكد': 'This cannot be undone, are you sure?', 'حدد عدد الرسائل': 'Enter the number of messages', 'لم يتم العثور على الشخص': 'Person not found', 'تم حذف الرسائل': 'Messages deleted',
+    'تم إرسال الطلب للأدمن بانتظار الموافقة': 'Request sent to the admin for approval', 'تم التعديل': 'Edited', 'حذف النقطة': 'Delete item', 'تعديل النقطة': 'Edit item', 'النص': 'Text', 'تنفيذ': 'Run', 'حذف عدد من الرسائل (للأدمن فقط)': 'Delete a number of messages (admin only)', 'عدد الرسائل': 'Number of messages', 'الشخص (اختياري)': 'Person (optional)', 'كل الأشخاص': 'Everyone', 'رسالة صوتية': 'Voice message', 'إلغاء': 'Cancel', 'تعذر تشغيل الميكروفون': 'Could not access the microphone', 'المتصفح لا يدعم التسجيل': 'This browser does not support recording', 'إرفاق صورة أو فيديو': 'Attach a photo or video', 'نوع الملف غير مسموح': 'File type not allowed', 'الملف كبير جدا (الحد 100MB)': 'File too large (max 100MB)', 'كلمة المرور الجديدة (6 أحرف على الأقل)': 'New password (at least 6 characters)', 'تم تغيير كلمة المرور': 'Password changed',
+    'تغيير الصورة': 'Change picture', 'إزالة الصورة': 'Remove picture', 'حفظ': 'Save', 'التفضيلات': 'Preferences', 'اللغة': 'Language', 'المظهر': 'Appearance', 'أبيض': 'Light', 'أسود': 'Dark', 'تلقائي': 'Auto', 'حجم الخط': 'Font size', 'صغير': 'Small', 'متوسط': 'Medium', 'كبير': 'Large', 'المؤثرات الصوتية': 'Sound effects', 'تسجيل الخروج': 'Log out', 'تم النسخ': 'Copied', 'تم حفظ الصورة': 'Picture saved', 'تمت إزالة الصورة': 'Picture removed',
+    'أدخل الاسم الكامل': 'Enter the full name', 'كلمة المرور 6 أحرف على الأقل': 'Password must be at least 6 characters', 'هذا الاسم مسجل مسبقا': 'This name is already registered', 'غير مسموح': 'Not allowed', 'لا يمكن حذف الأدمن': 'The admin cannot be deleted', 'صورة غير صالحة': 'Invalid image', 'غير موجود': 'Not found',
+    'رمز الطالب غير صحيح': 'Incorrect student code', 'الاسم أو كلمة المرور غير صحيحة': 'Incorrect name or password', 'محاولات كثيرة انتظر 10 دقائق': 'Too many attempts, wait 10 minutes', 'فشل التحقق أعد المحاولة': 'Verification failed, try again', 'تعذر ال بخدمة التحقق': 'Could not reach the verification service', 'تعذر تحميل الكابتشا (تحقق من الإنترنت)': 'Could not load the CAPTCHA (check your internet)', 'الملف كبير جدا (الحد 300MB)': 'File too large (max 300MB)', 'خطأ في ال': 'Connection error', 'خطأ في الخادم': 'Server error',
+    'معايير علامة D (Distinction)': 'Criteria for grade D (Distinction)', 'رسمي': 'Official', 'إرشاد': 'Guidance', 'رابط': 'Link', 'المراجع': 'References',
+    'المكتبة': 'Library', 'ابحث باسم الكتاب': 'Search by book title', 'الكل': 'All', 'مكتبة كفرنجه': 'Kafranjah library', 'بوابة التميز': 'Excellence portal', 'لا توجد نتائج': 'No results', 'كتب ومراجع تكنولوجيا المعلومات والبرمجة وبيتك، الروابط تفتح الموقع الأصلي': 'IT, programming and BTEC books and references. Links open the original site'
+};
+function translate(t) {
+    if (LANG !== 'en') {
+        return t;
+    }
+    var m = t.match(/^([^\u0600-\u06FFA-Za-z0-9]*)([\s\S]*?)(\s*)$/);
+    if (!m || !m[2]) {
+        return t;
+    }
+    var c = m[2];
+    var r = ENGLISH[c];
+    var x;
+    if (r == null) {
+        if (x = c.match(/^(\d+) متصل$/)) {
+            r = x[1] + ' online';
+        }
+        else if (x = c.match(/^جهاز (\d+)$/)) {
+            r = 'Device ' + x[1];
+        }
+        else if (x = c.match(/^شاشة (.*)$/)) {
+            r = 'Screen: ' + x[1];
+        }
+        else if (x = c.match(/^(.*) — رمز الطالب$/)) {
+            r = x[1] + ' — Student code';
+        }
+    }
+    return r == null ? t : m[1] + r + m[3];
+}
+
+function translateNode(n) {
+    if (n.nodeType === 3) {
+        var p = n.parentNode;
+        if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) {
+            return;
+        }
+        var v = translate(n.nodeValue);
+        if (v !== n.nodeValue) {
+            n.nodeValue = v;
+        }
+    }
+    else if (n.nodeType === 1) {
+        if (n.classList && (n.classList.contains('txt') || n.classList.contains('mt') || n.classList.contains('dc') || n.id === 'v5')) {
+            return;
+        }
+        ['placeholder', 'title'].forEach(function (a) {
+            if (n.hasAttribute && n.hasAttribute(a)) {
+                var v = translate(n.getAttribute(a));
+                if (v !== n.getAttribute(a)) {
+                    n.setAttribute(a, v);
+                }
+            }
+        });
+        for (var c = n.firstChild; c; c = c.nextSibling) {
+            translateNode(c);
+        }
+    }
+}
+
+document.querySelectorAll('i[data-i]').forEach(function (e) {
+    e.outerHTML = icon(e.dataset.i, +e.dataset.s || 18);
+});
+if (LANG === 'en') {
+    document.title = 'BtecLab';
+    translateNode(document.body);
+    new MutationObserver(function (ms) {
+        ms.forEach(function (m) {
+            m.addedNodes.forEach(translateNode);
+            if (m.type === 'characterData') {
+                translateNode(m.target);
+            }
+        });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+}
+
 var LIBA = 'https://www.btec-school-library.com/books/view/';
 var LIBB = 'https://btec-jo-support.com/library/unit/2d74757680f15d40e98cd1884344f90379380692a210119afb91c4a1dea6a701:';
 var LIBBQ = '?grade=10&major=%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7+%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA';
@@ -2806,106 +2907,5 @@ segTabs('lbt', function (v) {
     renderLib();
 });
 renderLib();
-var ENGLISH = {
-    'وزارة التربية والتعليم': 'Ministry of Education', 'المملكة الأردنية الهاشمية': 'The Hashemite Kingdom of Jordan', 'منصة رسمية لتسهيل التواصل بين الطلاب والمعلمين ومتابعة الواجبات': 'An official platform to ease communication between students and teachers and follow assignments', 'منصة رسمية لتسهيل التواصل بين الطلاب والمعلمين ومتابعة الواجبات': 'An official platform to ease communication between students and teachers and follow assignments', 'إعادة تحميل الكابتشا': 'Reload CAPTCHA', 'جميع الحقوق محفوظة': 'All rights reserved', 'صنع من قبل': 'Made by', 'محمد نضال عبد الحليم الإبراهيم': 'Mohammed Nidal Abdul Halim Al-Ibrahim',
-    'تسجيل دخول الطالب': 'Student login', 'تسجيل دخول المعلم': 'Teacher login', 'أدخل رمز الطالب الخاص بك': 'Enter your student code', 'أدخل اسمك الكامل وكلمة المرور': 'Enter your full name and password', 'رمز الطالب': 'Student code', 'الاسم الكامل': 'Full name', 'كلمة المرور': 'Password', 'دخول': 'Login', 'هل أنت معلم سجل دخولك من هنا': 'Are you a teacher? Log in here', 'هل أنت طالب سجل دخولك من هنا': 'Are you a student? Log in here',
-    'واجبات الأساتذة': 'Teachers\' assignments', 'المحادثة': 'Chat', 'الغرفة الصوتية': 'Voice room', 'لوحة الإدارة': 'Admin panel', 'إدارة الطلاب': 'Manage students', 'معايير D': 'Criteria D', 'الحقوق': 'Credits', 'الإعدادات': 'Settings', 'المراجع': 'References',
-    'اختر الأستاذ': 'Choose a teacher', 'رجوع': 'Back', 'الواجبات': 'Assignments', 'التصويتات': 'Polls', 'أدمن': 'Admin', 'معلم': 'Teacher', 'طالب': 'Student', 'الإدارة': 'Administration',
-    'نشر واجب جديد': 'Post a new assignment', 'عنوان الواجب': 'Assignment title', 'اكتب التعليمات هنا': 'Write instructions here', 'إرفاق ملفات': 'Attach files', 'نشر': 'Publish', 'اكتب عنوانا': 'Enter a title', 'لا توجد واجبات بعد': 'No assignments yet', 'تنزيل': 'Download', 'حذف': 'Delete', 'حذف المنشور': 'Delete this post?', 'جار الرفع': 'Uploading', 'فشل الرفع': 'Upload failed',
-    'إنشاء تصويت جديد': 'Create a new poll', 'اكتب عنوان التصويت وخياراته (اثنان أو أكثر) وحدد المدة': 'Write the poll title, two or more options, and set the duration', 'عنوان التصويت': 'Poll title', 'مثال ما أنسب موعد للاختبار': 'Example: What is the best date for the exam?', 'الخيارات': 'Options', 'الخيار': 'Option', 'إضافة خيار': 'Add option', 'مدة التصويت': 'Poll duration', '10 دقائق': '10 minutes', '30 دقيقة': '30 minutes', 'ساعة واحدة': '1 hour', '6 ساعات': '6 hours', 'يوم واحد': '1 day', '3 أيام': '3 days', 'أسبوع': '1 week', 'نشر التصويت': 'Publish poll', 'لا توجد تصويتات بعد': 'No polls yet', 'حذف التصويت': 'Delete this poll?', 'تم نشر التصويت': 'Poll published',
-    'اكتب عنوان التصويت': 'Enter the poll title', 'أضف خيارين على الأقل': 'Add at least two options', 'حدد مدة التصويت': 'Set the poll duration', 'انتهى وقت التصويت': 'Voting has ended', 'خيار غير صالح': 'Invalid option',
-    'المحادثة العامة': 'General chat', 'اكتب رسالة': 'Type a message', 'إرسال': 'Send', 'متصل': 'online', 'انضمام للغرفة': 'Join room', 'مغادرة': 'Leave', 'كتم المايك': 'Mute microphone', 'كتم الصوت (لا تسمع أحدا)': 'Deafen (hear no one)', 'مشاركة الشاشة': 'Share screen', 'إعدادات الصوت': 'Voice settings', 'لا أحد في الغرفة': 'Nobody in the room', 'شاشتك': 'Your screen', 'تكبير': 'Fullscreen', 'اسمح باستخدام الميكروفون': 'Please allow microphone access',
-    'الميكروفون': 'Microphone', 'مكبر الصوت': 'Speaker', 'مستوى الميكروفون': 'Microphone level', 'مستوى صوت الجميع': 'Master volume', 'إلغاء الضوضاء': 'Noise suppression', 'إلغاء الصدى': 'Echo cancellation', 'ضبط مستوى الصوت تلقائيا': 'Auto gain control', 'تم': 'Done',
-    'الطلاب': 'Students', 'المعلمون': 'Teachers', 'المنشورات': 'Posts', 'إضافة طالب': 'Add a student', 'اكتب اسم الطالب فقط وسينشأ له رمز دخول تلقائيا': 'Type the student name only; a sign-in code is generated automatically', 'الاسم الكامل للطالب': 'Student full name', 'إنشاء رمز': 'Generate code', 'قائمة الطلاب': 'Students list', 'ابحث بالاسم': 'Search by name', 'الاسم': 'Name', 'أضافه': 'Added by', 'نسخ': 'Copy', 'نسخ الرمز': 'Copy code', 'رمز جديد': 'New code', 'لا يوجد طلاب بعد': 'No students yet',
-    'إضافة معلم': 'Add a teacher', 'يدخل المعلم باسمه الكامل وكلمة المرور التي تحددها له': 'The teacher signs in with their full name and the password you set', 'الاسم الكامل للمعلم': 'Teacher full name', 'كلمة المرور (6 أحرف على الأقل)': 'Password (at least 6 characters)', 'إضافة': 'Add', 'قائمة المعلمين': 'Teachers list', 'النوع': 'Type', 'تعيين كلمة مرور جديدة': 'Set a new password', 'تمت إضافة المعلم': 'Teacher added', 'تم إنشاء رمز جديد': 'New code created', 'إنشاء رمز جديد سيتوقف الرمز القديم': 'Create a new code? The old one will stop working', 'حذف الحساب': 'Delete this account?', 'تاريخ الإضافة': 'Date added', 'آخر دخول': 'Last sign-in', 'لم يدخل بعد': 'Never signed in', 'المساعد الذكي': 'AI assistant', 'سجل النشاط': 'Activity log', 'كل ما يحدث في الموقع': 'Everything that happens on the site', 'صيانة الموقع': 'Site maintenance', 'غير مفعلة': 'Not active', 'صيانة الغرف': 'Room maintenance', 'إغلاق غرفة مؤقتا': 'Close a room temporarily', 'إعادة التعيين': 'Reset', 'الشات والواجبات والتصويتات': 'Chat, assignments and polls', 'طلبات معايير D': 'Criteria D requests', 'لا توجد طلبات': 'No requests',
-    'هذه الغرفة تحت الصيانة': 'This room is under maintenance', 'سنعود قريبا': 'We will be back soon', 'الموقع تحت الصيانة': 'The site is under maintenance', 'الوقت المتوقع للعودة': 'Expected return time', 'العودة للصفحة الرئيسية': 'Back to home page', 'الموقع ما زال تحت الصيانة': 'The site is still under maintenance', 'مختبر بيتك للأداء والتميز': 'BtecLab for Performance and Excellence', 'أدوات الإدارة': 'Admin tools', 'حذف الملف': 'Remove file', 'عرض': 'View', 'حفظ باسم': 'Save as', 'صيانة': 'Maintenance',
-    'قرأت سياسة الخصوصية وشروط الاستخدام وأوافق عليهما': 'I have read and agree to the Privacy Policy and Terms of Use', 'سياسة الخصوصية': 'Privacy Policy', 'شروط الاستخدام': 'Terms of Use', 'سياسة الكوكيز': 'Cookie Policy', 'الكوكيز': 'Cookies', 'موافق': 'Accept', 'يجب الموافقة على سياسة الخصوصية وشروط الاستخدام': 'You must agree to the Privacy Policy and Terms of Use',
-    'يستخدم الموقع كوكيز أساسيا لتسجيل الدخول وتخزينا محليا لحفظ إعداداتك ولا نستخدم كوكيز إعلانية': 'The site uses an essential cookie for sign-in and local storage for your settings, and no advertising cookies',
-    'معدلة': 'edited', 'تعديل': 'Edit', 'طلب تعديل': 'Request edit', 'إنهاء التعديل': 'Finish editing', 'إضافة نقطة': 'Add item', 'إرسال الطلب للأدمن': 'Send request to admin', 'حذف هذه الرسالة': 'Delete this message?', 'اختصارات لوحة المفاتيح': 'Keyboard shortcuts', 'تحديد': 'Set', 'اضغط الاختصار': 'Press the shortcut',
-    'الحقوق والسياسات': 'Credits and policies', 'فتح': 'Open', 'محادثة جديدة': 'New chat', 'مساعد Groq الذكي': 'Groq AI assistant', 'يعمل بنموذج Llama عبر Groq': 'Runs a Llama model via Groq', 'قد يخطئ المساعد تحقق من المعلومات المهمة': 'The assistant can make mistakes, verify important information', 'إغلاق': 'Close', 'اسأل مساعد Groq': 'Ask the Groq assistant', 'مساعد Groq': 'Groq assistant', 'جار التفكير': 'Thinking', 'مرحبا أنا مساعد Groq الذكي كيف أساعدك': 'Hello, I am the Groq AI assistant, how can I help',
-    'مفعل': 'Active', 'غير مفعل': 'Not active',
-    'كل الأحداث': 'All events', 'الدخول والخروج': 'Sign-ins and sign-outs', 'الشات والملفات': 'Chat and files', 'الغرفة الصوتية': 'Voice room', 'الواجبات والتصويتات': 'Assignments and polls', 'الحسابات': 'Accounts', 'الإدارة': 'Administration', 'ابحث بالاسم أو النص': 'Search by name or text', 'تحديث': 'Refresh', 'لا توجد سجلات': 'No records',
-    'تفعيل الصيانة': 'Start maintenance', 'إيقاف الصيانة': 'Stop maintenance', 'الرسالة التوضيحية للمستخدمين': 'Explanation message for users', 'مدة الصيانة': 'Maintenance duration', 'تم تفعيل الصيانة': 'Maintenance started', 'تم إيقاف الصيانة': 'Maintenance stopped', 'تم تفعيل صيانة الغرفة': 'Room maintenance on', 'تم إيقاف صيانة الغرفة': 'Room maintenance off',
-    'مسح': 'Clear', 'قبول': 'Approve', 'رفض': 'Reject', 'بانتظار الموافقة': 'Pending', 'مقبول': 'Approved', 'مرفوض': 'Rejected', 'هذا الإجراء لا يمكن التراجع عنه متأكد': 'This cannot be undone, are you sure?', 'حدد عدد الرسائل': 'Enter the number of messages', 'لم يتم العثور على الشخص': 'Person not found', 'تم حذف الرسائل': 'Messages deleted',
-    'تم إرسال الطلب للأدمن بانتظار الموافقة': 'Request sent to the admin for approval', 'تم التعديل': 'Edited', 'حذف النقطة': 'Delete item', 'تعديل النقطة': 'Edit item', 'النص': 'Text', 'تنفيذ': 'Run', 'حذف عدد من الرسائل (للأدمن فقط)': 'Delete a number of messages (admin only)', 'عدد الرسائل': 'Number of messages', 'الشخص (اختياري)': 'Person (optional)', 'كل الأشخاص': 'Everyone', 'رسالة صوتية': 'Voice message', 'إلغاء': 'Cancel', 'تعذر تشغيل الميكروفون': 'Could not access the microphone', 'المتصفح لا يدعم التسجيل': 'This browser does not support recording', 'إرفاق صورة أو فيديو': 'Attach a photo or video', 'نوع الملف غير مسموح': 'File type not allowed', 'الملف كبير جدا (الحد 100MB)': 'File too large (max 100MB)', 'كلمة المرور الجديدة (6 أحرف على الأقل)': 'New password (at least 6 characters)', 'تم تغيير كلمة المرور': 'Password changed',
-    'تغيير الصورة': 'Change picture', 'إزالة الصورة': 'Remove picture', 'حفظ': 'Save', 'التفضيلات': 'Preferences', 'اللغة': 'Language', 'المظهر': 'Appearance', 'أبيض': 'Light', 'أسود': 'Dark', 'تلقائي': 'Auto', 'حجم الخط': 'Font size', 'صغير': 'Small', 'متوسط': 'Medium', 'كبير': 'Large', 'المؤثرات الصوتية': 'Sound effects', 'تسجيل الخروج': 'Log out', 'تم النسخ': 'Copied', 'تم حفظ الصورة': 'Picture saved', 'تمت إزالة الصورة': 'Picture removed',
-    'أدخل الاسم الكامل': 'Enter the full name', 'كلمة المرور 6 أحرف على الأقل': 'Password must be at least 6 characters', 'هذا الاسم مسجل مسبقا': 'This name is already registered', 'غير مسموح': 'Not allowed', 'لا يمكن حذف الأدمن': 'The admin cannot be deleted', 'صورة غير صالحة': 'Invalid image', 'غير موجود': 'Not found',
-    'رمز الطالب غير صحيح': 'Incorrect student code', 'الاسم أو كلمة المرور غير صحيحة': 'Incorrect name or password', 'محاولات كثيرة انتظر 10 دقائق': 'Too many attempts, wait 10 minutes', 'فشل التحقق أعد المحاولة': 'Verification failed, try again', 'تعذر ال بخدمة التحقق': 'Could not reach the verification service', 'تعذر تحميل الكابتشا (تحقق من الإنترنت)': 'Could not load the CAPTCHA (check your internet)', 'الملف كبير جدا (الحد 300MB)': 'File too large (max 300MB)', 'خطأ في ال': 'Connection error', 'خطأ في الخادم': 'Server error',
-    'معايير علامة D (Distinction)': 'Criteria for grade D (Distinction)', 'رسمي': 'Official', 'إرشاد': 'Guidance', 'رابط': 'Link', 'المراجع': 'References',
-    'المكتبة': 'Library', 'ابحث باسم الكتاب': 'Search by book title', 'الكل': 'All', 'مكتبة كفرنجه': 'Kafranjah library', 'بوابة التميز': 'Excellence portal', 'لا توجد نتائج': 'No results', 'كتب ومراجع تكنولوجيا المعلومات والبرمجة وبيتك، الروابط تفتح الموقع الأصلي': 'IT, programming and BTEC books and references. Links open the original site'
-};
-function translate(t) {
-    if (LANG !== 'en') {
-        return t;
-    }
-    var m = t.match(/^([^\u0600-\u06FFA-Za-z0-9]*)([\s\S]*?)(\s*)$/);
-    if (!m || !m[2]) {
-        return t;
-    }
-    var c = m[2];
-    var r = ENGLISH[c];
-    var x;
-    if (r == null) {
-        if (x = c.match(/^(\d+) متصل$/)) {
-            r = x[1] + ' online';
-        }
-        else if (x = c.match(/^جهاز (\d+)$/)) {
-            r = 'Device ' + x[1];
-        }
-        else if (x = c.match(/^شاشة (.*)$/)) {
-            r = 'Screen: ' + x[1];
-        }
-        else if (x = c.match(/^(.*) — رمز الطالب$/)) {
-            r = x[1] + ' — Student code';
-        }
-    }
-    return r == null ? t : m[1] + r + m[3];
-}
-
-function translateNode(n) {
-    if (n.nodeType === 3) {
-        var p = n.parentNode;
-        if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) {
-            return;
-        }
-        var v = translate(n.nodeValue);
-        if (v !== n.nodeValue) {
-            n.nodeValue = v;
-        }
-    }
-    else if (n.nodeType === 1) {
-        if (n.classList && (n.classList.contains('txt') || n.classList.contains('mt') || n.classList.contains('dc') || n.id === 'v5')) {
-            return;
-        }
-        ['placeholder', 'title'].forEach(function (a) {
-            if (n.hasAttribute && n.hasAttribute(a)) {
-                var v = translate(n.getAttribute(a));
-                if (v !== n.getAttribute(a)) {
-                    n.setAttribute(a, v);
-                }
-            }
-        });
-        for (var c = n.firstChild; c; c = c.nextSibling) {
-            translateNode(c);
-        }
-    }
-}
-
-document.querySelectorAll('i[data-i]').forEach(function (e) {
-    e.outerHTML = icon(e.dataset.i, +e.dataset.s || 18);
-});
-if (LANG === 'en') {
-    document.title = 'BtecLab';
-    translateNode(document.body);
-    new MutationObserver(function (ms) {
-        ms.forEach(function (m) {
-            m.addedNodes.forEach(translateNode);
-            if (m.type === 'characterData') {
-                translateNode(m.target);
-            }
-        });
-    }).observe(document.body, { childList: true, subtree: true, characterData: true });
-}
-
 loadCap();
 boot();
