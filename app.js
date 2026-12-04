@@ -989,7 +989,7 @@ function msgEl(m) {
     if (mine || me.role === 'admin') {
         acts = '<span class="macts">' + (mine && m.text ? '<button class="ib" type="button" title="تعديل" onclick="editMsg(\'' + m.id + '\')">' + icon('pencil', 14) + '</button>' : '') + '<button class="ib d" type="button" title="حذف" onclick="delMsg(\'' + m.id + '\')">' + icon('trash', 14) + '</button></span>';
     }
-    d.innerHTML = (mine ? '' : '<div class="mh">' + avatarHtml(m.byId, 26) + '<b class="nmc">' + escapeHtml(m.by) + '</b><span class="tag">' + ROLE_NAMES[m.role] + '</span></div>') + (m.files || []).map(chatMedia).join('') + (m.text ? '<div class="mt" data-raw="' + escapeHtml(m.text) + '">' + linkify(m.text) + '</div>' : '') +
+    d.innerHTML = ('<div class="mh">' + avatarHtml(m.byId, 26) + '<b class="nmc">' + escapeHtml(m.by) + '</b><span class="tag">' + ROLE_NAMES[m.role] + '</span></div>') + (m.files || []).map(chatMedia).join('') + (m.text ? '<div class="mt" data-raw="' + escapeHtml(m.text) + '">' + linkify(m.text) + '</div>' : '') +
         '<div class="mf"><small class="tm">' + new Date(m.at).toLocaleTimeString(LANG === 'en' ? 'en-GB' : 'ar-JO', { hour: '2-digit', minute: '2-digit' }) + (m.edited ? ' · معدلة' : '') + '</small>' + acts + '</div>';
     return d;
 }
@@ -2646,6 +2646,166 @@ function vInit() {
 }
 
 initOpts();
+var LIBA = 'https://www.btec-school-library.com/books/view/';
+var LIBB = 'https://btec-jo-support.com/library/unit/2d74757680f15d40e98cd1884344f90379380692a210119afb91c4a1dea6a701:';
+var LIBBQ = '?grade=10&major=%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7+%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA';
+var LIB = [
+    ["a", "Level 2 · U1 Using Technology", "التكنولوجيا الحديثة", 65],
+    ["a", "Level 2 · U1 Using Technology", "Social Media Marketing", 63],
+    ["a", "Level 2 · U1 Using Technology", "استخدام تكنولوجيا لخدمة لذوي احتياجات الخاصة", 68],
+    ["a", "Level 2 · U1 Using Technology", "Information Technology", 60],
+    ["a", "Level 2 · U1 Using Technology", "{مادة أتمتة العمليات التكنولوجية} Technology Processes Automation", 58],
+    ["a", "Level 2 · U2 Modeling", "MICROSOFT EXCEL 2013", 67],
+    ["a", "Level 2 · U2 Modeling", "MICROSOFT EXCEL 2007", 66],
+    ["a", "Level 2 · U2 Modeling", "office 2013", 64],
+    ["a", "Level 2 · U2 Modeling", "الماكرو في الاكسل", 61],
+    ["a", "Level 2 · U2 Modeling", "Advanced Excel Tutorial", 59],
+    ["a", "Level 2 · U2 Modeling", "Advanced Excel Functions", 57],
+    ["a", "Level 2 · U2 Modeling", "Excel 2010", 62],
+    ["a", "Level 2 · U4 Networking", "Networking for Dummies", 70],
+    ["a", "Level 2 · U4 Networking", "الشبكات اللاسلكية", 75],
+    ["a", "Level 2 · U4 Networking", "شبكـــــات ( 1 ) LAN", 78],
+    ["a", "Level 2 · U4 Networking", "الشَبَكــات", 79],
+    ["a", "Level 2 · U4 Networking", "دعم الفني", 81],
+    ["a", "Level 2 · U4 Networking", "شبكات المعلومات", 72],
+    ["a", "Level 2 · U5 Python", "The Python Book_ The ultimate guide to coding with Python", 69],
+    ["a", "Level 2 · U5 Python", "Beginning Programming for Dummies", 71],
+    ["a", "Level 2 · U5 Python", "بايثون", 73],
+    ["a", "Level 2 · U6 Design", "Digital Colour in Graphic Design", 76],
+    ["a", "Level 2 · U6 Design", "Drawing Cartoons & Comics for Dummies", 77],
+    ["a", "Level 2 · U6 Design", "التصميم في الطبيعة", 80],
+    ["a", "Level 2 · U6 Design", "تعليم التصميم بالفوتوشوب", 82],
+    ["a", "Level 2 · U6 Design", "Mastering Photoshop for Web Design", 83],
+    ["a", "Level 2 · U7 Web Programming", "WordPress Web Design For Dummies", 84],
+    ["a", "Level 2 · U7 Web Programming", "Building a Website for Dummies", 85],
+    ["a", "Level 2 · U7 Web Programming", "Web Design with HTML and CSS", 87],
+    ["a", "Level 2 · U7 Web Programming", "Introduction to Website Design and Development", 88],
+    ["a", "Level 2 · U7 Web Programming", "Web Animation using JavaScript_ Develop & Design", 90],
+    ["a", "Level 2 · U7 Web Programming", "html & css", 91],
+    ["a", "Level 2 · U8 Android", "الاندرويد استوديو بالعربي", 89],
+    ["a", "Level 2 · U8 Android", "Android Programming Tutorials", 86],
+    ["a", "Level 2 · U8 Android", "تعليمات الاساسيات الاندرويد استديو بالعربي باستخدام منصة Android Studio", 92],
+    ["a", "Level 2 · U8 Android", "Android Tutorial - Tutorials Point", 95],
+    ["a", "Level 2 · U8 Android", "تطوير تطبيقات اندرويد", 97],
+    ["a", "Level 2 · U9 Games", "Build your own 2D Game Engine and Create Great Web Games_ Using HTML5, JavaScript, and WebGL", 93],
+    ["a", "Level 2 · U9 Games", "Game Engine Architecture", 94],
+    ["a", "Level 2 · U9 Games", "تحديد Vertexes في Transformed", 98],
+    ["a", "Level 2 · U9 Games", "3D Game Programming", 99],
+    ["a", "Level 2 · U9 Games", "كتاب تعلم برمجة الألعاب باستخدام محرك الألعاب Unity 3D", 96],
+    ["a", "Level 2 · Grade 10 · Units 1 and 2", "Units 1 and 2", 324],
+    ["a", "Level 3 · U1 Technology Systems", "Information Technology", 100],
+    ["a", "Level 3 · U1 Technology Systems", "مادة أتمتة العمليات التكنولوجية", 101],
+    ["a", "Level 3 · U1 Technology Systems", "استخدام تكنولوجيا المعلومات لذوي الاحتياجات الخاصة", 104],
+    ["a", "Level 3 · U1 Technology Systems", "Social Media Marketing", 106],
+    ["a", "Level 3 · U1 Technology Systems", "التكنولوجيا الحديثة", 108],
+    ["a", "Level 3 · U4 Programming", "Beginning Programming for Dummies", 103],
+    ["a", "Level 3 · U4 Programming", "بايثون", 105],
+    ["a", "Level 3 · U4 Programming", "The Python Book_ The ultimate guide to coding with Python", 107],
+    ["a", "Level 3 · U6 Web Programming", "Introduction to Website Design and Development", 109],
+    ["a", "Level 3 · U6 Web Programming", "Building a Website for Dummies", 110],
+    ["a", "Level 3 · U6 Web Programming", "Web Animation using JavaScript_ Develop & Design", 113],
+    ["a", "Level 3 · U6 Web Programming", "HTML&CSS", 114],
+    ["a", "Level 3 · U6 Web Programming", "WordPress Web Design For Dummies", 116],
+    ["a", "Level 3 · U6 Web Programming", "Web Design with HTML and CSS", 118],
+    ["a", "Level 3 · U7 Mobile Application", "الاندرويد استوديو بالعربي", 111],
+    ["a", "Level 3 · U7 Mobile Application", "Android Programming Tutorials", 112],
+    ["a", "Level 3 · U7 Mobile Application", "تعليم اساسيات الاندريود بالعربي", 115],
+    ["a", "Level 3 · U7 Mobile Application", "تطوير تطبيقات اندرويد", 117],
+    ["a", "Level 3 · U7 Mobile Application", "Download Android Tutorial", 119],
+    ["a", "Level 3 · U8 Games", "Build your own 2D Game Engine and Create Great Web Games_ Using HTML5, JavaScript, and WebGL", 122],
+    ["a", "Level 3 · U8 Games", "Game Engine Architecture", 123],
+    ["a", "Level 3 · U8 Games", "تحديد ال Vertexes في Transformed", 124],
+    ["a", "Level 3 · U8 Games", "3D Game Programming", 126],
+    ["a", "Level 3 · U8 Games", "كتاب تعلم برمجة الألعاب باستخدام محرك الألعاب Unity 3D", 120],
+    ["a", "Level 3 · U9 Project Management", "تقنية المدينة(ادارة المشاريع)", 121],
+    ["a", "Level 3 · U9 Project Management", "Project Management Basics", 125],
+    ["a", "Level 3 · U9 Project Management", "Practical Project Management", 127],
+    ["a", "Level 3 · U9 Project Management", "ادارة المشاريع وفق منهجيةPML", 130],
+    ["a", "Level 3 · U9 Project Management", "Project Management", 131],
+    ["a", "Level 3 · U11 Cyber Security", "CompTIA Linux + For Cyber Security", 129],
+    ["a", "Level 3 · U11 Cyber Security", "الحرب السيبرانية", 132],
+    ["a", "Level 3 · U11 Cyber Security", "Hacking For Dummies, 3rd Edition", 133],
+    ["a", "Level 3 · U11 Cyber Security", "مقدمة في الأمن السيبراني 0.2", 128],
+    ["a", "Level 3 · U12 Customer Support", "customer service training 101", 134],
+    ["a", "Level 3 · U12 Customer Support", "البروتوكول و خدمة الزبائن", 136],
+    ["a", "Level 3 · U12 Customer Support", "كتاب الدعم الفني الشامل للمنتدٌات", 139],
+    ["a", "Level 3 · U12 Customer Support", "مشاكل و حلول الرام", 141],
+    ["a", "Level 3 · U12 Customer Support", "دليل دعم الفني و الصيانة", 144],
+    ["a", "Level 3 · U21 Artificial Intelligence", "Artificial Intelligence for Dummies", 135],
+    ["a", "Level 3 · U21 Artificial Intelligence", "Introduction to Artificial Intelligence", 137],
+    ["a", "Level 3 · U21 Artificial Intelligence", "Artificial Intelligence A Modern Approach (3rd Edition)", 138],
+    ["a", "Level 3 · U21 Artificial Intelligence", "Artificial Intelligence", 140],
+    ["a", "Level 3 · U21 Artificial Intelligence", "Machine Learning_ Step-by-Step Guide To Implement Machine Learning Algorithms with Python", 142],
+    ["a", "Level 3 · U21 Artificial Intelligence", "تربية رقمية", 143],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U04 AAB Learning Aim A V01", 205],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U04 AAB Learning Aim A V01 Oct-23 (Arabic)", 214],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U04 AAB Learning Aim BC", 221],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U04 AAB Learning Aim BC V01 Oct-23 (Arabic)", 208],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U05 AAB Learning Aim A V01 Dec-24 (Arabic)", 207],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U05 AAB Learning Aim A V01 Oct-23 (Arabic)", 219],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U05 AAB Learning Aim B,C", 222],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U05 AAB Learning Aim BC V01 Oct-23 (Arabic)", 217],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U06 AAB Learning Aim A V01", 211],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U06 AAB Learning Aim A V01 Oct-23 (Arabic)", 210],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U06 AAB Learning Aim BC", 209],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U06 AAB Learning Aim BC V01 Oct-23 (Arabic)", 218],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U07 AAB Learning Aim A", 223],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U07 AAB Learning Aim BC", 226],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U07 AAB Learning Aim ABC V01 Oct-23 (Arabic)", 215],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U08 AAB Learning Aim A", 224],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U08 AAB Learning Aim A V01 Oct-23 (Arabic)", 216],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U08 AAB Learning Aim BC", 225],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U08 AAB Learning Aim BC V01 Oct-23 (Arabic)", 212],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U09 AAB Learning Aim A", 228],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U09 AAB Learning Aim A V01 Oct-23", 206],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U09 AAB Learning Aim BC", 227],
+    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U09 AAB Learning Aim BC V01 Oct-23 (Arabic)", 220],
+    ["a", "Level 3 · Mock Assessment Brief", "Unit 21", 240],
+    ["a", "Student Books", "IT Volume 1 (Level 2)", 232],
+    ["a", "Student Books", "IT Volume 2 (Level 2)", 230],
+    ["a", "Student Books", "L3 Information Technology_Volume 1", 233],
+    ["a", "Student Books", "L3 Information Technology_Volume 2", 239],
+    ["a", "BTEC · Guides and Policies", "الدليل التعريفي لنظام التعليم التقني المهني", 411],
+    ["a", "BTEC · Guides and Policies", "السياسات", 412],
+    ["b", "بوابة التميز · الصف العاشر · تكنولوجيا المعلومات", "الوحدة 1 · استخدام تكنولوجيا المعلومات لدعم المعلومات والاتصال في المؤسسات", 1],
+    ["b", "بوابة التميز · الصف العاشر · تكنولوجيا المعلومات", "الوحدة 2 · نمذجة البيانات وجداول البيانات", 2],
+    ["b", "بوابة التميز · الصف العاشر · تكنولوجيا المعلومات", "الوحدة 4 · مقدمة في الشبكات", 4],
+    ["b", "بوابة التميز · الصف العاشر · تكنولوجيا المعلومات", "الوحدة 5 · مقدمة في البرمجة", 5],
+    ["b", "بوابة التميز · الصف العاشر · تكنولوجيا المعلومات", "الوحدة 6 · مقدمة في الرسومات الرقمية والتحريك", 6],
+    ["b", "بوابة التميز · الصف العاشر · تكنولوجيا المعلومات", "الوحدة 7 · مقدمة في تطوير المواقع الإلكترونية", 7],
+    ["b", "بوابة التميز · الصف العاشر · تكنولوجيا المعلومات", "الوحدة 8 · مقدمة في تطوير التطبيقات", 8],
+    ["b", "بوابة التميز · الصف العاشر · تكنولوجيا المعلومات", "الوحدة 9 · مقدمة في تصميم ألعاب الحاسوب", 9]
+];
+var libSrc = 'all';
+function renderLib() {
+    var q = ($('#lbq').value || '').trim().toLowerCase();
+    var out = '';
+    var last = '';
+    var n = 0;
+    LIB.forEach(function (x) {
+        if (libSrc !== 'all' && x[0] !== libSrc) {
+            return;
+        }
+        if (q && (x[2] + ' ' + x[1]).toLowerCase().indexOf(q) < 0) {
+            return;
+        }
+        if (x[1] !== last) {
+            last = x[1];
+            out += '<h3 class="lbg">' + escapeHtml(x[1]) + '</h3>';
+        }
+        var u = x[0] === 'a' ? LIBA + x[3] : LIBB + x[3] + LIBBQ;
+        out += '<a class="card bk" href="' + u + '" target="_blank" rel="noopener noreferrer"><b>' + escapeHtml(x[2]) + '</b><small>' + translate(x[0] === 'a' ? 'مكتبة كفرنجه' : 'بوابة التميز') + '</small></a>';
+        n++;
+    });
+    $('#lbl').innerHTML = out || '<div class="empty"><p>' + translate('لا توجد نتائج') + '</p></div>';
+    $('#lbc').textContent = n;
+}
+$('#lbq').oninput = renderLib;
+segTabs('lbt', function (v) {
+    libSrc = v;
+    renderLib();
+});
+renderLib();
 var ENGLISH = {
     'وزارة التربية والتعليم': 'Ministry of Education', 'المملكة الأردنية الهاشمية': 'The Hashemite Kingdom of Jordan', 'منصة رسمية لتسهيل التواصل بين الطلاب والمعلمين ومتابعة الواجبات': 'An official platform to ease communication between students and teachers and follow assignments', 'منصة رسمية لتسهيل التواصل بين الطلاب والمعلمين ومتابعة الواجبات': 'An official platform to ease communication between students and teachers and follow assignments', 'إعادة تحميل الكابتشا': 'Reload CAPTCHA', 'جميع الحقوق محفوظة': 'All rights reserved', 'صنع من قبل': 'Made by', 'محمد نضال عبد الحليم الإبراهيم': 'Mohammed Nidal Abdul Halim Al-Ibrahim',
     'تسجيل دخول الطالب': 'Student login', 'تسجيل دخول المعلم': 'Teacher login', 'أدخل رمز الطالب الخاص بك': 'Enter your student code', 'أدخل اسمك الكامل وكلمة المرور': 'Enter your full name and password', 'رمز الطالب': 'Student code', 'الاسم الكامل': 'Full name', 'كلمة المرور': 'Password', 'دخول': 'Login', 'هل أنت معلم سجل دخولك من هنا': 'Are you a teacher? Log in here', 'هل أنت طالب سجل دخولك من هنا': 'Are you a student? Log in here',
@@ -2671,7 +2831,8 @@ var ENGLISH = {
     'تغيير الصورة': 'Change picture', 'إزالة الصورة': 'Remove picture', 'حفظ': 'Save', 'التفضيلات': 'Preferences', 'اللغة': 'Language', 'المظهر': 'Appearance', 'أبيض': 'Light', 'أسود': 'Dark', 'تلقائي': 'Auto', 'حجم الخط': 'Font size', 'صغير': 'Small', 'متوسط': 'Medium', 'كبير': 'Large', 'المؤثرات الصوتية': 'Sound effects', 'تسجيل الخروج': 'Log out', 'تم النسخ': 'Copied', 'تم حفظ الصورة': 'Picture saved', 'تمت إزالة الصورة': 'Picture removed',
     'أدخل الاسم الكامل': 'Enter the full name', 'كلمة المرور 6 أحرف على الأقل': 'Password must be at least 6 characters', 'هذا الاسم مسجل مسبقا': 'This name is already registered', 'غير مسموح': 'Not allowed', 'لا يمكن حذف الأدمن': 'The admin cannot be deleted', 'صورة غير صالحة': 'Invalid image', 'غير موجود': 'Not found',
     'رمز الطالب غير صحيح': 'Incorrect student code', 'الاسم أو كلمة المرور غير صحيحة': 'Incorrect name or password', 'محاولات كثيرة انتظر 10 دقائق': 'Too many attempts, wait 10 minutes', 'فشل التحقق أعد المحاولة': 'Verification failed, try again', 'تعذر ال بخدمة التحقق': 'Could not reach the verification service', 'تعذر تحميل الكابتشا (تحقق من الإنترنت)': 'Could not load the CAPTCHA (check your internet)', 'الملف كبير جدا (الحد 300MB)': 'File too large (max 300MB)', 'خطأ في ال': 'Connection error', 'خطأ في الخادم': 'Server error',
-    'معايير علامة D (Distinction)': 'Criteria for grade D (Distinction)', 'رسمي': 'Official', 'إرشاد': 'Guidance', 'رابط': 'Link', 'المراجع': 'References'
+    'معايير علامة D (Distinction)': 'Criteria for grade D (Distinction)', 'رسمي': 'Official', 'إرشاد': 'Guidance', 'رابط': 'Link', 'المراجع': 'References',
+    'المكتبة': 'Library', 'ابحث باسم الكتاب': 'Search by book title', 'الكل': 'All', 'مكتبة كفرنجه': 'Kafranjah library', 'بوابة التميز': 'Excellence portal', 'لا توجد نتائج': 'No results', 'كتب ومراجع تكنولوجيا المعلومات والبرمجة وبيتك، الروابط تفتح الموقع الأصلي': 'IT, programming and BTEC books and references. Links open the original site'
 };
 function translate(t) {
     if (LANG !== 'en') {

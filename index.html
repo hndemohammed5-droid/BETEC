@@ -2516,6 +2516,58 @@ textarea {
     font-size: .72rem;
 }
 
+.aif .btn {
+    padding: .3rem .65rem;
+    font-size: .72rem;
+    gap: .3rem;
+    border-radius: 9px;
+}
+
+.aif .btn svg {
+    width: 13px;
+    height: 13px;
+}
+
+.msg.me .nmc {
+    color: #fff;
+}
+
+.msg.me .mh .tag {
+    background: rgba(255,255,255,.22);
+    color: #fff;
+}
+
+.bk {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+    padding: .7rem 1rem;
+    margin: .4rem 0;
+    text-decoration: none;
+    color: inherit;
+}
+
+.bk:hover {
+    border-color: var(--c);
+}
+
+.bk b {
+    font-size: .92rem;
+    overflow-wrap: anywhere;
+}
+
+.bk small {
+    color: var(--m);
+    white-space: nowrap;
+}
+
+.lbg {
+    margin: 1.1rem 0 .3rem;
+    font-size: .95rem;
+    color: var(--m);
+}
+
 .aiw .sadbox {
     flex: 1;
     overflow: auto;
@@ -2706,6 +2758,7 @@ textarea {
 <button class="nav" type="button" onclick="openAi()"><img class="ailogo" src="/ai-logo" alt=""><span>المساعد الذكي</span></button>
 <button class="nav adm" data-v="v4"><i data-i="dash"></i><span id="anl">لوحة الإدارة</span></button>
 <button class="nav" data-v="v5"><i data-i="award"></i><span>معايير D</span></button>
+<button class="nav" data-v="v7"><i data-i="book"></i><span>المكتبة</span></button>
 <button class="nav" data-v="v6"><i data-i="info"></i><span>الحقوق</span></button>
 <div class="spc"></div><button class="nav2" onclick="openPrefs()"><i data-i="settings"></i><span>الإعدادات</span></button></aside>
 <main><div class="top"><h1 id="pt">واجبات الأساتذة</h1><div class="chip" onclick="openPrefs()"><span id="ma"></span><div><b id="un"></b><small id="ur"></small></div></div></div>
@@ -2759,6 +2812,7 @@ textarea {
 </section>
 
 <section class="sec" id="v6"><div class="card cred"><div class="moe-slot"></div><h3>BtecLab</h3><p>منصة رسمية لتسهيل التواصل بين الطلاب والمعلمين ومتابعة الواجبات<br>جميع الحقوق محفوظة © 2026</p><div class="by"><span>صنع من قبل</span><br>محمد نضال عبد الحليم الإبراهيم</div><div class="legl2"><a href="/legal#privacy" target="_blank" rel="noopener">سياسة الخصوصية</a><a href="/legal#terms" target="_blank" rel="noopener">شروط الاستخدام</a><a href="/legal#cookies" target="_blank" rel="noopener">سياسة الكوكيز</a></div></div></section>
+<section class="sec" id="v7"><div class="ph" style="justify-content:flex-end"><span class="tag" id="lbc">0</span></div><p class="sub">كتب ومراجع تكنولوجيا المعلومات والبرمجة وبيتك، الروابط تفتح الموقع الأصلي</p><div class="frow" style="gap:.6rem;flex-wrap:wrap;margin:1rem 0"><div class="srch"><i data-i="search"></i><input id="lbq" placeholder="ابحث باسم الكتاب" autocomplete="off"></div><div class="seg" id="lbt"><button class="on" data-v="all">الكل</button><button data-v="a">مكتبة كفرنجه</button><button data-v="b">بوابة التميز</button></div></div><div id="lbl"></div></section>
 </main></div>
 
 <div class="aiw hide" id="aiw" role="dialog" aria-label="المساعد الذكي"><div class="aih"><img class="ailogo" src="/ai-logo" alt=""><div><b>مساعد Groq الذكي</b><small>يعمل بنموذج Llama عبر Groq</small></div><button class="ib" type="button" onclick="closeAi()" aria-label="إغلاق"><i data-i="x"></i></button></div>
