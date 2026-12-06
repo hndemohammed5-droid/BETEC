@@ -202,7 +202,7 @@ setInterval(() => {
 const cleanOldLog = () => {
     const cut = Date.now() - 14 * 24 * 60 * 60 * 1000;
     const n = db.log.length;
-    db.log = db.log.filter(e => !(e.at < cut));
+    db.log = db.log.filter(e => e.type !== 'ai' && !(e.at < cut));
     if (db.log.length !== n) {
         saveDb();
     }
@@ -1262,7 +1262,6 @@ async function handleRequest(req, res) {
         hits.push(now);
         aiHits.set(user.id, hits);
         const r = await askGroq(hist, imgs);
-        logEv('ai', user, 'سؤال ' + hist[hist.length - 1].content.slice(0, 200) + (imgs.length ? ' [+' + imgs.length + ' صور]' : '') + (r.error ? ' | ' + r.error : ''));
         return sendJson(res, r, r.error ? 502 : 200);
     }
     if (pathname === '/api/ai/stt' && isPost) {
@@ -1292,7 +1291,6 @@ async function handleRequest(req, res) {
             return sendJson(res, tr, 502);
         }
         const fixed = data.fix === false ? tr.text : await fixSpelling(tr.text);
-        logEv('ai', user, 'تحويل صوت إلى نص (' + Math.round(buf.length / 1024) + 'KB)');
         return sendJson(res, { text: fixed, raw: tr.text });
     }
     if (pathname === '/api/ai/tts' && isPost) {
