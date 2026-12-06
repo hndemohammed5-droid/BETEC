@@ -10,11 +10,15 @@ const PORT = +process.env.PORT || 3000;
 const MAXUP = 300 * 1024 * 1024;
 const CHAT_MAX = 100 * 1024 * 1024;
 const CHAT_EXT = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'mp4', 'webm', 'mov', 'mp3', 'wav', 'ogg', 'm4a', 'weba', 'pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'txt', 'zip'];
+const store = require('./store');
 const CAPTCHA = {
-    provider: 'none',
-    turnstile: { site: '1x00000000000000000000AA', secret: '1x0000000000000000000000000000000AA' },
-    recaptcha: { site: '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI', secret: '6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe' }
+    provider: (process.env.CAPTCHA_PROVIDER || 'recaptcha').toLowerCase(),
+    turnstile: { site: process.env.TURNSTILE_SITE || '1x00000000000000000000AA', secret: process.env.TURNSTILE_SECRET || '1x0000000000000000000000000000000AA' },
+    recaptcha: { site: process.env.RECAPTCHA_SITE || '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI', secret: process.env.RECAPTCHA_SECRET || '6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe' }
 };
+if (!['none', 'turnstile', 'recaptcha'].includes(CAPTCHA.provider)) {
+    CAPTCHA.provider = 'recaptcha';
+}
 async function verifyCap(token, ip) {
     if (CAPTCHA.provider === 'none') {
         return true;
@@ -122,6 +126,9 @@ db.log = db.log || [];
 db.critReq = db.critReq || [];
 db.settings = db.settings || {};
 db.settings.rooms = db.settings.rooms || {};
+if (!db.lib) {
+    db.lib = { stars: {}, visits: {}, used: {} };
+}
 if (!db.criteria) {
     db.criteria = JSON.parse(JSON.stringify(DEFAULT_CRITERIA));
 }
@@ -222,6 +229,7 @@ const sendJson = (s, o, c = 200) => {
 const readJson = (q, max = 300000) => new Promise(r => {
     let b = '';
     let n = 0;
+    q.setEncoding('utf8');
     q.on('data', c => {
         n += c.length;
         if (n > max) {
@@ -439,13 +447,114 @@ const critFind = (sid, iid) => {
     const sec = db.criteria.find(x => x.id === sid);
     return sec ? { s: sec, i: iid ? sec.items.find(y => y.id === iid) || null : null } : null;
 };
+
+const RICH_TAGS = new Set(['b', 'strong', 'i', 'em', 'u', 's', 'strike', 'span', 'p', 'div', 'br', 'ul', 'ol', 'li', 'h2', 'h3', 'sub', 'sup']);
+const RICH_FONTS = new Set(['tahoma', 'arial', 'times new roman', 'courier new', 'segoe ui', 'verdana', 'georgia', 'trebuchet ms', 'noto sans arabic', 'serif', 'sans-serif', 'monospace', 'system-ui']);
+const COLOR_RE = /^(#[0-9a-f]{3,8}|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*[\d.]+\s*)?\)|[a-z]{3,20})$/i;
+function cleanStyle(st) {
+    const out = [];
+    String(st || '').split(';').forEach(pair => {
+        const k = pair.slice(0, pair.indexOf(':')).trim().toLowerCase();
+        const v = pair.slice(pair.indexOf(':') + 1).trim();
+        if (!k || !v || v.length > 80 || /[<>\\]|url\(|expression/i.test(v)) {
+            return;
+        }
+        if ((k === 'color' || k === 'background-color') && COLOR_RE.test(v)) {
+            out.push(k + ':' + v);
+        }
+        else if (k === 'font-size') {
+            const m = v.match(/^(\d{1,2}(?:\.\d)?)(px|pt)$/);
+            if (m && +m[1] >= 8 && +m[1] <= 60) {
+                out.push('font-size:' + v);
+            }
+        }
+        else if (k === 'font-family') {
+            const fam = v.split(',').map(x => x.replace(/["']/g, '').trim()).filter(Boolean);
+            if (fam.length && fam.every(x => RICH_FONTS.has(x.toLowerCase()))) {
+                out.push('font-family:' + fam.map(x => x.includes(' ') ? "'" + x + "'" : x).join(','));
+            }
+        }
+        else if (k === 'font-weight' && /^(bold|normal|[1-9]00)$/.test(v)) {
+            out.push(k + ':' + v);
+        }
+        else if (k === 'font-style' && /^(italic|normal)$/.test(v)) {
+            out.push(k + ':' + v);
+        }
+        else if ((k === 'text-decoration' || k === 'text-decoration-line') && /^(underline|line-through|none)( (underline|line-through))?$/.test(v)) {
+            out.push(k + ':' + v);
+        }
+        else if (k === 'text-align' && /^(left|right|center|justify)$/.test(v)) {
+            out.push(k + ':' + v);
+        }
+        else if (k === 'direction' && /^(rtl|ltr)$/.test(v)) {
+            out.push(k + ':' + v);
+        }
+    });
+    return out.join(';');
+}
+function escText(x) {
+    return x.replace(/&(?!(amp|lt|gt|quot|nbsp|#39);)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function cleanRich(html) {
+    const parts = String(html || '').slice(0, 12000).split(/(<[^>]*>)/);
+    const stack = [];
+    let out = '';
+    for (const p of parts) {
+        if (!p) {
+            continue;
+        }
+        if (p[0] !== '<') {
+            out += escText(p);
+            continue;
+        }
+        const m = p.match(/^<(\/?)([a-zA-Z][a-zA-Z0-9]*)([^>]*)>$/);
+        if (!m) {
+            continue;
+        }
+        const name = m[2].toLowerCase();
+        if (!RICH_TAGS.has(name)) {
+            continue;
+        }
+        if (m[1]) {
+            const at = stack.lastIndexOf(name);
+            if (at >= 0) {
+                while (stack.length > at) {
+                    out += '</' + stack.pop() + '>';
+                }
+            }
+            continue;
+        }
+        if (name === 'br') {
+            out += '<br>';
+            continue;
+        }
+        if (stack.length >= 20) {
+            continue;
+        }
+        const sm = m[3].match(/\bstyle\s*=\s*("([^"]*)"|'([^']*)')/i);
+        const st = sm ? cleanStyle(sm[2] !== undefined ? sm[2] : sm[3]) : '';
+        out += '<' + name + (st ? ' style="' + st + '"' : '') + '>';
+        stack.push(name);
+    }
+    while (stack.length) {
+        out += '</' + stack.pop() + '>';
+    }
+    return out.slice(0, 6000);
+}
+function richText(html) {
+    return html.replace(/<br>|<\/(p|div|li|h2|h3)>/g, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+}
 function applyCrit(r) {
     const f = critFind(r.sectionId, r.itemId);
     if (!f) {
         return false;
     }
     if (r.action === 'add') {
-        f.s.items.push({ id: 'i' + crypto.randomBytes(4).toString('hex'), k: 'g', t: r.text });
+        const ni = { id: 'i' + crypto.randomBytes(4).toString('hex'), k: 'g', t: r.text };
+        if (r.html) {
+            ni.h = r.html;
+        }
+        f.s.items.push(ni);
         return true;
     }
     if (!f.i) {
@@ -453,6 +562,12 @@ function applyCrit(r) {
     }
     if (r.action === 'edit') {
         f.i.t = r.text;
+        if (r.html) {
+            f.i.h = r.html;
+        }
+        else {
+            delete f.i.h;
+        }
         return true;
     }
     if (r.action === 'del') {
@@ -464,22 +579,53 @@ function applyCrit(r) {
 
 const groqKey = () => (process.env.GROQ_API_KEY || GROQ_API_KEY).trim();
 const GROQ_MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'];
+const GROQ_BASE = (process.env.GROQ_BASE || 'https://api.groq.com').replace(/\/$/, '');
+const VISION_MODEL = process.env.GROQ_VISION_MODEL || 'qwen/qwen3.8-27b';
+const STT_MODEL = process.env.GROQ_STT_MODEL || 'whisper-large-v3-turbo';
+const TTS_MODEL = process.env.GROQ_TTS_MODEL || 'canopylabs/orpheus-arabic-saudi';
+const TTS_VOICE = process.env.GROQ_TTS_VOICE || 'fahad';
+const sttHits = new Map();
+const ttsHits = new Map();
+async function groqChat(key, model, messages, opts) {
+    const base = { model, messages, temperature: .6, max_tokens: 800, ...opts };
+    const effort = model.startsWith('openai/gpt-oss') ? 'low' : (model.startsWith('qwen/') ? 'none' : '');
+    for (let attempt = 0; attempt < 2; attempt++) {
+        const body = { ...base };
+        if (effort && attempt === 0) {
+            body.reasoning_effort = effort;
+        }
+        const r = await fetch(GROQ_BASE + '/openai/v1/chat/completions', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+            body: JSON.stringify(body), signal: AbortSignal.timeout(40000)
+        });
+        const j = await r.json().catch(() => ({}));
+        if (r.status === 400 && attempt === 0 && effort) {
+            continue;
+        }
+        return { r, j };
+    }
+    return { r: { ok: false, status: 400 }, j: {} };
+}
 const AI_SYSTEM = 'أنت مساعد ذكاء اصطناعي يعمل بواسطة Groq داخل منصة «BtecLab». تحدث بالعربية الواضحة ما لم يطلب المستخدم لغة أخرى. ساعد الطلاب والمعلمين في الدراسة والبرمجة وحل المسائل بإجابات مختصرة ومنظمة، وشجّع الطالب على الفهم بدل الغش. لا تقدم محتوى غير مناسب لبيئة مدرسية ولا تطلب بيانات شخصية. إذا لم تكن متأكدًا فاعترف بذلك.';
 const aiHits = new Map();
-async function askGroq(history) {
+async function askGroq(history, images) {
     const key = groqKey();
     if (!key) {
         return { error: 'المساعد غير مفعل لم يتم ضبط مفتاح Groq في الخادم' };
     }
-    for (const model of GROQ_MODELS) {
+    let models = GROQ_MODELS;
+    let msgs = [{ role: 'system', content: AI_SYSTEM }, ...history];
+    if (images && images.length) {
+        models = [VISION_MODEL];
+        const last = history[history.length - 1];
+        msgs = [{ role: 'system', content: AI_SYSTEM }, ...history.slice(0, -1), {
+            role: 'user', content: [{ type: 'text', text: last.content }, ...images.map(u => ({ type: 'image_url', image_url: { url: u } }))]
+        }];
+    }
+    let lastErr = '';
+    for (const model of models) {
         try {
-            const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-                method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
-                body: JSON.stringify({
-                    model, messages: [{ role: 'system', content: AI_SYSTEM }, ...history], temperature: .6, max_tokens: 800
-                }), signal: AbortSignal.timeout(30000)
-            });
-            const j = await r.json().catch(() => ({}));
+            const { r, j } = await groqChat(key, model, msgs, { max_tokens: images && images.length ? 1000 : 800 });
             if (r.ok && j.choices && j.choices[0]) {
                 return { reply: String(j.choices[0].message.content || '').trim(), model };
             }
@@ -489,10 +635,91 @@ async function askGroq(history) {
             if (r.status === 429) {
                 return { error: 'تم تجاوز حد الاستخدام لدى Groq حاول بعد قليل' };
             }
+            if (r.status === 413) {
+                return { error: 'الملفات كبيرة على Groq صغّرها أو أرسل أقل' };
+            }
+            lastErr = (j.error && j.error.message) || '';
         }
         catch (e) { }
     }
-    return { error: 'تعذر ال بمساعد Groq' };
+    return { error: 'تعذر الاتصال بمساعد Groq' + (lastErr ? ': ' + String(lastErr).slice(0, 120) : '') };
+}
+async function fixSpelling(text) {
+    const key = groqKey();
+    if (!key || !text) {
+        return text;
+    }
+    try {
+        const { r, j } = await groqChat(key, GROQ_MODELS[1], [
+            { role: 'system', content: 'أنت مدقق إملائي ولغوي. صحح الأخطاء الإملائية والنحوية وعلامات الترقيم في النص فقط من دون تغيير المعنى أو إضافة أي شرح أو مقدمة أو علامات اقتباس، وأعد النص المصحح فقط بنفس لغته.' },
+            { role: 'user', content: text }
+        ], { temperature: .1, max_tokens: 900 });
+        const out = r.ok && j.choices && j.choices[0] ? String(j.choices[0].message.content || '').trim() : '';
+        return out || text;
+    }
+    catch (e) {
+        return text;
+    }
+}
+async function groqTranscribe(buf, mime, ext, lang) {
+    const key = groqKey();
+    if (!key) {
+        return { error: 'المساعد غير مفعل لم يتم ضبط مفتاح Groq في الخادم' };
+    }
+    const fd = new FormData();
+    fd.append('file', new Blob([buf], { type: mime }), 'audio.' + ext);
+    fd.append('model', STT_MODEL);
+    fd.append('response_format', 'json');
+    fd.append('temperature', '0');
+    if (lang) {
+        fd.append('language', lang);
+    }
+    try {
+        const r = await fetch(GROQ_BASE + '/openai/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: 'Bearer ' + key }, body: fd, signal: AbortSignal.timeout(60000) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && typeof j.text === 'string') {
+            return { text: j.text.trim() };
+        }
+        if (r.status === 401 || r.status === 403) {
+            return { error: 'مفتاح Groq غير صالح' };
+        }
+        if (r.status === 429) {
+            return { error: 'تم تجاوز حد الاستخدام لدى Groq حاول بعد قليل' };
+        }
+        if (r.status === 413) {
+            return { error: 'التسجيل كبير جدا' };
+        }
+        return { error: 'تعذر تحويل الصوت إلى نص' + (j.error && j.error.message ? ': ' + String(j.error.message).slice(0, 100) : '') };
+    }
+    catch (e) {
+        return { error: 'تعذر الاتصال بـ Groq لتحويل الصوت' };
+    }
+}
+async function groqSpeak(text) {
+    const key = groqKey();
+    if (!key) {
+        return { error: 'المساعد غير مفعل لم يتم ضبط مفتاح Groq في الخادم' };
+    }
+    try {
+        const r = await fetch(GROQ_BASE + '/openai/v1/audio/speech', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+            body: JSON.stringify({ model: TTS_MODEL, input: text, voice: TTS_VOICE, response_format: 'wav' }), signal: AbortSignal.timeout(40000)
+        });
+        if (r.ok) {
+            return { audio: Buffer.from(await r.arrayBuffer()) };
+        }
+        const j = await r.json().catch(() => ({}));
+        if (r.status === 401 || r.status === 403) {
+            return { error: 'مفتاح Groq غير صالح' };
+        }
+        if (r.status === 429) {
+            return { error: 'تم تجاوز حد الصوت لدى Groq حاول بعد قليل' };
+        }
+        return { error: 'تعذر توليد الصوت' + (j.error && j.error.message ? ': ' + String(j.error.message).slice(0, 140) : '') };
+    }
+    catch (e) {
+        return { error: 'تعذر الاتصال بـ Groq لتوليد الصوت' };
+    }
 }
 
 const chatView = m => ({ ...m, files: (m.files || []).filter(f => db.files[f]).map(f => ({ id: f, name: db.files[f].name, size: db.files[f].size })) });
@@ -1021,21 +1248,113 @@ async function handleRequest(req, res) {
         if (guard('ai')) {
             return;
         }
-        const data = await readJson(req);
+        const data = await readJson(req, 22000000);
         const now = Date.now();
         const hits = (aiHits.get(user.id) || []).filter(t => now - t < 600000);
         if (hits.length >= 20) {
             return sendJson(res, { error: 'عدد كبير من الأسئلة انتظر قليلا ثم حاول' }, 429);
         }
-        const hist = (Array.isArray(data.messages) ? data.messages : []).filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string').slice(-12).map(m => ({ role: m.role, content: m.content.slice(0, 2000) }));
+        const hist = (Array.isArray(data.messages) ? data.messages : []).filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string').slice(-12).map(m => ({ role: m.role, content: m.content.slice(0, 16000) }));
         if (!hist.length || hist[hist.length - 1].role !== 'user') {
             return sendJson(res, { error: 'اكتب سؤالا أولا' }, 400);
         }
+        const imgs = (Array.isArray(data.images) ? data.images : []).filter(u => typeof u === 'string' && u.length < 5500000 && /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(u)).slice(0, 3);
         hits.push(now);
         aiHits.set(user.id, hits);
-        const r = await askGroq(hist);
-        logEv('ai', user, 'سؤال ' + hist[hist.length - 1].content.slice(0, 200) + (r.error ? ' | ' + r.error : ''));
+        const r = await askGroq(hist, imgs);
+        logEv('ai', user, 'سؤال ' + hist[hist.length - 1].content.slice(0, 200) + (imgs.length ? ' [+' + imgs.length + ' صور]' : '') + (r.error ? ' | ' + r.error : ''));
         return sendJson(res, r, r.error ? 502 : 200);
+    }
+    if (pathname === '/api/ai/stt' && isPost) {
+        if (guard('ai')) {
+            return;
+        }
+        const data = await readJson(req, 16000000);
+        const now = Date.now();
+        const hits = (sttHits.get(user.id) || []).filter(t => now - t < 600000);
+        if (hits.length >= 20) {
+            return sendJson(res, { error: 'عدد كبير من التسجيلات انتظر قليلا ثم حاول' }, 429);
+        }
+        const m = String(data.audio || '').match(/^data:(audio|video)\/([a-z0-9.+-]+)(?:;[^,]*)?;base64,([A-Za-z0-9+/=]+)$/i);
+        if (!m) {
+            return sendJson(res, { error: 'ملف صوتي غير صالح' }, 400);
+        }
+        const buf = Buffer.from(m[3], 'base64');
+        if (!buf.length || buf.length > 11 * 1024 * 1024) {
+            return sendJson(res, { error: 'حجم الصوت غير مسموح (الحد 10MB)' }, 400);
+        }
+        hits.push(now);
+        sttHits.set(user.id, hits);
+        const ext = ({ mpeg: 'mp3', 'x-m4a': 'm4a', mp4: 'm4a', 'x-wav': 'wav' })[m[2].toLowerCase()] || m[2].toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'webm';
+        const lang = /^[a-z]{2}$/.test(String(data.lang || '')) ? data.lang : 'ar';
+        const tr = await groqTranscribe(buf, m[1].toLowerCase() + '/' + m[2].toLowerCase(), ext, lang);
+        if (tr.error) {
+            return sendJson(res, tr, 502);
+        }
+        const fixed = data.fix === false ? tr.text : await fixSpelling(tr.text);
+        logEv('ai', user, 'تحويل صوت إلى نص (' + Math.round(buf.length / 1024) + 'KB)');
+        return sendJson(res, { text: fixed, raw: tr.text });
+    }
+    if (pathname === '/api/ai/tts' && isPost) {
+        if (guard('ai')) {
+            return;
+        }
+        const data = await readJson(req, 4000);
+        const text = String(data.text || '').trim();
+        if (!text || text.length > 200) {
+            return sendJson(res, { error: 'النص مطلوب (حتى 200 حرف)' }, 400);
+        }
+        const now = Date.now();
+        const hits = (ttsHits.get(user.id) || []).filter(t => now - t < 600000);
+        if (hits.length >= 80) {
+            return sendJson(res, { error: 'تم استهلاك حد القراءة الصوتية انتظر قليلا' }, 429);
+        }
+        hits.push(now);
+        ttsHits.set(user.id, hits);
+        const sp = await groqSpeak(text);
+        if (sp.error) {
+            return sendJson(res, sp, 502);
+        }
+        res.writeHead(200, { 'Content-Type': 'audio/wav', 'Content-Length': sp.audio.length, 'Cache-Control': 'no-store' });
+        return res.end(sp.audio);
+    }
+    if (pathname === '/api/lib' && req.method === 'GET') {
+        const L = db.lib;
+        const stars = {};
+        const mine = {};
+        Object.keys(L.stars).forEach(id => {
+            stars[id] = Object.keys(L.stars[id]).length;
+            if (L.stars[id][user.id]) {
+                mine[id] = 1;
+            }
+        });
+        return sendJson(res, { stars, mine, visits: L.visits, used: L.used[user.id] || {} });
+    }
+    if ((pathname === '/api/lib/star' || pathname === '/api/lib/visit') && isPost) {
+        const data = await readJson(req, 2000);
+        const id = String(data.id || '');
+        if (!/^[a-z][a-z0-9_]{0,40}$/.test(id)) {
+            return sendJson(res, { error: 'كتاب غير صالح' }, 400);
+        }
+        const L = db.lib;
+        if (!L.visits[id] && !L.stars[id] && Object.keys(L.visits).length + Object.keys(L.stars).length > 4000) {
+            return sendJson(res, { error: 'ممتلئ' }, 400);
+        }
+        if (pathname === '/api/lib/star') {
+            const s = (L.stars[id] = L.stars[id] || {});
+            if (s[user.id]) {
+                delete s[user.id];
+            }
+            else {
+                s[user.id] = 1;
+            }
+            saveSoon();
+            return sendJson(res, { ok: 1, count: Object.keys(s).length, mine: !!s[user.id] });
+        }
+        L.visits[id] = (L.visits[id] || 0) + 1;
+        (L.used[user.id] = L.used[user.id] || {})[id] = Date.now();
+        saveSoon();
+        return sendJson(res, { ok: 1, visits: L.visits[id] });
     }
     if (pathname === '/api/criteria' && req.method === 'GET') {
         return sendJson(res, db.criteria);
@@ -1043,7 +1362,8 @@ async function handleRequest(req, res) {
     if (pathname === '/api/criteria/request' && isPost && user.role !== 'student') {
         const data = await readJson(req);
         const act = String(data.action || '');
-        const text = String(data.text || '').replace(/\s*\n\s*/g, ' ').trim().slice(0, 800);
+        const html = data.html ? cleanRich(data.html) : '';
+        const text = html ? richText(html).slice(0, 800) : String(data.text || '').replace(/\s*\n\s*/g, ' ').trim().slice(0, 800);
         const f = critFind(data.sectionId, data.itemId);
         if (!['add', 'edit', 'del'].includes(act) || !f) {
             return sendJson(res, { error: 'طلب غير صالح' }, 400);
@@ -1055,7 +1375,7 @@ async function handleRequest(req, res) {
             return sendJson(res, { error: 'النقطة غير موجودة' }, 400);
         }
         const r = {
-            id: crypto.randomUUID(), by: user.id, byName: user.name, at: Date.now(), action: act, sectionId: data.sectionId, sectionTitle: f.s.title, itemId: data.itemId || '', old: f.i ? f.i.t : '', text, status: 'pending'
+            id: crypto.randomUUID(), by: user.id, byName: user.name, at: Date.now(), action: act, sectionId: data.sectionId, sectionTitle: f.s.title, itemId: data.itemId || '', old: f.i ? f.i.t : '', text, html, status: 'pending'
         };
         if (user.role === 'admin') {
             applyCrit(r);
@@ -1106,6 +1426,12 @@ async function handleRequest(req, res) {
             const qs = (url.searchParams.get('q') || '').trim().toLowerCase();
             const lim = Math.min(1000, +url.searchParams.get('limit') || 200);
             return sendJson(res, db.log.filter(e => (!type.length || type.includes(e.type)) && (!qs || (e.name + ' ' + e.text).toLowerCase().includes(qs))).slice(-lim).reverse());
+        }
+        if (pathname === '/api/admin/db' && req.method === 'GET') {
+            return sendJson(res, store.status());
+        }
+        if (pathname === '/api/admin/db/retry' && isPost) {
+            return sendJson(res, await store.retry());
         }
         if (pathname === '/api/admin/rooms' && req.method === 'GET') {
             return sendJson(res, roomList());

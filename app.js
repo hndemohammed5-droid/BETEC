@@ -47,7 +47,30 @@ var ICONS = {
     rotate: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
     pencil: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
     vote: '<path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>',
-    clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'
+    clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    library: "<path d=\"m16 6 4 14\"/><path d=\"M12 6v14\"/><path d=\"M8 8v12\"/><path d=\"M4 4v16\"/>",
+    star: "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>",
+    eye: "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>",
+    volumeoff: "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/><line x1=\"22\" x2=\"16\" y1=\"9\" y2=\"15\"/><line x1=\"16\" x2=\"22\" y1=\"9\" y2=\"15\"/>",
+    stop: "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/>",
+    bold: "<path d=\"M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8\"/>",
+    italic: "<line x1=\"19\" x2=\"10\" y1=\"4\" y2=\"4\"/><line x1=\"14\" x2=\"5\" y1=\"20\" y2=\"20\"/><line x1=\"15\" x2=\"9\" y1=\"4\" y2=\"20\"/>",
+    underline: "<path d=\"M6 4v6a6 6 0 0 0 12 0V4\"/><line x1=\"4\" x2=\"20\" y1=\"20\" y2=\"20\"/>",
+    strike: "<path d=\"M16 4H9a3 3 0 0 0-2.83 4\"/><path d=\"M14 12a4 4 0 0 1 0 8H6\"/><line x1=\"4\" x2=\"20\" y1=\"12\" y2=\"12\"/>",
+    alignl: "<path d=\"M21 5H3\"/><path d=\"M15 12H3\"/><path d=\"M17 19H3\"/>",
+    alignc: "<path d=\"M21 5H3\"/><path d=\"M17 12H7\"/><path d=\"M19 19H5\"/>",
+    alignr: "<path d=\"M21 5H3\"/><path d=\"M21 12H9\"/><path d=\"M21 19H7\"/>",
+    alignj: "<path d=\"M3 5h18\"/><path d=\"M3 12h18\"/><path d=\"M3 19h18\"/>",
+    list: "<path d=\"M3 5h.01\"/><path d=\"M3 12h.01\"/><path d=\"M3 19h.01\"/><path d=\"M8 5h13\"/><path d=\"M8 12h13\"/><path d=\"M8 19h13\"/>",
+    listnum: "<path d=\"M11 5h10\"/><path d=\"M11 12h10\"/><path d=\"M11 19h10\"/><path d=\"M4 4h1v5\"/><path d=\"M4 9h2\"/><path d=\"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02\"/>",
+    palette: "<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>",
+    highlight: "<path d=\"m9 11-6 6v3h9l3-3\"/><path d=\"m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4\"/>",
+    undo: "<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>",
+    redo: "<path d=\"m15 14 5-5-5-5\"/><path d=\"M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13\"/>",
+    clearfmt: "<path d=\"M4 7V4h16v3\"/><path d=\"M5 20h6\"/><path d=\"M13 4 8 20\"/><path d=\"m15 15 5 5\"/><path d=\"m20 15-5 5\"/>",
+    database: "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>",
+    alert: "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>",
+    rtl: "<path d=\"M4 12h12\"/><path d=\"m11 7 5 5-5 5\"/><path d=\"M20 4v16\"/>"
 };
 function icon(n, s) {
     return '<svg class="i" width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || '') + '</svg>';
@@ -287,7 +310,7 @@ function attachPreview(el, raw) {
         a.target = '_blank';
         a.rel = 'noopener noreferrer nofollow';
         a.innerHTML = (r.img ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + escapeHtml(r.img) + '" alt="" onerror="this.remove()">' : (r.icon ? '<img class="pic" loading="lazy" referrerpolicy="no-referrer" src="' + escapeHtml(r.icon) + '" alt="" onerror="this.remove()">' : '')) + '<div><small>' + escapeHtml(r.site) + '</small><b>' + escapeHtml(r.title) + '</b><span>' + escapeHtml(r.desc) + '</span></div>';
-        el.appendChild(a);
+        (el.querySelector(':scope>.dcb') || el).appendChild(a);
     });
 }
 
@@ -593,6 +616,12 @@ function go(v) {
     if (v === 'v5') {
         loadCriteria();
         loadMyCrit();
+    }
+    if (v === 'v7') {
+        loadLib();
+    }
+    if (v === 'v4' && me && me.role === 'admin') {
+        loadDbs();
     }
     if (v === 'v4' && me.role === 'admin') {
         refreshAdminTiles();
@@ -982,15 +1011,14 @@ function loadThumbs(root) {
 function msgEl(m) {
     var mine = m.byId === me.id;
     var d = document.createElement('div');
-    d.className = 'msg ' + (mine ? 'me' : 'ot');
+    d.className = 'msg dc ' + (mine ? 'me' : 'ot');
     d.dataset.id = m.id;
     d.style.setProperty('--h', hue(m.byId));
     var acts = '';
     if (mine || me.role === 'admin') {
         acts = '<span class="macts">' + (mine && m.text ? '<button class="ib" type="button" title="تعديل" onclick="editMsg(\'' + m.id + '\')">' + icon('pencil', 14) + '</button>' : '') + '<button class="ib d" type="button" title="حذف" onclick="delMsg(\'' + m.id + '\')">' + icon('trash', 14) + '</button></span>';
     }
-    d.innerHTML = ('<div class="mh">' + avatarHtml(m.byId, 26) + '<b class="nmc">' + escapeHtml(m.by) + '</b><span class="tag">' + ROLE_NAMES[m.role] + '</span></div>') + (m.files || []).map(chatMedia).join('') + (m.text ? '<div class="mt" data-raw="' + escapeHtml(m.text) + '">' + linkify(m.text) + '</div>' : '') +
-        '<div class="mf"><small class="tm">' + new Date(m.at).toLocaleTimeString(LANG === 'en' ? 'en-GB' : 'ar-JO', { hour: '2-digit', minute: '2-digit' }) + (m.edited ? ' · معدلة' : '') + '</small>' + acts + '</div>';
+    d.innerHTML = '<div class="dca">' + avatarHtml(m.byId, 40) + '</div><div class="dcb"><div class="mh"><b class="nmc">' + escapeHtml(m.by) + '</b><span class="tag">' + ROLE_NAMES[m.role] + '</span><small class="tm">' + new Date(m.at).toLocaleTimeString(LANG === 'en' ? 'en-GB' : 'ar-JO', { hour: '2-digit', minute: '2-digit' }) + (m.edited ? ' · معدلة' : '') + '</small>' + acts + '</div>' + (m.files || []).map(chatMedia).join('') + (m.text ? '<div class="mt" data-raw="' + escapeHtml(m.text) + '">' + linkify(m.text) + '</div>' : '') + '</div>';
     return d;
 }
 
@@ -1591,7 +1619,7 @@ function setLock(el, on, msg) {
                 el.prepend(b);
             }
         }
-        b.innerHTML = '<img src="/sad" alt=""><h3>هذه الغرفة تحت الصيانة</h3><p>' + escapeHtml(msg || 'سنعود قريبا') + '</p>';
+        b.innerHTML = lapHtml('sm') + '<h3>هذه الغرفة تحت الصيانة</h3><p>' + escapeHtml(msg || 'سنعود قريبا') + '</p>';
     }
     else if (b) {
         b.remove();
@@ -1616,6 +1644,107 @@ function fmtDT(t) {
     return new Date(t).toLocaleString(LANG === 'en' ? 'en-GB' : 'ar-JO', { dateStyle: 'medium', timeStyle: 'short' });
 }
 
+var LAP = {"w": 302, "h": 238, "base": "data:image/png;base64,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", "gears": {"g1": {"img": "data:image/png;base64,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", "size": 92, "left": 216, "top": -8, "ox": 45.66820987654319, "oy": 46.311728395061735}, "g2": {"img": "data:image/png;base64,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", "size": 76, "left": 175, "top": 41, "ox": 37.76865671641792, "oy": 38.2636815920398}, "g3": {"img": "data:image/png;base64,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", "size": 74, "left": 226, "top": 61, "ox": 37.03225806451616, "oy": 36.95533498759306}, "c": {"img": "data:image/png;base64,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", "size": 98, "left": 96, "top": 70, "ox": 48.5, "oy": 48.5}}};
+var LAPIMG = null;
+var LAPRUN = false;
+function lapLoad(cb) {
+    if (LAPIMG && LAPIMG.ready) {
+        cb();
+        return;
+    }
+    if (LAPIMG) {
+        LAPIMG.cbs.push(cb);
+        return;
+    }
+    LAPIMG = { base: new Image(), g: {}, cbs: [cb], ready: false };
+    var left = 1 + Object.keys(LAP.gears).length;
+    function done() {
+        left--;
+        if (!left) {
+            LAPIMG.ready = true;
+            LAPIMG.cbs.forEach(function (f) {
+                f();
+            });
+        }
+    }
+    LAPIMG.base.onload = done;
+    LAPIMG.base.src = LAP.base;
+    Object.keys(LAP.gears).forEach(function (k) {
+        var i = new Image();
+        i.onload = done;
+        i.src = LAP.gears[k].img;
+        LAPIMG.g[k] = i;
+    });
+}
+
+var LAPSPD = { g1: 1 / 9, g2: -1 / 7.4, g3: -1 / 7.1, c: 1 / 18 };
+function lapFrame(t) {
+    var list = document.querySelectorAll('canvas.lapc');
+    var any = false;
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    list.forEach(function (c) {
+        if (!c.offsetParent) {
+            return;
+        }
+        any = true;
+        var dpr = window.devicePixelRatio || 1;
+        var w = Math.round(c.clientWidth * dpr);
+        var h = Math.round(c.clientHeight * dpr);
+        if (c.width !== w || c.height !== h) {
+            c.width = w;
+            c.height = h;
+        }
+        var x = c.getContext('2d');
+        x.clearRect(0, 0, w, h);
+        x.imageSmoothingQuality = 'high';
+        var s = w / LAP.w;
+        var canF = 'filter' in x;
+        x.save();
+        if (dark && canF) {
+            x.filter = 'brightness(2.3) saturate(.8)';
+        }
+        x.drawImage(LAPIMG.base, 0, 0, w, h);
+        x.restore();
+        Object.keys(LAP.gears).forEach(function (k) {
+            var g = LAP.gears[k];
+            x.save();
+            x.translate((g.left + g.ox) * s, (g.top + g.oy) * s);
+            if (!still) {
+                x.rotate((t / 1000) * LAPSPD[k] * 2 * Math.PI);
+            }
+            if (k === 'c' && dark && canF) {
+                x.filter = 'brightness(2.3) saturate(.8)';
+            }
+            x.drawImage(LAPIMG.g[k], -g.ox * s, -g.oy * s, g.size * s, g.size * s);
+            x.restore();
+        });
+    });
+    if (any) {
+        requestAnimationFrame(lapFrame);
+    }
+    else {
+        LAPRUN = false;
+    }
+}
+
+function lapKick() {
+    if (LAPRUN) {
+        return;
+    }
+    lapLoad(function () {
+        if (!LAPRUN) {
+            LAPRUN = true;
+            requestAnimationFrame(lapFrame);
+        }
+    });
+}
+
+function lapHtml(cls) {
+    setTimeout(lapKick, 0);
+    return '<canvas class="lapc ' + (cls || '') + '" style="aspect-ratio:' + LAP.w + '/' + LAP.h + '"></canvas>';
+}
+
 function showMaint(m, loggedIn) {
     if (!m) {
         return;
@@ -1624,6 +1753,7 @@ function showMaint(m, loggedIn) {
     $('#mtm').textContent = m.message;
     $('#mtu').textContent = fmtDT(m.until);
     $('#mto').classList.remove('hide');
+    lapKick();
     tickMaint();
     clearInterval(maintTimer);
     maintTimer = setInterval(tickMaint, 1000);
@@ -1883,11 +2013,146 @@ function renderCrit() {
     $('#crit').innerHTML = criteria.map(function (sec) {
         return '<details data-id="' + sec.id + '"' + (critOpen[sec.id] ? ' open' : '') + ' ontoggle="critTg(this)"><summary>' + icon(sec.icon) + escapeHtml(sec.title) + '</summary><ul class="dc">' +
             sec.items.map(function (it) {
-                return '<li><span class="bd ' + it.k + '">' + (it.k === 'o' ? 'رسمي' : 'إرشاد') + '</span><span class="ct">' + escapeHtml(it.t) + '</span>' +
+                return '<li><span class="bd ' + it.k + '">' + (it.k === 'o' ? 'رسمي' : 'إرشاد') + '</span><span class="ct">' + (it.h ? cleanRich(it.h) : escapeHtml(it.t)) + '</span>' +
                     (ed ? '<span class="ia"><button class="ib" type="button" onclick="critDlg(\'edit\',\'' + sec.id + '\',\'' + it.id + '\')">' + icon('pencil', 15) + '</button><button class="ib d" type="button" onclick="critDlg(\'del\',\'' + sec.id + '\',\'' + it.id + '\')">' + icon('trash', 15) + '</button></span>' : '') + '</li>';
             }).join('') +
             (ed ? '<li><button class="btn g" type="button" onclick="critDlg(\'add\',\'' + sec.id + '\')">' + icon('plus', 16) + '<span>إضافة نقطة</span></button></li>' : '') + '</ul></details>';
     }).join('');
+}
+
+var RICH_OK = { B: 1, STRONG: 1, I: 1, EM: 1, U: 1, S: 1, STRIKE: 1, SPAN: 1, P: 1, DIV: 1, BR: 1, UL: 1, OL: 1, LI: 1, H2: 1, H3: 1, SUB: 1, SUP: 1 };
+var RICH_PROPS = { 'color': 1, 'background-color': 1, 'font-size': 1, 'font-family': 1, 'font-weight': 1, 'font-style': 1, 'text-decoration': 1, 'text-decoration-line': 1, 'text-align': 1, 'direction': 1 };
+function cleanRich(html) {
+    var doc = new DOMParser().parseFromString('<body>' + String(html || '') + '</body>', 'text/html');
+    function walk(n) {
+        Array.prototype.slice.call(n.childNodes).forEach(function (c) {
+            if (c.nodeType === 3) {
+                return;
+            }
+            if (c.nodeType !== 1 || !RICH_OK[c.nodeName]) {
+                c.remove();
+                return;
+            }
+            var st = c.getAttribute('style') || '';
+            Array.prototype.slice.call(c.attributes).forEach(function (a) {
+                c.removeAttribute(a.name);
+            });
+            var keep = [];
+            st.split(';').forEach(function (pair) {
+                var i = pair.indexOf(':');
+                var k = pair.slice(0, i).trim().toLowerCase();
+                var v = pair.slice(i + 1).trim();
+                if (RICH_PROPS[k] && v && !/url\(|expression|[<>\\]/i.test(v)) {
+                    keep.push(k + ':' + v);
+                }
+            });
+            if (keep.length) {
+                c.setAttribute('style', keep.join(';'));
+            }
+            walk(c);
+        });
+    }
+    walk(doc.body);
+    return doc.body.innerHTML;
+}
+
+var rteRange = null;
+function rteSave() {
+    var sel = window.getSelection();
+    var ed = $('#crt');
+    if (sel.rangeCount && ed && ed.contains(sel.anchorNode)) {
+        rteRange = sel.getRangeAt(0).cloneRange();
+    }
+}
+
+function rteRestore() {
+    $('#crt').focus();
+    if (rteRange) {
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(rteRange);
+    }
+}
+
+function rteExec(c, v) {
+    rteRestore();
+    document.execCommand('styleWithCSS', false, true);
+    document.execCommand(c, false, v || null);
+    rteSave();
+    rteCount();
+}
+
+function rteSize(px) {
+    if (!px) {
+        return;
+    }
+    rteExec('fontSize', '7');
+    $('#crt').querySelectorAll('font[size="7"],span[style*="xxx-large"]').forEach(function (n) {
+        if (n.tagName === 'FONT') {
+            var sp = document.createElement('span');
+            sp.style.cssText = n.style.cssText;
+            sp.innerHTML = n.innerHTML;
+            n.replaceWith(sp);
+            n = sp;
+        }
+        n.style.fontSize = px + 'px';
+    });
+    $('#rts').value = '';
+    rteCount();
+}
+
+function rteFont(f) {
+    if (f) {
+        rteExec('fontName', f);
+    }
+    $('#rtf').value = '';
+}
+
+function rteDir(d) {
+    rteRestore();
+    var ed = $('#crt');
+    function blk(x) {
+        while (x && x !== ed && !(x.nodeType === 1 && /^(DIV|P|LI|H2|H3)$/.test(x.nodeName))) {
+            x = x.parentNode;
+        }
+        return x;
+    }
+    var b = blk(window.getSelection().anchorNode);
+    if (!b || b === ed) {
+        document.execCommand('formatBlock', false, 'div');
+        b = blk(window.getSelection().anchorNode);
+    }
+    if (b && b !== ed) {
+        b.style.direction = d;
+        b.style.textAlign = d === 'rtl' ? 'right' : 'left';
+    }
+    rteSave();
+}
+
+function rteCount() {
+    var n = ($('#crt').innerText || '').replace(/\s+/g, ' ').trim().length;
+    var el = $('#rtn');
+    el.textContent = n + ' / 800';
+    el.classList.toggle('bad', n > 800);
+}
+
+function rteBtn(ic, tip, js) {
+    return '<button type="button" class="ib rtbtn" title="' + tip + '" onmousedown="event.preventDefault()" onclick="' + js + '">' + icon(ic, 16) + '</button>';
+}
+
+function rteBar() {
+    var sizes = [12, 14, 16, 18, 20, 24, 28, 32, 40];
+    return '<div class="rtb"><select id="rtf" title="الخط" onchange="rteFont(this.value)"><option value="">الخط</option><option>Tahoma</option><option>Arial</option><option>Times New Roman</option><option>Courier New</option><option>Segoe UI</option><option>Verdana</option><option>Georgia</option></select>' +
+        '<select id="rts" title="الحجم" onchange="rteSize(this.value)"><option value="">الحجم</option>' + sizes.map(function (z) {
+            return '<option>' + z + '</option>';
+        }).join('') + '</select>' +
+        rteBtn('bold', 'غامق', "rteExec('bold')") + rteBtn('italic', 'مائل', "rteExec('italic')") + rteBtn('underline', 'تحته خط', "rteExec('underline')") + rteBtn('strike', 'يتوسطه خط', "rteExec('strikeThrough')") +
+        '<label class="ib rtbtn" title="لون النص" onmousedown="rteSave()">' + icon('palette', 16) + '<input type="color" value="#2563eb" onchange="rteExec(\'foreColor\',this.value)"></label>' +
+        '<label class="ib rtbtn" title="تحديد بلون" onmousedown="rteSave()">' + icon('highlight', 16) + '<input type="color" value="#fde047" onchange="rteExec(\'hiliteColor\',this.value)"></label>' +
+        rteBtn('alignr', 'محاذاة لليمين', "rteExec('justifyRight')") + rteBtn('alignc', 'توسيط', "rteExec('justifyCenter')") + rteBtn('alignl', 'محاذاة لليسار', "rteExec('justifyLeft')") + rteBtn('alignj', 'ضبط', "rteExec('justifyFull')") +
+        rteBtn('list', 'قائمة نقطية', "rteExec('insertUnorderedList')") + rteBtn('listnum', 'قائمة رقمية', "rteExec('insertOrderedList')") +
+        rteBtn('rtl', 'اتجاه النص من اليسار لليمين', "rteDir('ltr')") +
+        rteBtn('undo', 'تراجع', "rteExec('undo')") + rteBtn('redo', 'إعادة', "rteExec('redo')") + rteBtn('clearfmt', 'مسح التنسيق', "rteExec('removeFormat')") + '</div>';
 }
 
 function critDlg(act, sid, iid) {
@@ -1898,15 +2163,26 @@ function critDlg(act, sid, iid) {
         return y.id === iid;
     }) : null;
     var title = act === 'add' ? 'إضافة نقطة' : act === 'edit' ? 'تعديل النقطة' : 'حذف النقطة';
-    gmOpen(title + ' — ' + sec.title, (act === 'del' ? '<p class="sub">' + escapeHtml(it.t) + '</p>' : '<label class="fl">النص</label><textarea id="crt" maxlength="800" style="height:9rem">' + (act === 'edit' ? escapeHtml(it.t) : '') + '</textarea>') +
-        '<div class="sa"><button class="btn" type="button" onclick="critSend(\'' + act + '\',\'' + sid + '\',\'' + (iid || '') + '\')"><span>' + (me.role === 'admin' ? 'حفظ' : 'إرسال الطلب للأدمن') + '</span></button></div><div class="err" id="cre"></div>');
+    var body = act === 'del' ? '<p class="sub">' + escapeHtml(it.t) + '</p>' : '<label class="fl">النص</label>' + rteBar() + '<div id="crt" class="rtc" contenteditable="true" dir="auto" onkeyup="rteSave();rteCount()" onmouseup="rteSave()" oninput="rteCount()">' + (act === 'edit' ? (it.h ? cleanRich(it.h) : escapeHtml(it.t)) : '') + '</div><small id="rtn" class="rtn">0 / 800</small>';
+    gmOpen(title + ' — ' + sec.title, body + '<div class="sa"><button class="btn" type="button" onclick="critSend(\'' + act + '\',\'' + sid + '\',\'' + (iid || '') + '\')"><span>' + (me.role === 'admin' ? 'حفظ' : 'إرسال الطلب للأدمن') + '</span></button></div><div class="err" id="cre"></div>');
+    rteRange = null;
+    if (act !== 'del') {
+        rteCount();
+    }
 }
 
 async function critSend(act, sid, iid) {
-    var t = act === 'del' ? '' : $('#crt').value;
-    var r = await api('/api/criteria/request', {
-        action: act, sectionId: sid, itemId: iid, text: t
-    });
+    var payload = { action: act, sectionId: sid, itemId: iid, text: '' };
+    if (act !== 'del') {
+        var ed = $('#crt');
+        payload.html = cleanRich(ed.innerHTML);
+        payload.text = (ed.innerText || '').replace(/\s+/g, ' ').trim();
+        if (payload.text.length > 800) {
+            $('#cre').textContent = translate('النص أطول من 800 حرف');
+            return;
+        }
+    }
+    var r = await api('/api/criteria/request', payload);
     if (r.error) {
         $('#cre').textContent = r.error;
         return;
@@ -1958,19 +2234,417 @@ function aiMsg(role, text) {
     return d;
 }
 
-async function askAi() {
-    var v = $('#ai').value.trim();
-    if (!v) {
+var aiFiles = [];
+var aiVoice = false;
+try {
+    aiVoice = localStorage.getItem('aiVoice') === '1';
+}
+catch (e) { }
+
+function aiVoiceUi() {
+    var b = $('#avoice');
+    b.innerHTML = icon(aiVoice ? 'volume' : 'volumeoff', 18);
+    b.classList.toggle('on', aiVoice);
+    b.title = LANG === 'en' ? (aiVoice ? 'Turn voice off' : 'Turn voice on') : (aiVoice ? 'إيقاف الصوت' : 'تفعيل الصوت');
+}
+
+function aiVoiceToggle() {
+    aiVoice = !aiVoice;
+    try {
+        localStorage.setItem('aiVoice', aiVoice ? '1' : '0');
+    }
+    catch (e) { }
+    if (!aiVoice) {
+        ttsStop();
+    }
+    aiVoiceUi();
+}
+
+var ttsGen = 0;
+var ttsAudio = null;
+function ttsStop() {
+    ttsGen++;
+    if (ttsAudio) {
+        ttsAudio.pause();
+        ttsAudio = null;
+    }
+}
+
+function ttsChunks(text) {
+    var t = String(text || '').replace(/\x60\x60\x60[\s\S]*?\x60\x60\x60/g, ' ').replace(/https?:\/\/\S+/g, ' ').replace(/[*#_>\x60|~]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 900);
+    var parts = t.match(/[^.!?؟،,;:\n]+[.!?؟،,;:]?/g) || [];
+    var out = [];
+    var cur = '';
+    parts.forEach(function (p) {
+        p = p.trim();
+        if (!p) {
+            return;
+        }
+        while (p.length > 190) {
+            if (cur) {
+                out.push(cur);
+                cur = '';
+            }
+            out.push(p.slice(0, 190));
+            p = p.slice(190);
+        }
+        if ((cur + ' ' + p).length > 190) {
+            out.push(cur);
+            cur = p;
+        }
+        else {
+            cur = (cur + ' ' + p).trim();
+        }
+    });
+    if (cur) {
+        out.push(cur);
+    }
+    return out.filter(Boolean);
+}
+
+async function ttsFetch(t) {
+    var r = await fetch('/api/ai/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: t }) });
+    if (!r.ok) {
+        var j = await r.json().catch(function () {
+            return {};
+        });
+        throw new Error(j.error || 'تعذر توليد الصوت');
+    }
+    return URL.createObjectURL(await r.blob());
+}
+
+function ttsPlay(url, gen) {
+    return new Promise(function (res) {
+        if (gen !== ttsGen) {
+            URL.revokeObjectURL(url);
+            res();
+            return;
+        }
+        var a = new Audio(url);
+        ttsAudio = a;
+        a.onended = a.onerror = function () {
+            URL.revokeObjectURL(url);
+            res();
+        };
+        a.play().catch(function () {
+            res();
+        });
+    });
+}
+
+async function ttsSpeak(text) {
+    if (!aiVoice) {
         return;
     }
+    ttsStop();
+    var gen = ttsGen;
+    var ch = ttsChunks(text);
+    if (!ch.length) {
+        return;
+    }
+    var p = ttsFetch(ch[0]);
+    for (var i = 0; i < ch.length; i++) {
+        var url;
+        try {
+            url = await p;
+        }
+        catch (e) {
+            if (gen === ttsGen) {
+                $('#aierr').textContent = translate(e.message);
+            }
+            return;
+        }
+        if (gen !== ttsGen) {
+            URL.revokeObjectURL(url);
+            return;
+        }
+        if (i + 1 < ch.length) {
+            p = ttsFetch(ch[i + 1]);
+            p.catch(function () { });
+        }
+        await ttsPlay(url, gen);
+    }
+}
+
+function aiTray() {
+    var t = $('#atray');
+    t.classList.toggle('hide', !aiFiles.length);
+    t.innerHTML = aiFiles.map(function (a, i) {
+        return '<span class="achip">' + (a.kind === 'img' ? '<img src="' + a.data + '" alt="">' : icon('file', 14)) + '<em>' + escapeHtml(a.name) + '</em><button type="button" onclick="aiDrop(' + i + ')" aria-label="x">' + icon('x', 12) + '</button></span>';
+    }).join('');
+}
+
+function aiDrop(i) {
+    aiFiles.splice(i, 1);
+    aiTray();
+}
+
+function aiImgData(src, max, q) {
+    return new Promise(function (res, rej) {
+        var im = new Image();
+        im.onload = function () {
+            var s = Math.min(1, max / Math.max(im.width, im.height));
+            var c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(im.width * s));
+            c.height = Math.max(1, Math.round(im.height * s));
+            c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+            res(c.toDataURL('image/jpeg', q));
+        };
+        im.onerror = rej;
+        im.src = src;
+    });
+}
+
+function aiVideoFrames(file) {
+    return new Promise(function (res, rej) {
+        var v = document.createElement('video');
+        var url = URL.createObjectURL(file);
+        var out = [];
+        v.muted = true;
+        v.playsInline = true;
+        v.preload = 'auto';
+        v.src = url;
+        v.onerror = function () {
+            URL.revokeObjectURL(url);
+            rej(new Error('video'));
+        };
+        v.onloadedmetadata = function () {
+            var d = v.duration && isFinite(v.duration) ? v.duration : 1;
+            var ts = [0.1, 0.5, 0.9].map(function (x) {
+                return Math.max(0, Math.min(d - 0.1, d * x));
+            });
+            var i = 0;
+            v.onseeked = function () {
+                var s = Math.min(1, 960 / Math.max(v.videoWidth, v.videoHeight, 1));
+                var c = document.createElement('canvas');
+                c.width = Math.max(1, Math.round(v.videoWidth * s));
+                c.height = Math.max(1, Math.round(v.videoHeight * s));
+                c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+                out.push(c.toDataURL('image/jpeg', 0.7));
+                i++;
+                if (i >= ts.length) {
+                    URL.revokeObjectURL(url);
+                    res(out);
+                }
+                else {
+                    v.currentTime = ts[i];
+                }
+            };
+            v.currentTime = ts[0];
+        };
+    });
+}
+
+function loadPdfJs() {
+    return new Promise(function (res, rej) {
+        if (window.pdfjsLib) {
+            res(window.pdfjsLib);
+            return;
+        }
+        var s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        s.onload = function () {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            res(window.pdfjsLib);
+        };
+        s.onerror = rej;
+        document.head.appendChild(s);
+    });
+}
+
+async function aiPdfText(file) {
+    var lib = await loadPdfJs();
+    var doc = await lib.getDocument({ data: await file.arrayBuffer() }).promise;
+    var out = '';
+    for (var p = 1; p <= Math.min(doc.numPages, 15) && out.length < 12000; p++) {
+        var pg = await doc.getPage(p);
+        var tc = await pg.getTextContent();
+        out += tc.items.map(function (i) {
+            return i.str;
+        }).join(' ') + '\n';
+    }
+    return out.slice(0, 12000);
+}
+
+function blobToDataUrl(b) {
+    return new Promise(function (res, rej) {
+        var f = new FileReader();
+        f.onload = function () {
+            res(f.result);
+        };
+        f.onerror = rej;
+        f.readAsDataURL(b);
+    });
+}
+
+var TEXT_EXT = /\.(txt|md|csv|json|js|ts|py|html|css|java|c|cpp|cs|xml|sql|php|log|ini|yml|yaml)$/i;
+async function aiPick(files) {
+    var err = $('#aierr');
+    err.textContent = '';
+    for (var f of Array.prototype.slice.call(files)) {
+        if (aiFiles.length >= 6) {
+            err.textContent = translate('الحد الأقصى 6 مرفقات');
+            break;
+        }
+        if (f.size > 25 * 1024 * 1024) {
+            err.textContent = translate('الملف أكبر من 25MB') + ': ' + f.name;
+            continue;
+        }
+        var imgs = aiFiles.filter(function (a) {
+            return a.kind === 'img';
+        }).length;
+        try {
+            if (f.type.indexOf('image/') === 0) {
+                if (imgs >= 3) {
+                    err.textContent = translate('الحد الأقصى 3 صور');
+                    continue;
+                }
+                var u = await blobToDataUrl(f);
+                aiFiles.push({ kind: 'img', name: f.name, data: await aiImgData(u, 1280, 0.82) });
+            }
+            else if (f.type.indexOf('video/') === 0) {
+                if (imgs >= 3) {
+                    err.textContent = translate('الحد الأقصى 3 صور');
+                    continue;
+                }
+                err.textContent = translate('جار قراءة الفيديو');
+                var fr = await aiVideoFrames(f);
+                fr.slice(0, 3 - imgs).forEach(function (d, i) {
+                    aiFiles.push({ kind: 'img', frame: true, name: f.name + ' #' + (i + 1), data: d });
+                });
+                err.textContent = '';
+            }
+            else if (f.type.indexOf('audio/') === 0) {
+                err.textContent = translate('جار تحويل الصوت');
+                var au = await blobToDataUrl(f);
+                var r = await api('/api/ai/stt', { audio: au, lang: LANG === 'en' ? 'en' : 'ar', fix: false });
+                if (r.error) {
+                    err.textContent = translate(r.error);
+                    continue;
+                }
+                aiFiles.push({ kind: 'text', name: f.name, text: r.text.slice(0, 12000) });
+                err.textContent = '';
+            }
+            else if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') {
+                err.textContent = translate('جار قراءة الملف');
+                var tx = await aiPdfText(f);
+                if (!tx.trim()) {
+                    err.textContent = translate('لا يوجد نص قابل للقراءة في الملف') + ': ' + f.name;
+                    continue;
+                }
+                aiFiles.push({ kind: 'text', name: f.name, text: tx });
+                err.textContent = '';
+            }
+            else if (f.type.indexOf('text/') === 0 || TEXT_EXT.test(f.name)) {
+                aiFiles.push({ kind: 'text', name: f.name, text: (await f.text()).slice(0, 12000) });
+            }
+            else {
+                err.textContent = translate('نوع الملف غير مدعوم') + ': ' + f.name;
+            }
+        }
+        catch (e) {
+            err.textContent = translate('تعذر قراءة الملف') + ': ' + f.name;
+        }
+        aiTray();
+    }
+    aiTray();
+}
+
+var aiRec = null;
+async function aiMic() {
+    if (aiRec) {
+        aiRec.stop();
+        return;
+    }
+    var st;
+    try {
+        st = await navigator.mediaDevices.getUserMedia({ audio: true });
+    }
+    catch (e) {
+        $('#aierr').textContent = translate('تعذر الوصول للميكروفون');
+        return;
+    }
+    var chunks = [];
+    var mime = window.MediaRecorder && MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
+    aiRec = new MediaRecorder(st, mime ? { mimeType: mime } : {});
+    aiRec.ondataavailable = function (e) {
+        if (e.data && e.data.size) {
+            chunks.push(e.data);
+        }
+    };
+    aiRec.onstop = async function () {
+        st.getTracks().forEach(function (t) {
+            t.stop();
+        });
+        var type = aiRec.mimeType || 'audio/webm';
+        aiRec = null;
+        $('#amic').classList.remove('rec');
+        var blob = new Blob(chunks, { type: type });
+        if (blob.size < 1500) {
+            return;
+        }
+        if (blob.size > 10 * 1024 * 1024) {
+            $('#aierr').textContent = translate('التسجيل كبير جدا');
+            return;
+        }
+        $('#aierr').textContent = translate('جار تحويل الصوت');
+        var r = await api('/api/ai/stt', { audio: await blobToDataUrl(blob), lang: LANG === 'en' ? 'en' : 'ar' });
+        if (r.error) {
+            $('#aierr').textContent = translate(r.error);
+            return;
+        }
+        $('#aierr').textContent = '';
+        var i = $('#ai');
+        i.value = ((i.value ? i.value + ' ' : '') + r.text).slice(0, 1500);
+        i.focus();
+    };
+    aiRec.start();
+    $('#amic').classList.add('rec');
+    setTimeout(function () {
+        if (aiRec && aiRec.state === 'recording') {
+            aiRec.stop();
+        }
+    }, 120000);
+}
+
+async function askAi() {
+    var v = $('#ai').value.trim();
+    var atts = aiFiles.slice();
+    if (!v && !atts.length) {
+        return;
+    }
+    if (!v) {
+        v = LANG === 'en' ? 'Please look at the attached file(s) and tell me what they contain.' : 'انظر إلى الملفات المرفقة وأخبرني بما فيها.';
+    }
+    ttsStop();
+    var imgs = atts.filter(function (a) {
+        return a.kind === 'img';
+    });
+    var txt = atts.filter(function (a) {
+        return a.kind === 'text';
+    }).map(function (a) {
+        return '\n\n[' + a.name + ']\n' + a.text;
+    }).join('').slice(0, 14000);
+    var note = imgs.some(function (a) {
+        return a.frame;
+    }) ? '\n\n(المرفقات لقطات من فيديو بالترتيب الزمني)' : '';
     $('#ai').value = '';
+    aiFiles = [];
+    aiTray();
     $('#aierr').textContent = '';
-    aiMsg('user', v);
-    aiHist.push({ role: 'user', content: v });
+    var um = aiMsg('user', v);
+    if (atts.length) {
+        um.insertAdjacentHTML('beforeend', '<div class="aiat">' + atts.map(function (a) {
+            return '<span class="achip">' + (a.kind === 'img' ? '<img src="' + a.data + '" alt="">' : icon('file', 14)) + '<em>' + escapeHtml(a.name) + '</em></span>';
+        }).join('') + '</div>');
+    }
+    aiHist.push({ role: 'user', content: v + txt + note });
     var w = aiMsg('assistant', 'جار التفكير');
     w.classList.add('typing');
     $('#asend').disabled = true;
-    var r = await api('/api/ai', { messages: aiHist });
+    var r = await api('/api/ai', { messages: aiHist, images: imgs.map(function (a) {
+        return a.data;
+    }) });
     $('#asend').disabled = false;
     w.remove();
     if (r.error) {
@@ -1980,6 +2654,7 @@ async function askAi() {
     }
     aiHist.push({ role: 'assistant', content: r.reply });
     aiMsg('assistant', r.reply);
+    ttsSpeak(r.reply);
 }
 
 function openAi() {
@@ -1991,6 +2666,7 @@ function openAi() {
 
 function closeAi() {
     $('#aiw').classList.add('hide');
+    ttsStop();
 }
 
 document.addEventListener('keydown', function (e) {
@@ -1999,6 +2675,9 @@ document.addEventListener('keydown', function (e) {
     }
 });
 function clearAi() {
+    ttsStop();
+    aiFiles = [];
+    aiTray();
     aiHist = [];
     $('#al').innerHTML = '';
     $('#aierr').textContent = '';
@@ -2010,6 +2689,11 @@ $('#ai').addEventListener('keydown', function (e) {
         askAi();
     }
 });
+$('#afile').addEventListener('change', function () {
+    aiPick(this.files);
+    this.value = '';
+});
+aiVoiceUi();
 clearAi();
 $('#ci').addEventListener('input', function () {
     var v = this.value;
@@ -2672,7 +3356,82 @@ var ENGLISH = {
     'أدخل الاسم الكامل': 'Enter the full name', 'كلمة المرور 6 أحرف على الأقل': 'Password must be at least 6 characters', 'هذا الاسم مسجل مسبقا': 'This name is already registered', 'غير مسموح': 'Not allowed', 'لا يمكن حذف الأدمن': 'The admin cannot be deleted', 'صورة غير صالحة': 'Invalid image', 'غير موجود': 'Not found',
     'رمز الطالب غير صحيح': 'Incorrect student code', 'الاسم أو كلمة المرور غير صحيحة': 'Incorrect name or password', 'محاولات كثيرة انتظر 10 دقائق': 'Too many attempts, wait 10 minutes', 'فشل التحقق أعد المحاولة': 'Verification failed, try again', 'تعذر ال بخدمة التحقق': 'Could not reach the verification service', 'تعذر تحميل الكابتشا (تحقق من الإنترنت)': 'Could not load the CAPTCHA (check your internet)', 'الملف كبير جدا (الحد 300MB)': 'File too large (max 300MB)', 'خطأ في ال': 'Connection error', 'خطأ في الخادم': 'Server error',
     'معايير علامة D (Distinction)': 'Criteria for grade D (Distinction)', 'رسمي': 'Official', 'إرشاد': 'Guidance', 'رابط': 'Link', 'المراجع': 'References',
-    'المكتبة': 'Library', 'ابحث باسم الكتاب': 'Search by book title', 'الكل': 'All', 'مكتبة كفرنجه': 'Kafranjah library', 'بوابة التميز': 'Excellence portal', 'لا توجد نتائج': 'No results', 'كتب ومراجع تكنولوجيا المعلومات والبرمجة وبيتك، الروابط تفتح الموقع الأصلي': 'IT, programming and BTEC books and references. Links open the original site'
+    'المكتبة': 'Library', 'ابحث باسم الكتاب': 'Search by book title', 'الكل': 'All', 'مكتبة كفرنجه': 'Kafranjah library', 'بوابة التميز': 'Excellence portal', 'لا توجد نتائج': 'No results', 'كتب ومراجع تكنولوجيا المعلومات والبرمجة وبيتك، الروابط تفتح الموقع الأصلي': 'IT, programming and BTEC books and references. Links open the original site',
+    "ينصح بها": "Recommended",
+    "الصف العاشر": "Grade 10",
+    "كتب كفرنجه": "Kafranjah books",
+    "مصدر خارجي": "External source",
+    "الترتيب الافتراضي": "Default order",
+    "آخر استخدام": "Last used",
+    "الأعلى زيارات": "Most visited",
+    "الأعلى تقييماً": "Top rated",
+    "كل الأقسام": "All categories",
+    "زيارات": "Visits",
+    "قيّم بنجمة": "Rate with a star",
+    "الآن": "now",
+    "د": "min",
+    "س": "h",
+    "يوم": "d",
+    "بايثون": "Python",
+    "برمجة عامة": "General programming",
+    "ويب": "Web",
+    "أندرويد": "Android",
+    "ألعاب": "Games",
+    "إكسل": "Excel",
+    "شبكات": "Networks",
+    "أمن سيبراني": "Cyber security",
+    "ذكاء اصطناعي": "Artificial intelligence",
+    "قواعد بيانات": "Databases",
+    "تصميم": "Design",
+    "دعم فني": "Tech support",
+    "إدارة مشاريع": "Project management",
+    "تكنولوجيا المعلومات": "Information technology",
+    "BTEC وواجبات": "BTEC and assignments",
+    "النص أطول من 800 حرف": "Text is longer than 800 characters",
+    "النص": "Text",
+    "حفظ": "Save",
+    "إرسال الطلب للأدمن": "Send request to admin",
+    "إضافة نقطة": "Add item",
+    "تعديل النقطة": "Edit item",
+    "حذف النقطة": "Delete item",
+    "تم التعديل": "Updated",
+    "تم إرسال الطلب للأدمن بانتظار الموافقة": "Request sent to the admin for approval",
+    "تفعيل الصوت": "Turn voice on",
+    "إيقاف الصوت": "Turn voice off",
+    "إرفاق ملف": "Attach a file",
+    "تسجيل صوتي": "Voice recording",
+    "جار تحويل الصوت": "Converting speech to text",
+    "تعذر الوصول للميكروفون": "Cannot access the microphone",
+    "نوع الملف غير مدعوم": "Unsupported file type",
+    "تعذر قراءة الملف": "Could not read the file",
+    "الحد الأقصى 6 مرفقات": "Maximum 6 attachments",
+    "الحد الأقصى 3 صور": "Maximum 3 images",
+    "الملف أكبر من 25MB": "File is larger than 25MB",
+    "جار قراءة الفيديو": "Reading the video",
+    "جار قراءة الملف": "Reading the file",
+    "لا يوجد نص قابل للقراءة في الملف": "No readable text in the file",
+    "التسجيل كبير جدا": "The recording is too large",
+    "تعذر توليد الصوت": "Could not generate the voice",
+    "جار التفكير": "Thinking",
+    "حالة قواعد البيانات": "Database status",
+    "مستقرة": "Stable",
+    "متوسطة": "Fair",
+    "متعطلة": "Down",
+    "تفاصيل": "Details",
+    "إعادة المحاولة": "Retry",
+    "غير مضبوط: البيانات محلية فقط": "Not configured: data is local only",
+    "الحالة": "Status",
+    "زمن الاستجابة": "Response time",
+    "المساحة المستخدمة": "Used space",
+    "آخر اتصال ناجح": "Last successful connection",
+    "ما زالت هناك قاعدة بيانات فيها مشكلة": "A database still has a problem",
+    "كل القواعد مستقرة": "All databases are stable",
+    "القاعدة تعمل لكن أداءها أو مساحتها تحتاج انتباه.": "The database works but its performance or space needs attention.",
+    "تأكد أن رابط الاتصال (MONGODB_URI) صحيح وكلمة المرور بدون رموز خاصة.": "Check that the connection string (MONGODB_URI) is correct and the password has no special characters.",
+    "من Atlas افتح Network Access وتأكد من السماح للعنوان 0.0.0.0/0.": "In Atlas open Network Access and allow 0.0.0.0/0.",
+    "تأكد أن الكلستر شغال وليس متوقفا (Paused) من لوحة Atlas.": "Make sure the cluster is running and not paused in Atlas.",
+    "اضغط إعادة المحاولة بعد الإصلاح.": "Press Retry after fixing it.",
+    "الذكاء الاصطناعي لم يقرأ الصور": "The AI could not read the images"
 };
 function translate(t) {
     if (LANG !== 'en') {
@@ -2747,165 +3506,345 @@ if (LANG === 'en') {
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
 }
 
+var dbSt = null;
+var dbTimer = null;
+var DB_LBL = { ok: 'مستقرة', slow: 'متوسطة', down: 'متعطلة', connecting: 'متعطلة' };
+function dbCls(s) {
+    return s === 'ok' ? 'ok' : s === 'slow' ? 'warn' : 'bad';
+}
+
+async function loadDbs() {
+    var r = await api('/api/admin/db');
+    if (r && r.shards) {
+        dbSt = r;
+        renderDbs();
+    }
+    if (!dbTimer) {
+        dbTimer = setInterval(function () {
+            if (cur === 'v4' && me && me.role === 'admin') {
+                loadDbs();
+            }
+        }, 15000);
+    }
+}
+
+function renderDbs() {
+    var box = $('#dbs');
+    if (!box || !dbSt) {
+        return;
+    }
+    $('#dbn').textContent = dbSt.configured ? '(' + dbSt.shards.length + ')' : '';
+    if (!dbSt.configured) {
+        box.innerHTML = '<div class="dbc"><span class="dot"></span><div><b>MongoDB</b><small>' + translate('غير مضبوط: البيانات محلية فقط') + '</small></div></div>';
+        return;
+    }
+    box.innerHTML = dbSt.shards.map(function (s) {
+        var c = dbCls(s.state);
+        return '<div class="dbc ' + c + '"><span class="dot"></span><div><b>' + escapeHtml(s.label) + ' · ' + translate(DB_LBL[s.state] || 'متعطلة') + '</b><small>' + escapeHtml(s.host) + ' · ' + (s.state === 'down' ? '—' : s.ms + 'ms') + ' · ' + s.usedMB + ' / ' + s.limitMB + 'MB</small></div>' +
+            (c !== 'ok' ? '<button class="btn" type="button" onclick="dbDetails(' + s.id + ')"><span>' + translate('تفاصيل') + '</span></button>' : '') + '</div>';
+    }).join('');
+}
+
+function dbDetails(i) {
+    var s = dbSt.shards.find(function (x) {
+        return x.id === i;
+    });
+    var c = dbCls(s.state);
+    var steps = s.state === 'down' ? '<ol class="dbfix"><li>' + translate('تأكد أن رابط الاتصال (MONGODB_URI) صحيح وكلمة المرور بدون رموز خاصة.') + '</li><li>' + translate('من Atlas افتح Network Access وتأكد من السماح للعنوان 0.0.0.0/0.') + '</li><li>' + translate('تأكد أن الكلستر شغال وليس متوقفا (Paused) من لوحة Atlas.') + '</li><li>' + translate('اضغط إعادة المحاولة بعد الإصلاح.') + '</li></ol>' : '<p class="sub">' + translate('القاعدة تعمل لكن أداءها أو مساحتها تحتاج انتباه.') + '</p>';
+    gmOpen(s.label + ' · ' + translate(DB_LBL[s.state] || 'متعطلة'), '<div class="dbc ' + c + '"><span class="dot"></span><div><b>' + escapeHtml(s.host) + '</b><small>' + escapeHtml(s.db || '') + '</small></div></div>' +
+        '<div class="dbkv"><span>' + translate('الحالة') + '</span><b>' + translate(DB_LBL[s.state] || 'متعطلة') + '</b><span>' + translate('زمن الاستجابة') + '</span><b>' + (s.state === 'down' ? '—' : s.ms + 'ms') + '</b><span>' + translate('المساحة المستخدمة') + '</span><b>' + s.usedMB + ' / ' + s.limitMB + 'MB</b><span>' + translate('آخر اتصال ناجح') + '</span><b>' + (s.lastOk ? new Date(s.lastOk).toLocaleString(LANG === 'en' ? 'en-GB' : 'ar-JO') : '—') + '</b></div>' +
+        (s.error ? '<div class="err">' + escapeHtml(s.error) + '</div>' : '') + steps +
+        '<div class="sa"><button class="btn" type="button" id="dbretry" onclick="dbRetry()"><i data-i="refresh"></i><span>' + translate('إعادة المحاولة') + '</span></button></div>');
+}
+
+async function dbRetry() {
+    var b = $('#dbretry');
+    if (b) {
+        b.disabled = true;
+    }
+    var r = await api('/api/admin/db/retry', {});
+    if (r && r.shards) {
+        dbSt = r;
+        renderDbs();
+        closeM('gm');
+        var bad = r.shards.filter(function (x) {
+            return x.state !== 'ok';
+        });
+        toast(bad.length ? 'ما زالت هناك قاعدة بيانات فيها مشكلة' : 'كل القواعد مستقرة');
+    }
+}
+
 var LIBA = 'https://www.btec-school-library.com/books/view/';
-var LIBB = 'https://btec-jo-support.com/library/unit/2d74757680f15d40e98cd1884344f90379380692a210119afb91c4a1dea6a701:';
-var LIBBQ = '?grade=10&major=%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7+%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA';
 var LIB = [
-    ["a", "Level 2 · U1 Using Technology", "التكنولوجيا الحديثة", 65],
-    ["a", "Level 2 · U1 Using Technology", "Social Media Marketing", 63],
-    ["a", "Level 2 · U1 Using Technology", "استخدام تكنولوجيا لخدمة لذوي احتياجات الخاصة", 68],
-    ["a", "Level 2 · U1 Using Technology", "Information Technology", 60],
-    ["a", "Level 2 · U1 Using Technology", "{مادة أتمتة العمليات التكنولوجية} Technology Processes Automation", 58],
-    ["a", "Level 2 · U2 Modeling", "MICROSOFT EXCEL 2013", 67],
-    ["a", "Level 2 · U2 Modeling", "MICROSOFT EXCEL 2007", 66],
-    ["a", "Level 2 · U2 Modeling", "office 2013", 64],
-    ["a", "Level 2 · U2 Modeling", "الماكرو في الاكسل", 61],
-    ["a", "Level 2 · U2 Modeling", "Advanced Excel Tutorial", 59],
-    ["a", "Level 2 · U2 Modeling", "Advanced Excel Functions", 57],
-    ["a", "Level 2 · U2 Modeling", "Excel 2010", 62],
-    ["a", "Level 2 · U4 Networking", "Networking for Dummies", 70],
-    ["a", "Level 2 · U4 Networking", "الشبكات اللاسلكية", 75],
-    ["a", "Level 2 · U4 Networking", "شبكـــــات ( 1 ) LAN", 78],
-    ["a", "Level 2 · U4 Networking", "الشَبَكــات", 79],
-    ["a", "Level 2 · U4 Networking", "دعم الفني", 81],
-    ["a", "Level 2 · U4 Networking", "شبكات المعلومات", 72],
-    ["a", "Level 2 · U5 Python", "The Python Book_ The ultimate guide to coding with Python", 69],
-    ["a", "Level 2 · U5 Python", "Beginning Programming for Dummies", 71],
-    ["a", "Level 2 · U5 Python", "بايثون", 73],
-    ["a", "Level 2 · U6 Design", "Digital Colour in Graphic Design", 76],
-    ["a", "Level 2 · U6 Design", "Drawing Cartoons & Comics for Dummies", 77],
-    ["a", "Level 2 · U6 Design", "التصميم في الطبيعة", 80],
-    ["a", "Level 2 · U6 Design", "تعليم التصميم بالفوتوشوب", 82],
-    ["a", "Level 2 · U6 Design", "Mastering Photoshop for Web Design", 83],
-    ["a", "Level 2 · U7 Web Programming", "WordPress Web Design For Dummies", 84],
-    ["a", "Level 2 · U7 Web Programming", "Building a Website for Dummies", 85],
-    ["a", "Level 2 · U7 Web Programming", "Web Design with HTML and CSS", 87],
-    ["a", "Level 2 · U7 Web Programming", "Introduction to Website Design and Development", 88],
-    ["a", "Level 2 · U7 Web Programming", "Web Animation using JavaScript_ Develop & Design", 90],
-    ["a", "Level 2 · U7 Web Programming", "html & css", 91],
-    ["a", "Level 2 · U8 Android", "الاندرويد استوديو بالعربي", 89],
-    ["a", "Level 2 · U8 Android", "Android Programming Tutorials", 86],
-    ["a", "Level 2 · U8 Android", "تعليمات الاساسيات الاندرويد استديو بالعربي باستخدام منصة Android Studio", 92],
-    ["a", "Level 2 · U8 Android", "Android Tutorial - Tutorials Point", 95],
-    ["a", "Level 2 · U8 Android", "تطوير تطبيقات اندرويد", 97],
-    ["a", "Level 2 · U9 Games", "Build your own 2D Game Engine and Create Great Web Games_ Using HTML5, JavaScript, and WebGL", 93],
-    ["a", "Level 2 · U9 Games", "Game Engine Architecture", 94],
-    ["a", "Level 2 · U9 Games", "تحديد Vertexes في Transformed", 98],
-    ["a", "Level 2 · U9 Games", "3D Game Programming", 99],
-    ["a", "Level 2 · U9 Games", "كتاب تعلم برمجة الألعاب باستخدام محرك الألعاب Unity 3D", 96],
-    ["a", "Level 2 · Grade 10 · Units 1 and 2", "Units 1 and 2", 324],
-    ["a", "Level 3 · U1 Technology Systems", "Information Technology", 100],
-    ["a", "Level 3 · U1 Technology Systems", "مادة أتمتة العمليات التكنولوجية", 101],
-    ["a", "Level 3 · U1 Technology Systems", "استخدام تكنولوجيا المعلومات لذوي الاحتياجات الخاصة", 104],
-    ["a", "Level 3 · U1 Technology Systems", "Social Media Marketing", 106],
-    ["a", "Level 3 · U1 Technology Systems", "التكنولوجيا الحديثة", 108],
-    ["a", "Level 3 · U4 Programming", "Beginning Programming for Dummies", 103],
-    ["a", "Level 3 · U4 Programming", "بايثون", 105],
-    ["a", "Level 3 · U4 Programming", "The Python Book_ The ultimate guide to coding with Python", 107],
-    ["a", "Level 3 · U6 Web Programming", "Introduction to Website Design and Development", 109],
-    ["a", "Level 3 · U6 Web Programming", "Building a Website for Dummies", 110],
-    ["a", "Level 3 · U6 Web Programming", "Web Animation using JavaScript_ Develop & Design", 113],
-    ["a", "Level 3 · U6 Web Programming", "HTML&CSS", 114],
-    ["a", "Level 3 · U6 Web Programming", "WordPress Web Design For Dummies", 116],
-    ["a", "Level 3 · U6 Web Programming", "Web Design with HTML and CSS", 118],
-    ["a", "Level 3 · U7 Mobile Application", "الاندرويد استوديو بالعربي", 111],
-    ["a", "Level 3 · U7 Mobile Application", "Android Programming Tutorials", 112],
-    ["a", "Level 3 · U7 Mobile Application", "تعليم اساسيات الاندريود بالعربي", 115],
-    ["a", "Level 3 · U7 Mobile Application", "تطوير تطبيقات اندرويد", 117],
-    ["a", "Level 3 · U7 Mobile Application", "Download Android Tutorial", 119],
-    ["a", "Level 3 · U8 Games", "Build your own 2D Game Engine and Create Great Web Games_ Using HTML5, JavaScript, and WebGL", 122],
-    ["a", "Level 3 · U8 Games", "Game Engine Architecture", 123],
-    ["a", "Level 3 · U8 Games", "تحديد ال Vertexes في Transformed", 124],
-    ["a", "Level 3 · U8 Games", "3D Game Programming", 126],
-    ["a", "Level 3 · U8 Games", "كتاب تعلم برمجة الألعاب باستخدام محرك الألعاب Unity 3D", 120],
-    ["a", "Level 3 · U9 Project Management", "تقنية المدينة(ادارة المشاريع)", 121],
-    ["a", "Level 3 · U9 Project Management", "Project Management Basics", 125],
-    ["a", "Level 3 · U9 Project Management", "Practical Project Management", 127],
-    ["a", "Level 3 · U9 Project Management", "ادارة المشاريع وفق منهجيةPML", 130],
-    ["a", "Level 3 · U9 Project Management", "Project Management", 131],
-    ["a", "Level 3 · U11 Cyber Security", "CompTIA Linux + For Cyber Security", 129],
-    ["a", "Level 3 · U11 Cyber Security", "الحرب السيبرانية", 132],
-    ["a", "Level 3 · U11 Cyber Security", "Hacking For Dummies, 3rd Edition", 133],
-    ["a", "Level 3 · U11 Cyber Security", "مقدمة في الأمن السيبراني 0.2", 128],
-    ["a", "Level 3 · U12 Customer Support", "customer service training 101", 134],
-    ["a", "Level 3 · U12 Customer Support", "البروتوكول و خدمة الزبائن", 136],
-    ["a", "Level 3 · U12 Customer Support", "كتاب الدعم الفني الشامل للمنتدٌات", 139],
-    ["a", "Level 3 · U12 Customer Support", "مشاكل و حلول الرام", 141],
-    ["a", "Level 3 · U12 Customer Support", "دليل دعم الفني و الصيانة", 144],
-    ["a", "Level 3 · U21 Artificial Intelligence", "Artificial Intelligence for Dummies", 135],
-    ["a", "Level 3 · U21 Artificial Intelligence", "Introduction to Artificial Intelligence", 137],
-    ["a", "Level 3 · U21 Artificial Intelligence", "Artificial Intelligence A Modern Approach (3rd Edition)", 138],
-    ["a", "Level 3 · U21 Artificial Intelligence", "Artificial Intelligence", 140],
-    ["a", "Level 3 · U21 Artificial Intelligence", "Machine Learning_ Step-by-Step Guide To Implement Machine Learning Algorithms with Python", 142],
-    ["a", "Level 3 · U21 Artificial Intelligence", "تربية رقمية", 143],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U04 AAB Learning Aim A V01", 205],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U04 AAB Learning Aim A V01 Oct-23 (Arabic)", 214],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U04 AAB Learning Aim BC", 221],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U04 AAB Learning Aim BC V01 Oct-23 (Arabic)", 208],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U05 AAB Learning Aim A V01 Dec-24 (Arabic)", 207],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U05 AAB Learning Aim A V01 Oct-23 (Arabic)", 219],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U05 AAB Learning Aim B,C", 222],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U05 AAB Learning Aim BC V01 Oct-23 (Arabic)", 217],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U06 AAB Learning Aim A V01", 211],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U06 AAB Learning Aim A V01 Oct-23 (Arabic)", 210],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U06 AAB Learning Aim BC", 209],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U06 AAB Learning Aim BC V01 Oct-23 (Arabic)", 218],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U07 AAB Learning Aim A", 223],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U07 AAB Learning Aim BC", 226],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U07 AAB Learning Aim ABC V01 Oct-23 (Arabic)", 215],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U08 AAB Learning Aim A", 224],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U08 AAB Learning Aim A V01 Oct-23 (Arabic)", 216],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U08 AAB Learning Aim BC", 225],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U08 AAB Learning Aim BC V01 Oct-23 (Arabic)", 212],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U09 AAB Learning Aim A", 228],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U09 AAB Learning Aim A V01 Oct-23", 206],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U09 AAB Learning Aim BC", 227],
-    ["a", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U09 AAB Learning Aim BC V01 Oct-23 (Arabic)", 220],
-    ["a", "Level 3 · Mock Assessment Brief", "Unit 21", 240],
-    ["a", "Student Books", "IT Volume 1 (Level 2)", 232],
-    ["a", "Student Books", "IT Volume 2 (Level 2)", 230],
-    ["a", "Student Books", "L3 Information Technology_Volume 1", 233],
-    ["a", "Student Books", "L3 Information Technology_Volume 2", 239],
-    ["a", "BTEC · Guides and Policies", "الدليل التعريفي لنظام التعليم التقني المهني", 411],
-    ["a", "BTEC · Guides and Policies", "السياسات", 412],
-    ["b", "بوابة التميز · الصف العاشر · تكنولوجيا المعلومات", "الوحدة 1 · استخدام تكنولوجيا المعلومات لدعم المعلومات والاتصال في المؤسسات", 1],
-    ["b", "بوابة التميز · الصف العاشر · تكنولوجيا المعلومات", "الوحدة 2 · نمذجة البيانات وجداول البيانات", 2],
-    ["b", "بوابة التميز · الصف العاشر · تكنولوجيا المعلومات", "الوحدة 4 · مقدمة في الشبكات", 4],
-    ["b", "بوابة التميز · الصف العاشر · تكنولوجيا المعلومات", "الوحدة 5 · مقدمة في البرمجة", 5],
-    ["b", "بوابة التميز · الصف العاشر · تكنولوجيا المعلومات", "الوحدة 6 · مقدمة في الرسومات الرقمية والتحريك", 6],
-    ["b", "بوابة التميز · الصف العاشر · تكنولوجيا المعلومات", "الوحدة 7 · مقدمة في تطوير المواقع الإلكترونية", 7],
-    ["b", "بوابة التميز · الصف العاشر · تكنولوجيا المعلومات", "الوحدة 8 · مقدمة في تطوير التطبيقات", 8],
-    ["b", "بوابة التميز · الصف العاشر · تكنولوجيا المعلومات", "الوحدة 9 · مقدمة في تصميم ألعاب الحاسوب", 9]
+    ["k65", "k", "Level 2 · U1 Using Technology", "التكنولوجيا الحديثة", 65, "it", "g"],
+    ["k63", "k", "Level 2 · U1 Using Technology", "Social Media Marketing", 63, "it", "g"],
+    ["k68", "k", "Level 2 · U1 Using Technology", "استخدام تكنولوجيا لخدمة لذوي احتياجات الخاصة", 68, "it", "g"],
+    ["k60", "k", "Level 2 · U1 Using Technology", "Information Technology", 60, "it", "g"],
+    ["k58", "k", "Level 2 · U1 Using Technology", "{مادة أتمتة العمليات التكنولوجية} Technology Processes Automation", 58, "it", "g"],
+    ["k67", "k", "Level 2 · U2 Modeling", "MICROSOFT EXCEL 2013", 67, "xl", "rg"],
+    ["k66", "k", "Level 2 · U2 Modeling", "MICROSOFT EXCEL 2007", 66, "xl", "rg"],
+    ["k64", "k", "Level 2 · U2 Modeling", "office 2013", 64, "xl", "rg"],
+    ["k61", "k", "Level 2 · U2 Modeling", "الماكرو في الاكسل", 61, "xl", "rg"],
+    ["k59", "k", "Level 2 · U2 Modeling", "Advanced Excel Tutorial", 59, "xl", "rg"],
+    ["k57", "k", "Level 2 · U2 Modeling", "Advanced Excel Functions", 57, "xl", "rg"],
+    ["k62", "k", "Level 2 · U2 Modeling", "Excel 2010", 62, "xl", "rg"],
+    ["k70", "k", "Level 2 · U4 Networking", "Networking for Dummies", 70, "net", "rg"],
+    ["k75", "k", "Level 2 · U4 Networking", "الشبكات اللاسلكية", 75, "net", "rg"],
+    ["k78", "k", "Level 2 · U4 Networking", "شبكـــــات ( 1 ) LAN", 78, "net", "rg"],
+    ["k79", "k", "Level 2 · U4 Networking", "الشَبَكــات", 79, "net", "rg"],
+    ["k81", "k", "Level 2 · U4 Networking", "دعم الفني", 81, "net", "rg"],
+    ["k72", "k", "Level 2 · U4 Networking", "شبكات المعلومات", 72, "net", "rg"],
+    ["k69", "k", "Level 2 · U5 Python", "The Python Book_ The ultimate guide to coding with Python", 69, "py", "rg"],
+    ["k71", "k", "Level 2 · U5 Python", "Beginning Programming for Dummies", 71, "py", "rg"],
+    ["k73", "k", "Level 2 · U5 Python", "بايثون", 73, "py", "rg"],
+    ["k76", "k", "Level 2 · U6 Design", "Digital Colour in Graphic Design", 76, "des", "g"],
+    ["k77", "k", "Level 2 · U6 Design", "Drawing Cartoons & Comics for Dummies", 77, "des", "g"],
+    ["k80", "k", "Level 2 · U6 Design", "التصميم في الطبيعة", 80, "des", "g"],
+    ["k82", "k", "Level 2 · U6 Design", "تعليم التصميم بالفوتوشوب", 82, "des", "g"],
+    ["k83", "k", "Level 2 · U6 Design", "Mastering Photoshop for Web Design", 83, "des", "g"],
+    ["k84", "k", "Level 2 · U7 Web Programming", "WordPress Web Design For Dummies", 84, "web", "g"],
+    ["k85", "k", "Level 2 · U7 Web Programming", "Building a Website for Dummies", 85, "web", "g"],
+    ["k87", "k", "Level 2 · U7 Web Programming", "Web Design with HTML and CSS", 87, "web", "g"],
+    ["k88", "k", "Level 2 · U7 Web Programming", "Introduction to Website Design and Development", 88, "web", "g"],
+    ["k90", "k", "Level 2 · U7 Web Programming", "Web Animation using JavaScript_ Develop & Design", 90, "web", "g"],
+    ["k91", "k", "Level 2 · U7 Web Programming", "html & css", 91, "web", "g"],
+    ["k89", "k", "Level 2 · U8 Android", "الاندرويد استوديو بالعربي", 89, "mob", "g"],
+    ["k86", "k", "Level 2 · U8 Android", "Android Programming Tutorials", 86, "mob", "g"],
+    ["k92", "k", "Level 2 · U8 Android", "تعليمات الاساسيات الاندرويد استديو بالعربي باستخدام منصة Android Studio", 92, "mob", "g"],
+    ["k95", "k", "Level 2 · U8 Android", "Android Tutorial - Tutorials Point", 95, "mob", "g"],
+    ["k97", "k", "Level 2 · U8 Android", "تطوير تطبيقات اندرويد", 97, "mob", "g"],
+    ["k93", "k", "Level 2 · U9 Games", "Build your own 2D Game Engine and Create Great Web Games_ Using HTML5, JavaScript, and WebGL", 93, "game", "g"],
+    ["k94", "k", "Level 2 · U9 Games", "Game Engine Architecture", 94, "game", "g"],
+    ["k98", "k", "Level 2 · U9 Games", "تحديد Vertexes في Transformed", 98, "game", "g"],
+    ["k99", "k", "Level 2 · U9 Games", "3D Game Programming", 99, "game", "g"],
+    ["k96", "k", "Level 2 · U9 Games", "كتاب تعلم برمجة الألعاب باستخدام محرك الألعاب Unity 3D", 96, "game", "g"],
+    ["k324", "k", "Level 2 · Grade 10 · Units 1 and 2", "Units 1 and 2", 324, "btec", "g"],
+    ["k100", "k", "Level 3 · U1 Technology Systems", "Information Technology", 100, "it", ""],
+    ["k101", "k", "Level 3 · U1 Technology Systems", "مادة أتمتة العمليات التكنولوجية", 101, "it", ""],
+    ["k104", "k", "Level 3 · U1 Technology Systems", "استخدام تكنولوجيا المعلومات لذوي الاحتياجات الخاصة", 104, "it", ""],
+    ["k106", "k", "Level 3 · U1 Technology Systems", "Social Media Marketing", 106, "it", ""],
+    ["k108", "k", "Level 3 · U1 Technology Systems", "التكنولوجيا الحديثة", 108, "it", ""],
+    ["k103", "k", "Level 3 · U4 Programming", "Beginning Programming for Dummies", 103, "py", "r"],
+    ["k105", "k", "Level 3 · U4 Programming", "بايثون", 105, "py", "r"],
+    ["k107", "k", "Level 3 · U4 Programming", "The Python Book_ The ultimate guide to coding with Python", 107, "py", "r"],
+    ["k109", "k", "Level 3 · U6 Web Programming", "Introduction to Website Design and Development", 109, "web", ""],
+    ["k110", "k", "Level 3 · U6 Web Programming", "Building a Website for Dummies", 110, "web", ""],
+    ["k113", "k", "Level 3 · U6 Web Programming", "Web Animation using JavaScript_ Develop & Design", 113, "web", ""],
+    ["k114", "k", "Level 3 · U6 Web Programming", "HTML&CSS", 114, "web", ""],
+    ["k116", "k", "Level 3 · U6 Web Programming", "WordPress Web Design For Dummies", 116, "web", ""],
+    ["k118", "k", "Level 3 · U6 Web Programming", "Web Design with HTML and CSS", 118, "web", ""],
+    ["k111", "k", "Level 3 · U7 Mobile Application", "الاندرويد استوديو بالعربي", 111, "mob", ""],
+    ["k112", "k", "Level 3 · U7 Mobile Application", "Android Programming Tutorials", 112, "mob", ""],
+    ["k115", "k", "Level 3 · U7 Mobile Application", "تعليم اساسيات الاندريود بالعربي", 115, "mob", ""],
+    ["k117", "k", "Level 3 · U7 Mobile Application", "تطوير تطبيقات اندرويد", 117, "mob", ""],
+    ["k119", "k", "Level 3 · U7 Mobile Application", "Download Android Tutorial", 119, "mob", ""],
+    ["k122", "k", "Level 3 · U8 Games", "Build your own 2D Game Engine and Create Great Web Games_ Using HTML5, JavaScript, and WebGL", 122, "game", ""],
+    ["k123", "k", "Level 3 · U8 Games", "Game Engine Architecture", 123, "game", ""],
+    ["k124", "k", "Level 3 · U8 Games", "تحديد ال Vertexes في Transformed", 124, "game", ""],
+    ["k126", "k", "Level 3 · U8 Games", "3D Game Programming", 126, "game", ""],
+    ["k120", "k", "Level 3 · U8 Games", "كتاب تعلم برمجة الألعاب باستخدام محرك الألعاب Unity 3D", 120, "game", ""],
+    ["k121", "k", "Level 3 · U9 Project Management", "تقنية المدينة(ادارة المشاريع)", 121, "pm", ""],
+    ["k125", "k", "Level 3 · U9 Project Management", "Project Management Basics", 125, "pm", ""],
+    ["k127", "k", "Level 3 · U9 Project Management", "Practical Project Management", 127, "pm", ""],
+    ["k130", "k", "Level 3 · U9 Project Management", "ادارة المشاريع وفق منهجيةPML", 130, "pm", ""],
+    ["k131", "k", "Level 3 · U9 Project Management", "Project Management", 131, "pm", ""],
+    ["k129", "k", "Level 3 · U11 Cyber Security", "CompTIA Linux + For Cyber Security", 129, "sec", ""],
+    ["k132", "k", "Level 3 · U11 Cyber Security", "الحرب السيبرانية", 132, "sec", ""],
+    ["k133", "k", "Level 3 · U11 Cyber Security", "Hacking For Dummies, 3rd Edition", 133, "sec", ""],
+    ["k128", "k", "Level 3 · U11 Cyber Security", "مقدمة في الأمن السيبراني 0.2", 128, "sec", ""],
+    ["k134", "k", "Level 3 · U12 Customer Support", "customer service training 101", 134, "sup", ""],
+    ["k136", "k", "Level 3 · U12 Customer Support", "البروتوكول و خدمة الزبائن", 136, "sup", ""],
+    ["k139", "k", "Level 3 · U12 Customer Support", "كتاب الدعم الفني الشامل للمنتدٌات", 139, "sup", ""],
+    ["k141", "k", "Level 3 · U12 Customer Support", "مشاكل و حلول الرام", 141, "sup", ""],
+    ["k144", "k", "Level 3 · U12 Customer Support", "دليل دعم الفني و الصيانة", 144, "sup", ""],
+    ["k135", "k", "Level 3 · U21 Artificial Intelligence", "Artificial Intelligence for Dummies", 135, "ai", ""],
+    ["k137", "k", "Level 3 · U21 Artificial Intelligence", "Introduction to Artificial Intelligence", 137, "ai", ""],
+    ["k138", "k", "Level 3 · U21 Artificial Intelligence", "Artificial Intelligence A Modern Approach (3rd Edition)", 138, "ai", ""],
+    ["k140", "k", "Level 3 · U21 Artificial Intelligence", "Artificial Intelligence", 140, "ai", ""],
+    ["k142", "k", "Level 3 · U21 Artificial Intelligence", "Machine Learning_ Step-by-Step Guide To Implement Machine Learning Algorithms with Python", 142, "ai", ""],
+    ["k143", "k", "Level 3 · U21 Artificial Intelligence", "تربية رقمية", 143, "ai", ""],
+    ["k205", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U04 AAB Learning Aim A V01", 205, "btec", "g"],
+    ["k214", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U04 AAB Learning Aim A V01 Oct-23 (Arabic)", 214, "btec", "g"],
+    ["k221", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U04 AAB Learning Aim BC", 221, "btec", "g"],
+    ["k208", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U04 AAB Learning Aim BC V01 Oct-23 (Arabic)", 208, "btec", "g"],
+    ["k207", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U05 AAB Learning Aim A V01 Dec-24 (Arabic)", 207, "btec", "g"],
+    ["k219", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U05 AAB Learning Aim A V01 Oct-23 (Arabic)", 219, "btec", "g"],
+    ["k222", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U05 AAB Learning Aim B,C", 222, "btec", "g"],
+    ["k217", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U05 AAB Learning Aim BC V01 Oct-23 (Arabic)", 217, "btec", "g"],
+    ["k211", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U06 AAB Learning Aim A V01", 211, "btec", "g"],
+    ["k210", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U06 AAB Learning Aim A V01 Oct-23 (Arabic)", 210, "btec", "g"],
+    ["k209", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U06 AAB Learning Aim BC", 209, "btec", "g"],
+    ["k218", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U06 AAB Learning Aim BC V01 Oct-23 (Arabic)", 218, "btec", "g"],
+    ["k223", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U07 AAB Learning Aim A", 223, "btec", "g"],
+    ["k226", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U07 AAB Learning Aim BC", 226, "btec", "g"],
+    ["k215", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U07 AAB Learning Aim ABC V01 Oct-23 (Arabic)", 215, "btec", "g"],
+    ["k224", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U08 AAB Learning Aim A", 224, "btec", "g"],
+    ["k216", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U08 AAB Learning Aim A V01 Oct-23 (Arabic)", 216, "btec", "g"],
+    ["k225", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U08 AAB Learning Aim BC", 225, "btec", "g"],
+    ["k212", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U08 AAB Learning Aim BC V01 Oct-23 (Arabic)", 212, "btec", "g"],
+    ["k228", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U09 AAB Learning Aim A", 228, "btec", "g"],
+    ["k206", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U09 AAB Learning Aim A V01 Oct-23", 206, "btec", "g"],
+    ["k227", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U09 AAB Learning Aim BC", 227, "btec", "g"],
+    ["k220", "k", "Level 2 · IT Assessment Briefs (AAB)", "L2 IT U09 AAB Learning Aim BC V01 Oct-23 (Arabic)", 220, "btec", "g"],
+    ["k240", "k", "Level 3 · Mock Assessment Brief", "Unit 21", 240, "btec", ""],
+    ["k232", "k", "Student Books", "IT Volume 1 (Level 2)", 232, "btec", "g"],
+    ["k230", "k", "Student Books", "IT Volume 2 (Level 2)", 230, "btec", "g"],
+    ["k233", "k", "Student Books", "L3 Information Technology_Volume 1", 233, "btec", ""],
+    ["k239", "k", "Student Books", "L3 Information Technology_Volume 2", 239, "btec", ""],
+    ["k411", "k", "BTEC · Guides and Policies", "الدليل التعريفي لنظام التعليم التقني المهني", 411, "btec", "g"],
+    ["k412", "k", "BTEC · Guides and Policies", "السياسات", 412, "btec", "g"],
+    ["w_pytut", "w", "مصدر خارجي · بايثون", "دليل بايثون الرسمي (Python Tutorial)", "https://docs.python.org/3/tutorial/", "py", "rg"],
+    ["w_py4e", "w", "مصدر خارجي · بايثون", "Python for Everybody (كتاب ودورة مجانية)", "https://www.py4e.com/", "py", "g"],
+    ["w_atbs", "w", "مصدر خارجي · بايثون", "Automate the Boring Stuff with Python (كتاب مجاني)", "https://automatetheboringstuff.com/", "py", "g"],
+    ["w_thinkpy", "w", "مصدر خارجي · بايثون", "Think Python 2e (كتاب مجاني)", "https://greenteapress.com/wp/think-python-2e/", "py", ""],
+    ["w_cs50p", "w", "مصدر خارجي · بايثون", "CS50: Introduction to Programming with Python", "https://cs50.harvard.edu/python/", "py", "g"],
+    ["w_w3py", "w", "مصدر خارجي · بايثون", "W3Schools: Python", "https://www.w3schools.com/python/", "py", "g"],
+    ["w_cs50", "w", "مصدر خارجي · برمجة عامة", "CS50: مقدمة في علوم الحاسوب (Harvard)", "https://cs50.harvard.edu/x/", "prog", ""],
+    ["w_fcc", "w", "مصدر خارجي · برمجة عامة", "freeCodeCamp: تعلّم البرمجة مجاناً", "https://www.freecodecamp.org/learn", "prog", ""],
+    ["w_progit", "w", "مصدر خارجي · برمجة عامة", "Pro Git (كتاب مجاني)", "https://git-scm.com/book/en/v2", "prog", ""],
+    ["w_fpb", "w", "مصدر خارجي · برمجة عامة", "قائمة كتب البرمجة المجانية (Free Programming Books)", "https://github.com/EbookFoundation/free-programming-books", "prog", "r"],
+    ["w_hsoub", "w", "مصدر خارجي · برمجة عامة", "أكاديمية حسوب: مقالات البرمجة بالعربي", "https://academy.hsoub.com/programming/", "prog", ""],
+    ["w_khancs", "w", "مصدر خارجي · برمجة عامة", "Khan Academy: Computing", "https://www.khanacademy.org/computing", "prog", ""],
+    ["w_mdn", "w", "مصدر خارجي · ويب", "MDN: تعلّم تطوير الويب", "https://developer.mozilla.org/en-US/docs/Learn_web_development", "web", "rg"],
+    ["w_w3html", "w", "مصدر خارجي · ويب", "W3Schools: HTML", "https://www.w3schools.com/html/", "web", "g"],
+    ["w_w3css", "w", "مصدر خارجي · ويب", "W3Schools: CSS", "https://www.w3schools.com/css/", "web", "g"],
+    ["w_w3js", "w", "مصدر خارجي · ويب", "W3Schools: JavaScript", "https://www.w3schools.com/js/", "web", "g"],
+    ["w_eloq", "w", "مصدر خارجي · ويب", "Eloquent JavaScript (كتاب مجاني)", "https://eloquentjavascript.net/", "web", ""],
+    ["w_odin", "w", "مصدر خارجي · ويب", "The Odin Project", "https://www.theodinproject.com/", "web", ""],
+    ["w_msxl", "w", "مصدر خارجي · إكسل", "مركز مساعدة وتدريب Microsoft Excel", "https://support.microsoft.com/en-us/excel", "xl", "rg"],
+    ["w_w3xl", "w", "مصدر خارجي · إكسل", "W3Schools: Excel", "https://www.w3schools.com/excel/", "xl", "g"],
+    ["w_xljet", "w", "مصدر خارجي · إكسل", "ExcelJet: دوال وصيغ إكسل", "https://exceljet.net/", "xl", "g"],
+    ["w_netacad", "w", "مصدر خارجي · شبكات", "Cisco Networking Academy", "https://www.netacad.com/", "net", "r"],
+    ["w_kurose", "w", "مصدر خارجي · شبكات", "Computer Networking: A Top-Down Approach (موقع الكتاب)", "https://gaia.cs.umass.edu/kurose_ross/", "net", ""],
+    ["w_android", "w", "مصدر خارجي · أندرويد", "Android Developers: Courses", "https://developer.android.com/courses", "mob", ""],
+    ["w_unity", "w", "مصدر خارجي · ألعاب", "Unity Learn", "https://learn.unity.com/", "game", ""],
+    ["w_owasp", "w", "مصدر خارجي · أمن سيبراني", "OWASP Top 10", "https://owasp.org/www-project-top-ten/", "sec", ""],
+    ["w_mlcc", "w", "مصدر خارجي · ذكاء اصطناعي", "Google Machine Learning Crash Course", "https://developers.google.com/machine-learning/crash-course", "ai", ""],
+    ["w_elai", "w", "مصدر خارجي · ذكاء اصطناعي", "Elements of AI", "https://www.elementsofai.com/", "ai", ""],
+    ["w_sqlbolt", "w", "مصدر خارجي · قواعد بيانات", "SQLBolt: تعلّم SQL تفاعلياً", "https://sqlbolt.com/", "db", ""],
+    ["w_canva", "w", "مصدر خارجي · تصميم", "Canva Design School", "https://www.canva.com/designschool/", "des", "g"],
+    ["w_ps", "w", "مصدر خارجي · تصميم", "دليل Adobe Photoshop الرسمي", "https://helpx.adobe.com/photoshop/user-guide.html", "des", "g"],
+    ["w_messer", "w", "مصدر خارجي · دعم فني", "Professor Messer: تدريب CompTIA مجاني", "https://www.professormesser.com/", "sup", ""],
+    ["w_atl", "w", "مصدر خارجي · إدارة مشاريع", "Atlassian: دليل إدارة المشاريع", "https://www.atlassian.com/agile/project-management", "pm", ""],
+    ["w_mslearn", "w", "مصدر خارجي · تكنولوجيا المعلومات", "Microsoft Learn: Training", "https://learn.microsoft.com/en-us/training/", "it", ""],
+    ["w_edraak", "w", "مصدر خارجي · تكنولوجيا المعلومات", "إدراك: دورات مجانية بالعربي", "https://www.edraak.org/", "it", ""],
+    ["w_pearson", "w", "مصدر خارجي · BTEC", "Pearson: مؤهلات BTEC (الموقع الرسمي)", "https://qualifications.pearson.com/", "btec", "g"]
 ];
-var libSrc = 'all';
+var LIBCATS = [['py', 'بايثون'], ['prog', 'برمجة عامة'], ['web', 'ويب'], ['mob', 'أندرويد'], ['game', 'ألعاب'], ['xl', 'إكسل'], ['net', 'شبكات'], ['sec', 'أمن سيبراني'], ['ai', 'ذكاء اصطناعي'], ['db', 'قواعد بيانات'], ['des', 'تصميم'], ['sup', 'دعم فني'], ['pm', 'إدارة مشاريع'], ['it', 'تكنولوجيا المعلومات'], ['btec', 'BTEC وواجبات']];
+var libTab = 'rec';
+var libCat = '';
+var libSt = { stars: {}, mine: {}, visits: {}, used: {} };
+function libUrl(x) {
+    return x[1] === 'k' ? LIBA + x[4] : x[4];
+}
+
+async function loadLib() {
+    var r = await api('/api/lib');
+    if (r && r.stars) {
+        libSt = r;
+        renderLib();
+    }
+}
+
+function libVisit(id) {
+    libSt.visits[id] = (libSt.visits[id] || 0) + 1;
+    libSt.used[id] = Date.now();
+    api('/api/lib/visit', { id: id });
+    setTimeout(renderLib, 300);
+}
+
+async function libStar(id) {
+    var r = await api('/api/lib/star', { id: id });
+    if (r && r.ok) {
+        libSt.stars[id] = r.count;
+        if (r.mine) {
+            libSt.mine[id] = 1;
+        }
+        else {
+            delete libSt.mine[id];
+        }
+        renderLib();
+    }
+}
+
+function libAgo(t) {
+    var m = Math.round((Date.now() - t) / 60000);
+    if (m < 1) {
+        return translate('الآن');
+    }
+    if (m < 60) {
+        return m + ' ' + translate('د');
+    }
+    if (m < 1440) {
+        return Math.round(m / 60) + ' ' + translate('س');
+    }
+    return Math.round(m / 1440) + ' ' + translate('يوم');
+}
+
 function renderLib() {
     var q = ($('#lbq').value || '').trim().toLowerCase();
+    var sort = $('#lbs').value;
+    var CG = { prog: ['py', 'prog', 'web', 'mob', 'game', 'db'] };
+    var list = LIB.filter(function (x) {
+        if (libTab === 'rec' && x[6].indexOf('r') < 0) {
+            return false;
+        }
+        if (libTab === 'g10' && x[6].indexOf('g') < 0) {
+            return false;
+        }
+        if ((libTab === 'k' || libTab === 'w') && x[1] !== libTab) {
+            return false;
+        }
+        if (libCat && x[5] !== libCat) {
+            return false;
+        }
+        return !q || (x[3] + ' ' + x[2]).toLowerCase().indexOf(q) >= 0;
+    });
+    if (sort !== 'def') {
+        var get = function (x) {
+            return sort === 'used' ? (libSt.used[x[0]] || 0) : sort === 'visits' ? (libSt.visits[x[0]] || 0) : (libSt.stars[x[0]] || 0);
+        };
+        list = list.map(function (x, i) {
+            return [x, i];
+        }).sort(function (a, b) {
+            return get(b[0]) - get(a[0]) || a[1] - b[1];
+        }).map(function (p) {
+            return p[0];
+        });
+    }
     var out = '';
     var last = '';
-    var n = 0;
-    LIB.forEach(function (x) {
-        if (libSrc !== 'all' && x[0] !== libSrc) {
-            return;
+    list.forEach(function (x) {
+        if (sort === 'def' && x[2] !== last) {
+            last = x[2];
+            out += '<h3 class="lbg">' + escapeHtml(x[2]) + '</h3>';
         }
-        if (q && (x[2] + ' ' + x[1]).toLowerCase().indexOf(q) < 0) {
-            return;
-        }
-        if (x[1] !== last) {
-            last = x[1];
-            out += '<h3 class="lbg">' + escapeHtml(x[1]) + '</h3>';
-        }
-        var u = x[0] === 'a' ? LIBA + x[3] : LIBB + x[3] + LIBBQ;
-        out += '<a class="card bk" href="' + u + '" target="_blank" rel="noopener noreferrer"><b>' + escapeHtml(x[2]) + '</b><small>' + translate(x[0] === 'a' ? 'مكتبة كفرنجه' : 'بوابة التميز') + '</small></a>';
-        n++;
+        var id = x[0];
+        var v = libSt.visits[id] || 0;
+        var s = libSt.stars[id] || 0;
+        var meta = sort === 'used' && libSt.used[id] ? ' · ' + libAgo(libSt.used[id]) : (sort === 'def' ? '' : ' · ' + escapeHtml(x[2]));
+        out += '<div class="card bk"><a class="bkl" href="' + escapeHtml(libUrl(x)) + '" target="_blank" rel="noopener noreferrer" onclick="libVisit(\'' + id + '\')"><b>' + escapeHtml(x[3]) + '</b><small>' + translate(x[1] === 'k' ? 'مكتبة كفرنجه' : 'مصدر خارجي') + meta + '</small></a>' +
+            '<div class="bkm"><span class="bkv" title="' + translate('زيارات') + '">' + icon('eye', 15) + '<i>' + v + '</i></span><button type="button" class="bks' + (libSt.mine[id] ? ' on' : '') + '" title="' + translate('قيّم بنجمة') + '" onclick="libStar(\'' + id + '\')">' + icon('star', 16) + '<i>' + s + '</i></button></div></div>';
     });
     $('#lbl').innerHTML = out || '<div class="empty"><p>' + translate('لا توجد نتائج') + '</p></div>';
-    $('#lbc').textContent = n;
+    $('#lbc').textContent = list.length;
+    $('#lbch').innerHTML = '<button type="button" class="chip' + (libCat ? '' : ' on') + '" onclick="libSetCat(\'\')">' + translate('كل الأقسام') + '</button>' + LIBCATS.map(function (c) {
+        return '<button type="button" class="chip' + (libCat === c[0] ? ' on' : '') + '" onclick="libSetCat(\'' + c[0] + '\')">' + translate(c[1]) + '</button>';
+    }).join('');
 }
+
+function libSetCat(c) {
+    libCat = c;
+    renderLib();
+}
+
 $('#lbq').oninput = renderLib;
+$('#lbs').onchange = renderLib;
 segTabs('lbt', function (v) {
-    libSrc = v;
+    libTab = v;
     renderLib();
 });
 renderLib();
+$('#lapm').innerHTML = lapHtml();
 loadCap();
 boot();

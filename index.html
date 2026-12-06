@@ -2542,30 +2542,466 @@ textarea {
     align-items: center;
     justify-content: space-between;
     gap: .8rem;
-    padding: .7rem 1rem;
+    padding: .65rem 1rem;
     margin: .4rem 0;
-    text-decoration: none;
-    color: inherit;
 }
 
 .bk:hover {
     border-color: var(--c);
 }
 
-.bk b {
+.bkl {
+    flex: 1;
+    min-width: 0;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+}
+
+.bkl b {
     font-size: .92rem;
     overflow-wrap: anywhere;
 }
 
-.bk small {
+.bkl small {
     color: var(--m);
+}
+
+.bkm {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-shrink: 0;
+}
+
+.bkv,
+.bks {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    color: var(--m);
+    font-size: .8rem;
+}
+
+.bkv i,
+.bks i {
+    font-style: normal;
+}
+
+.bks {
+    background: transparent;
+    border: 1px solid var(--b);
+    border-radius: 99px;
+    padding: .2rem .55rem;
+    cursor: pointer;
+}
+
+.bks:hover {
+    border-color: #f5b301;
+    color: #f5b301;
+}
+
+.bks.on {
+    color: #f5b301;
+    border-color: #f5b301;
+}
+
+.bks.on svg {
+    fill: #f5b301;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: .2rem 0 1rem;
+}
+
+.chip {
+    border: 1px solid var(--b);
+    background: var(--w);
+    color: var(--t);
+    padding: .25rem .7rem;
+    border-radius: 99px;
+    font-size: .78rem;
+    cursor: pointer;
+}
+
+.chip.on {
+    background: var(--c);
+    border-color: var(--c);
+    color: #fff;
+}
+
+.rtb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem;
+    padding: .4rem;
+    border: 1px solid var(--b);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    background: var(--bg);
+}
+
+.rtb select {
+    width: auto;
+    margin: 0;
+    padding: .25rem .4rem;
+    font-size: .78rem;
+}
+
+.rtbtn {
+    width: 30px;
+    height: 30px;
+    position: relative;
+    cursor: pointer;
+}
+
+.rtbtn input[type=color] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.rtc {
+    min-height: 9rem;
+    max-height: 18rem;
+    overflow: auto;
+    padding: .7rem .8rem;
+    border: 1px solid var(--b);
+    border-radius: 0 0 12px 12px;
+    background: var(--w);
+    color: var(--t);
+    line-height: 1.7;
+    outline: none;
+}
+
+.rtc:focus {
+    border-color: var(--c);
+}
+
+.rtn {
+    color: var(--m);
+    font-size: .72rem;
+}
+
+.rtn.bad {
+    color: #ef4444;
+}
+
+.ct ul,
+.ct ol {
+    padding-inline-start: 1.3rem;
+}
+
+.atray {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    padding: .4rem .6rem 0;
+}
+
+.atray.hide {
+    display: none;
+}
+
+.achip {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    max-width: 100%;
+    padding: .15rem .45rem;
+    border: 1px solid var(--b);
+    border-radius: 99px;
+    background: var(--bg);
+    font-size: .72rem;
+}
+
+.achip img {
+    width: 22px;
+    height: 22px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.achip em {
+    font-style: normal;
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.achip button {
+    background: transparent;
+    border: 0;
+    color: var(--m);
+    cursor: pointer;
+    display: inline-flex;
+    padding: 0;
+}
+
+.aiat {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+    margin-top: .35rem;
+}
+
+#avoice.on {
+    color: var(--c);
+}
+
+.ib.rec {
+    color: #fff;
+    background: #ef4444;
+    animation: recp 1s ease-in-out infinite;
+}
+
+@keyframes recp {
+    50% {
+        box-shadow: 0 0 0 6px #ef444433;
+    }
+}
+
+.dbs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: .7rem;
+    margin-bottom: 1rem;
+}
+
+.dbc {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    padding: .75rem .9rem;
+    border: 1px solid var(--b);
+    border-radius: 14px;
+    background: var(--w);
+}
+
+.dbc > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.dbc small {
+    display: block;
+    color: var(--m);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dbc .btn {
+    padding: .35rem .8rem;
+    font-size: .78rem;
+}
+
+.dbc .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #94a3b8;
+    flex-shrink: 0;
+}
+
+.dbc.ok {
+    border-color: #22c55e66;
+}
+
+.dbc.ok .dot {
+    background: #22c55e;
+    box-shadow: 0 0 0 4px #22c55e33;
+}
+
+.dbc.warn {
+    border-color: #f59e0b88;
+}
+
+.dbc.warn .dot {
+    background: #f59e0b;
+    box-shadow: 0 0 0 4px #f59e0b33;
+}
+
+.dbc.bad {
+    border-color: #ef444488;
+}
+
+.dbc.bad .dot {
+    background: #ef4444;
+    box-shadow: 0 0 0 4px #ef444433;
+}
+
+.dbkv {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .35rem 1rem;
+    margin: .9rem 0;
+    font-size: .88rem;
+}
+
+.dbkv span {
+    color: var(--m);
+}
+
+.dbfix {
+    padding-inline-start: 1.2rem;
+    line-height: 1.9;
+    font-size: .88rem;
 }
 
 .lbg {
     margin: 1.1rem 0 .3rem;
     font-size: .95rem;
     color: var(--m);
+}
+
+/* ===== maintenance laptop with spinning gears (canvas) ===== */
+.lapc {
+    display: block;
+    width: 230px;
+    max-width: 70%;
+    height: auto;
+    margin: 0 auto 1rem;
+}
+
+.lapc.sm {
+    width: 150px;
+}
+
+/* ===== Discord dark palette ===== */
+[data-theme=dark] {
+    --c: #5865f2;
+    --c2: #2e3256;
+    --t: #dbdee1;
+    --m: #949ba4;
+    --b: #3f4147;
+    --bg: #1e1f22;
+    --w: #2b2d31;
+    --ot: #383a40;
+    --sh: 0 1px 0 #ffffff08 inset, 0 10px 26px -14px #000a;
+}
+
+:root {
+    --doodle: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22420%22%20height%3D%22420%22%20viewBox%3D%220%200%20420%20420%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-opacity%3D%220.13%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22translate(13.3%2040.4)%20rotate(-11%2012%2012)%20scale(1.14)%22%3E%3Cpath%20d%3D%22M21%2015a2%202%200%200%201-2%202H7l-4%204V5a2%202%200%200%201%202-2h14a2%202%200%200%201%202%202z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(118.7%2029.0)%20rotate(-9%2012%2012)%20scale(1.39)%22%3E%3Cpolyline%20points%3D%2216%2018%2022%2012%2016%206%22%2F%3E%3Cpolyline%20points%3D%228%206%202%2012%208%2018%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(203.5%2029.3)%20rotate(9%2012%2012)%20scale(1.34)%22%3E%3Cpath%20d%3D%22M12%207v14%22%2F%3E%3Cpath%20d%3D%22M3%2018a1%201%200%200%201-1-1V4a1%201%200%200%201%201-1h5a4%204%200%200%201%204%204%204%204%200%200%201%204-4h5a1%201%200%200%201%201%201v13a1%201%200%200%201-1%201h-6a3%203%200%200%200-3%203%203%203%200%200%200-3-3z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(289.3%2020.4)%20rotate(-6%2012%2012)%20scale(1.37)%22%3E%3Cpath%20d%3D%22M12%202a3%203%200%200%200-3%203v7a3%203%200%200%200%206%200V5a3%203%200%200%200-3-3Z%22%2F%3E%3Cpath%20d%3D%22M19%2010v2a7%207%200%200%201-14%200v-2%22%2F%3E%3Cline%20x1%3D%2212%22%20x2%3D%2212%22%20y1%3D%2219%22%20y2%3D%2222%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(369.8%2014.9)%20rotate(9%2012%2012)%20scale(1.26)%22%3E%3Cpath%20d%3D%22M3%2014h3a2%202%200%200%201%202%202v3a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-7a9%209%200%200%201%2018%200v7a2%202%200%200%201-2%202h-1a2%202%200%200%201-2-2v-3a2%202%200%200%201%202-2h3%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(40.4%20121.0)%20rotate(-19%2012%2012)%20scale(1.28)%22%3E%3Cpath%20d%3D%22m9%2010%203-3%203%203%22%2F%3E%3Cpath%20d%3D%22M12%2013V7%22%2F%3E%3Crect%20width%3D%2220%22%20height%3D%2214%22%20x%3D%222%22%20y%3D%223%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M12%2017v4%22%2F%3E%3Cpath%20d%3D%22M8%2021h8%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(124.4%20117.5)%20rotate(7%2012%2012)%20scale(1.31)%22%3E%3Cpath%20d%3D%22M14.536%2021.686a.5.5%200%200%200%20.937-.024l6.5-19a.496.496%200%200%200-.635-.635l-19%206.5a.5.5%200%200%200-.024.937l7.93%203.18a2%202%200%200%201%201.112%201.11z%22%2F%3E%3Cpath%20d%3D%22m21.854%202.147-10.94%2010.939%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(208.1%20124.0)%20rotate(-6%2012%2012)%20scale(1.20)%22%3E%3Cpath%20d%3D%22m15.477%2012.89%201.515%208.526a.5.5%200%200%201-.81.47l-3.58-2.687a1%201%200%200%200-1.197%200l-3.586%202.686a.5.5%200%200%201-.81-.469l1.514-8.526%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%226%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(289.9%20107.1)%20rotate(-17%2012%2012)%20scale(1.18)%22%3E%3Cpath%20d%3D%22M20%2013c0%205-3.5%207.5-7.66%208.95a1%201%200%200%201-.67-.01C7.5%2020.5%204%2018%204%2013V6a1%201%200%200%201%201-1c2%200%204.5-1.2%206.24-2.72a1.17%201.17%200%200%201%201.52%200C14.51%203.81%2017%205%2019%205a1%201%200%200%201%201%201z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(361.9%20106.0)%20rotate(22%2012%2012)%20scale(1.30)%22%3E%3Cpath%20d%3D%22M2.586%2017.414A2%202%200%200%200%202%2018.828V21a1%201%200%200%200%201%201h3a1%201%200%200%200%201-1v-1a1%201%200%200%201%201-1h1a1%201%200%200%200%201-1v-1a1%201%200%200%201%201-1h.172a2%202%200%200%200%201.414-.586l.814-.814a6.5%206.5%200%201%200-4-4z%22%2F%3E%3Ccircle%20cx%3D%2216.5%22%20cy%3D%227.5%22%20r%3D%22.5%22%20fill%3D%22currentColor%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(34.7%20207.1)%20rotate(-22%2012%2012)%20scale(1.17)%22%3E%3Cpath%20d%3D%22M9.937%2015.5A2%202%200%200%200%208.5%2014.063l-6.135-1.582a.5.5%200%200%201%200-.962L8.5%209.936A2%202%200%200%200%209.937%208.5l1.582-6.135a.5.5%200%200%201%20.963%200L14.063%208.5A2%202%200%200%200%2015.5%209.937l6.135%201.581a.5.5%200%200%201%200%20.964L15.5%2014.063a2%202%200%200%200-1.437%201.437l-1.582%206.135a.5.5%200%200%201-.963%200z%22%2F%3E%3Cpath%20d%3D%22M20%203v4%22%2F%3E%3Cpath%20d%3D%22M22%205h-4%22%2F%3E%3Cpath%20d%3D%22M4%2017v2%22%2F%3E%3Cpath%20d%3D%22M5%2018H3%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(113.8%20196.3)%20rotate(-4%2012%2012)%20scale(1.14)%22%3E%3Cpath%20d%3D%22m21.44%2011.05-9.19%209.19a6%206%200%200%201-8.49-8.49l8.57-8.57A4%204%200%201%201%2018%208.84l-8.59%208.57a2%202%200%200%201-2.83-2.83l8.49-8.48%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(208.0%20182.9)%20rotate(-7%2012%2012)%20scale(1.20)%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%2F%3E%3Cpath%20d%3D%22M12%202a14.5%2014.5%200%200%200%200%2020%2014.5%2014.5%200%200%200%200-20%22%2F%3E%3Cpath%20d%3D%22M2%2012h20%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(284.8%20208.5)%20rotate(1%2012%2012)%20scale(1.12)%22%3E%3Crect%20width%3D%2218%22%20height%3D%2218%22%20x%3D%223%22%20y%3D%223%22%20rx%3D%222%22%20ry%3D%222%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22m21%2015-3.086-3.086a2%202%200%200%200-2.828%200L6%2021%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(361.2%20189.6)%20rotate(-7%2012%2012)%20scale(1.24)%22%3E%3Cpath%20d%3D%22M10.268%2021a2%202%200%200%200%203.464%200%22%2F%3E%3Cpath%20d%3D%22M3.262%2015.326A1%201%200%200%200%204%2017h16a1%201%200%200%200%20.74-1.673C19.41%2013.956%2018%2012.499%2018%208A6%206%200%200%200%206%208c0%204.499-1.411%205.956-2.738%207.326%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(23.1%20280.9)%20rotate(6%2012%2012)%20scale(1.15)%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%2F%3E%3Cpolyline%20points%3D%2212%206%2012%2012%2016%2014%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(124.0%20278.8)%20rotate(18%2012%2012)%20scale(1.34)%22%3E%3Cpath%20d%3D%22M14.7%206.3a1%201%200%200%200%200%201.4l1.6%201.6a1%201%200%200%200%201.4%200l3.77-3.77a6%206%200%200%201-7.94%207.94l-6.91%206.91a2.12%202.12%200%200%201-3-3l6.91-6.91a6%206%200%200%201%207.94-7.94l-3.76%203.76z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(199.9%20280.5)%20rotate(0%2012%2012)%20scale(1.36)%22%3E%3Cpath%20d%3D%22M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M22%2021v-2a4%204%200%200%200-3-3.87%22%2F%3E%3Cpath%20d%3D%22M16%203.13a4%204%200%200%201%200%207.75%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(292.9%20277.0)%20rotate(10%2012%2012)%20scale(1.16)%22%3E%3Cpath%20d%3D%22M21.42%2010.922a1%201%200%200%200-.019-1.838L12.83%205.18a2%202%200%200%200-1.66%200L2.6%209.08a1%201%200%200%200%200%201.832l8.57%203.908a2%202%200%200%200%201.66%200z%22%2F%3E%3Cpath%20d%3D%22M22%2010v6%22%2F%3E%3Cpath%20d%3D%22M6%2012.5V16a6%203%200%200%200%2012%200v-3.5%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(366.6%20275.6)%20rotate(-8%2012%2012)%20scale(1.23)%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(36.7%20375.1)%20rotate(-19%2012%2012)%20scale(1.42)%22%3E%3Cpath%20d%3D%22M22%2016.92v3a2%202%200%200%201-2.18%202%2019.79%2019.79%200%200%201-8.63-3.07%2019.5%2019.5%200%200%201-6-6%2019.79%2019.79%200%200%201-3.07-8.67A2%202%200%200%201%204.11%202h3a2%202%200%200%201%202%201.72%2012.84%2012.84%200%200%200%20.7%202.81%202%202%200%200%201-.45%202.11L8.09%209.91a16%2016%200%200%200%206%206l1.27-1.27a2%202%200%200%201%202.11-.45%2012.84%2012.84%200%200%200%202.81.7A2%202%200%200%201%2022%2016.92z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(99.6%20361.3)%20rotate(-17%2012%2012)%20scale(1.09)%22%3E%3Crect%20width%3D%2218%22%20height%3D%2211%22%20x%3D%223%22%20y%3D%2211%22%20rx%3D%222%22%20ry%3D%222%22%2F%3E%3Cpath%20d%3D%22M7%2011V7a5%205%200%200%201%2010%200v4%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(210.6%20355.8)%20rotate(7%2012%2012)%20scale(1.11)%22%3E%3Cpath%20d%3D%22M14.5%204h-5L7%207H4a2%202%200%200%200-2%202v9a2%202%200%200%200%202%202h16a2%202%200%200%200%202-2V9a2%202%200%200%200-2-2h-3z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2213%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(278.7%20366.7)%20rotate(-18%2012%2012)%20scale(1.46)%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%2F%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(375.3%20375.5)%20rotate(19%2012%2012)%20scale(1.46)%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%225%22%20rx%3D%229%22%20ry%3D%223%22%2F%3E%3Cpath%20d%3D%22M3%205V19A9%203%200%200%200%2021%2019V5%22%2F%3E%3Cpath%20d%3D%22M3%2012A9%203%200%200%200%2021%2012%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+
+[data-theme=dark] {
+    --doodle: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22420%22%20height%3D%22420%22%20viewBox%3D%220%200%20420%20420%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.11%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22translate(13.3%2040.4)%20rotate(-11%2012%2012)%20scale(1.14)%22%3E%3Cpath%20d%3D%22M21%2015a2%202%200%200%201-2%202H7l-4%204V5a2%202%200%200%201%202-2h14a2%202%200%200%201%202%202z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(118.7%2029.0)%20rotate(-9%2012%2012)%20scale(1.39)%22%3E%3Cpolyline%20points%3D%2216%2018%2022%2012%2016%206%22%2F%3E%3Cpolyline%20points%3D%228%206%202%2012%208%2018%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(203.5%2029.3)%20rotate(9%2012%2012)%20scale(1.34)%22%3E%3Cpath%20d%3D%22M12%207v14%22%2F%3E%3Cpath%20d%3D%22M3%2018a1%201%200%200%201-1-1V4a1%201%200%200%201%201-1h5a4%204%200%200%201%204%204%204%204%200%200%201%204-4h5a1%201%200%200%201%201%201v13a1%201%200%200%201-1%201h-6a3%203%200%200%200-3%203%203%203%200%200%200-3-3z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(289.3%2020.4)%20rotate(-6%2012%2012)%20scale(1.37)%22%3E%3Cpath%20d%3D%22M12%202a3%203%200%200%200-3%203v7a3%203%200%200%200%206%200V5a3%203%200%200%200-3-3Z%22%2F%3E%3Cpath%20d%3D%22M19%2010v2a7%207%200%200%201-14%200v-2%22%2F%3E%3Cline%20x1%3D%2212%22%20x2%3D%2212%22%20y1%3D%2219%22%20y2%3D%2222%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(369.8%2014.9)%20rotate(9%2012%2012)%20scale(1.26)%22%3E%3Cpath%20d%3D%22M3%2014h3a2%202%200%200%201%202%202v3a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-7a9%209%200%200%201%2018%200v7a2%202%200%200%201-2%202h-1a2%202%200%200%201-2-2v-3a2%202%200%200%201%202-2h3%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(40.4%20121.0)%20rotate(-19%2012%2012)%20scale(1.28)%22%3E%3Cpath%20d%3D%22m9%2010%203-3%203%203%22%2F%3E%3Cpath%20d%3D%22M12%2013V7%22%2F%3E%3Crect%20width%3D%2220%22%20height%3D%2214%22%20x%3D%222%22%20y%3D%223%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M12%2017v4%22%2F%3E%3Cpath%20d%3D%22M8%2021h8%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(124.4%20117.5)%20rotate(7%2012%2012)%20scale(1.31)%22%3E%3Cpath%20d%3D%22M14.536%2021.686a.5.5%200%200%200%20.937-.024l6.5-19a.496.496%200%200%200-.635-.635l-19%206.5a.5.5%200%200%200-.024.937l7.93%203.18a2%202%200%200%201%201.112%201.11z%22%2F%3E%3Cpath%20d%3D%22m21.854%202.147-10.94%2010.939%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(208.1%20124.0)%20rotate(-6%2012%2012)%20scale(1.20)%22%3E%3Cpath%20d%3D%22m15.477%2012.89%201.515%208.526a.5.5%200%200%201-.81.47l-3.58-2.687a1%201%200%200%200-1.197%200l-3.586%202.686a.5.5%200%200%201-.81-.469l1.514-8.526%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%226%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(289.9%20107.1)%20rotate(-17%2012%2012)%20scale(1.18)%22%3E%3Cpath%20d%3D%22M20%2013c0%205-3.5%207.5-7.66%208.95a1%201%200%200%201-.67-.01C7.5%2020.5%204%2018%204%2013V6a1%201%200%200%201%201-1c2%200%204.5-1.2%206.24-2.72a1.17%201.17%200%200%201%201.52%200C14.51%203.81%2017%205%2019%205a1%201%200%200%201%201%201z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(361.9%20106.0)%20rotate(22%2012%2012)%20scale(1.30)%22%3E%3Cpath%20d%3D%22M2.586%2017.414A2%202%200%200%200%202%2018.828V21a1%201%200%200%200%201%201h3a1%201%200%200%200%201-1v-1a1%201%200%200%201%201-1h1a1%201%200%200%200%201-1v-1a1%201%200%200%201%201-1h.172a2%202%200%200%200%201.414-.586l.814-.814a6.5%206.5%200%201%200-4-4z%22%2F%3E%3Ccircle%20cx%3D%2216.5%22%20cy%3D%227.5%22%20r%3D%22.5%22%20fill%3D%22currentColor%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(34.7%20207.1)%20rotate(-22%2012%2012)%20scale(1.17)%22%3E%3Cpath%20d%3D%22M9.937%2015.5A2%202%200%200%200%208.5%2014.063l-6.135-1.582a.5.5%200%200%201%200-.962L8.5%209.936A2%202%200%200%200%209.937%208.5l1.582-6.135a.5.5%200%200%201%20.963%200L14.063%208.5A2%202%200%200%200%2015.5%209.937l6.135%201.581a.5.5%200%200%201%200%20.964L15.5%2014.063a2%202%200%200%200-1.437%201.437l-1.582%206.135a.5.5%200%200%201-.963%200z%22%2F%3E%3Cpath%20d%3D%22M20%203v4%22%2F%3E%3Cpath%20d%3D%22M22%205h-4%22%2F%3E%3Cpath%20d%3D%22M4%2017v2%22%2F%3E%3Cpath%20d%3D%22M5%2018H3%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(113.8%20196.3)%20rotate(-4%2012%2012)%20scale(1.14)%22%3E%3Cpath%20d%3D%22m21.44%2011.05-9.19%209.19a6%206%200%200%201-8.49-8.49l8.57-8.57A4%204%200%201%201%2018%208.84l-8.59%208.57a2%202%200%200%201-2.83-2.83l8.49-8.48%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(208.0%20182.9)%20rotate(-7%2012%2012)%20scale(1.20)%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%2F%3E%3Cpath%20d%3D%22M12%202a14.5%2014.5%200%200%200%200%2020%2014.5%2014.5%200%200%200%200-20%22%2F%3E%3Cpath%20d%3D%22M2%2012h20%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(284.8%20208.5)%20rotate(1%2012%2012)%20scale(1.12)%22%3E%3Crect%20width%3D%2218%22%20height%3D%2218%22%20x%3D%223%22%20y%3D%223%22%20rx%3D%222%22%20ry%3D%222%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22m21%2015-3.086-3.086a2%202%200%200%200-2.828%200L6%2021%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(361.2%20189.6)%20rotate(-7%2012%2012)%20scale(1.24)%22%3E%3Cpath%20d%3D%22M10.268%2021a2%202%200%200%200%203.464%200%22%2F%3E%3Cpath%20d%3D%22M3.262%2015.326A1%201%200%200%200%204%2017h16a1%201%200%200%200%20.74-1.673C19.41%2013.956%2018%2012.499%2018%208A6%206%200%200%200%206%208c0%204.499-1.411%205.956-2.738%207.326%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(23.1%20280.9)%20rotate(6%2012%2012)%20scale(1.15)%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%2F%3E%3Cpolyline%20points%3D%2212%206%2012%2012%2016%2014%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(124.0%20278.8)%20rotate(18%2012%2012)%20scale(1.34)%22%3E%3Cpath%20d%3D%22M14.7%206.3a1%201%200%200%200%200%201.4l1.6%201.6a1%201%200%200%200%201.4%200l3.77-3.77a6%206%200%200%201-7.94%207.94l-6.91%206.91a2.12%202.12%200%200%201-3-3l6.91-6.91a6%206%200%200%201%207.94-7.94l-3.76%203.76z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(199.9%20280.5)%20rotate(0%2012%2012)%20scale(1.36)%22%3E%3Cpath%20d%3D%22M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M22%2021v-2a4%204%200%200%200-3-3.87%22%2F%3E%3Cpath%20d%3D%22M16%203.13a4%204%200%200%201%200%207.75%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(292.9%20277.0)%20rotate(10%2012%2012)%20scale(1.16)%22%3E%3Cpath%20d%3D%22M21.42%2010.922a1%201%200%200%200-.019-1.838L12.83%205.18a2%202%200%200%200-1.66%200L2.6%209.08a1%201%200%200%200%200%201.832l8.57%203.908a2%202%200%200%200%201.66%200z%22%2F%3E%3Cpath%20d%3D%22M22%2010v6%22%2F%3E%3Cpath%20d%3D%22M6%2012.5V16a6%203%200%200%200%2012%200v-3.5%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(366.6%20275.6)%20rotate(-8%2012%2012)%20scale(1.23)%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(36.7%20375.1)%20rotate(-19%2012%2012)%20scale(1.42)%22%3E%3Cpath%20d%3D%22M22%2016.92v3a2%202%200%200%201-2.18%202%2019.79%2019.79%200%200%201-8.63-3.07%2019.5%2019.5%200%200%201-6-6%2019.79%2019.79%200%200%201-3.07-8.67A2%202%200%200%201%204.11%202h3a2%202%200%200%201%202%201.72%2012.84%2012.84%200%200%200%20.7%202.81%202%202%200%200%201-.45%202.11L8.09%209.91a16%2016%200%200%200%206%206l1.27-1.27a2%202%200%200%201%202.11-.45%2012.84%2012.84%200%200%200%202.81.7A2%202%200%200%201%2022%2016.92z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(99.6%20361.3)%20rotate(-17%2012%2012)%20scale(1.09)%22%3E%3Crect%20width%3D%2218%22%20height%3D%2211%22%20x%3D%223%22%20y%3D%2211%22%20rx%3D%222%22%20ry%3D%222%22%2F%3E%3Cpath%20d%3D%22M7%2011V7a5%205%200%200%201%2010%200v4%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(210.6%20355.8)%20rotate(7%2012%2012)%20scale(1.11)%22%3E%3Cpath%20d%3D%22M14.5%204h-5L7%207H4a2%202%200%200%200-2%202v9a2%202%200%200%200%202%202h16a2%202%200%200%200%202-2V9a2%202%200%200%200-2-2h-3z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2213%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(278.7%20366.7)%20rotate(-18%2012%2012)%20scale(1.46)%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%2F%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(375.3%20375.5)%20rotate(19%2012%2012)%20scale(1.46)%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%225%22%20rx%3D%229%22%20ry%3D%223%22%2F%3E%3Cpath%20d%3D%22M3%205V19A9%203%200%200%200%2021%2019V5%22%2F%3E%3Cpath%20d%3D%22M3%2012A9%203%200%200%200%2021%2012%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+
+[data-theme=dark] .chatc {
+    background: #313338;
+}
+
+[data-theme=dark] .msg a,
+[data-theme=dark] .lp {
+    color: #00a8fc;
+}
+
+/* ===== Chat: Discord rows + WhatsApp style doodle background ===== */
+.chatc .chat {
+    background-image: var(--doodle);
+    background-size: 420px 420px;
+    border-radius: 12px;
+    gap: .15rem;
+}
+
+.chat .msg.dc {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: .8rem;
+    align-self: stretch;
+    max-width: 100%;
+    background: transparent;
+    color: var(--t);
+    border-radius: 8px;
+    padding: .35rem .6rem;
+    animation: none;
+}
+
+.chat .msg.dc:hover {
+    background: #7f7f8c1a;
+}
+
+.msg.dc .dca {
+    padding-top: .15rem;
+}
+
+.msg.dc .dcb {
+    min-width: 0;
+}
+
+.msg.dc .mh {
+    margin: 0 0 .1rem;
+    gap: .5rem;
+    flex-wrap: wrap;
+}
+
+.msg.dc .mh .nmc {
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+.msg.dc .mh .tag {
+    font-size: .62rem;
+    padding: .05rem .45rem;
+}
+
+.msg.dc .mh .tm {
+    display: inline;
+    margin: 0;
+    opacity: .55;
+    font-size: .72rem;
+}
+
+.msg.dc .macts {
+    margin-inline-start: auto;
+}
+
+.msg.dc .mt {
+    font-size: .95rem;
+    line-height: 1.55;
+}
+
+.msg.me.dc,
+.msg.me.dc a {
+    color: var(--t);
+}
+
+.msg.me.dc a {
+    color: var(--c);
+}
+
+[data-theme=dark] .msg.me.dc a {
+    color: #00a8fc;
+}
+
+.msg.me.dc .nmc {
+    color: hsl(var(--h) 65% 33%);
+}
+
+[data-theme=dark] .msg.me.dc .nmc {
+    color: hsl(var(--h) 80% 72%);
+}
+
+.msg.me.dc .mh .tag {
+    background: var(--c2);
+    color: var(--c);
+}
+
+.msg.me.dc .cfile,
+.msg.me.dc .docc {
+    background: #7f7f8c26;
 }
 
 .aiw .sadbox {
@@ -2758,7 +3194,7 @@ textarea {
 <button class="nav" type="button" onclick="openAi()"><img class="ailogo" src="/ai-logo" alt=""><span>المساعد الذكي</span></button>
 <button class="nav adm" data-v="v4"><i data-i="dash"></i><span id="anl">لوحة الإدارة</span></button>
 <button class="nav" data-v="v5"><i data-i="award"></i><span>معايير D</span></button>
-<button class="nav" data-v="v7"><i data-i="book"></i><span>المكتبة</span></button>
+<button class="nav" data-v="v7"><i data-i="library"></i><span>المكتبة</span></button>
 <button class="nav" data-v="v6"><i data-i="info"></i><span>الحقوق</span></button>
 <div class="spc"></div><button class="nav2" onclick="openPrefs()"><i data-i="settings"></i><span>الإعدادات</span></button></aside>
 <main><div class="top"><h1 id="pt">واجبات الأساتذة</h1><div class="chip" onclick="openPrefs()"><span id="ma"></span><div><b id="un"></b><small id="ur"></small></div></div></div>
@@ -2797,6 +3233,7 @@ textarea {
 <button class="tile" type="button" onclick="openRooms()"><i data-i="door"></i><b>صيانة الغرف</b><small>إغلاق غرفة مؤقتا</small></button>
 <button class="tile" type="button" onclick="openReset()"><i data-i="rotate"></i><b>إعادة التعيين</b><small>الشات والواجبات والتصويتات</small></button>
 <button class="tile" type="button" onclick="openReqs()"><i data-i="award"></i><b>طلبات معايير D</b><small id="rqs">لا توجد طلبات</small></button></div>
+<h3 class="sh adm2">حالة قواعد البيانات <small id="dbn"></small></h3><div class="dbs adm2" id="dbs"></div>
 <h3 class="sh">الحسابات</h3>
 <div class="seg adm2" id="atabs" style="margin-bottom:1rem"><button class="on" data-v="ps">الطلاب</button><button data-v="tp">المعلمون</button></div>
 <div id="ps"><div class="card"><h3>إضافة طالب</h3><p class="sub">اكتب اسم الطالب فقط وسينشأ له رمز دخول تلقائيا</p>
@@ -2812,14 +3249,14 @@ textarea {
 </section>
 
 <section class="sec" id="v6"><div class="card cred"><div class="moe-slot"></div><h3>BtecLab</h3><p>منصة رسمية لتسهيل التواصل بين الطلاب والمعلمين ومتابعة الواجبات<br>جميع الحقوق محفوظة © 2026</p><div class="by"><span>صنع من قبل</span><br>محمد نضال عبد الحليم الإبراهيم</div><div class="legl2"><a href="/legal#privacy" target="_blank" rel="noopener">سياسة الخصوصية</a><a href="/legal#terms" target="_blank" rel="noopener">شروط الاستخدام</a><a href="/legal#cookies" target="_blank" rel="noopener">سياسة الكوكيز</a></div></div></section>
-<section class="sec" id="v7"><div class="ph" style="justify-content:flex-end"><span class="tag" id="lbc">0</span></div><p class="sub">كتب ومراجع تكنولوجيا المعلومات والبرمجة وبيتك، الروابط تفتح الموقع الأصلي</p><div class="frow" style="gap:.6rem;flex-wrap:wrap;margin:1rem 0"><div class="srch"><i data-i="search"></i><input id="lbq" placeholder="ابحث باسم الكتاب" autocomplete="off"></div><div class="seg" id="lbt"><button class="on" data-v="all">الكل</button><button data-v="a">مكتبة كفرنجه</button><button data-v="b">بوابة التميز</button></div></div><div id="lbl"></div></section>
+<section class="sec" id="v7"><div class="ph" style="justify-content:flex-end"><span class="tag" id="lbc">0</span></div><p class="sub">كتب ومراجع تكنولوجيا المعلومات والبرمجة وبيتك، الروابط تفتح الموقع الأصلي</p><div class="seg" id="lbt" style="margin:1rem 0;flex-wrap:wrap"><button class="on" data-v="rec">ينصح بها</button><button data-v="g10">الصف العاشر</button><button data-v="all">الكل</button><button data-v="k">مكتبة كفرنجه</button><button data-v="w">مصادر خارجية</button></div><div class="frow" style="gap:.6rem;flex-wrap:wrap;margin-bottom:.8rem"><div class="srch"><i data-i="search"></i><input id="lbq" placeholder="ابحث باسم الكتاب" autocomplete="off"></div><select id="lbs"><option value="def">الترتيب الافتراضي</option><option value="used">آخر استخدام</option><option value="visits">الأعلى زيارات</option><option value="stars">الأعلى تقييماً</option></select></div><div class="chips" id="lbch"></div><div id="lbl"></div></section>
 </main></div>
 
-<div class="aiw hide" id="aiw" role="dialog" aria-label="المساعد الذكي"><div class="aih"><img class="ailogo" src="/ai-logo" alt=""><div><b>مساعد Groq الذكي</b><small>يعمل بنموذج Llama عبر Groq</small></div><button class="ib" type="button" onclick="closeAi()" aria-label="إغلاق"><i data-i="x"></i></button></div>
+<div class="aiw hide" id="aiw" role="dialog" aria-label="المساعد الذكي"><div class="aih"><img class="ailogo" src="/ai-logo" alt=""><div><b>مساعد Groq الذكي</b><small>يعمل بنموذج Llama عبر Groq</small></div><button class="ib" id="avoice" type="button" onclick="aiVoiceToggle()" aria-label="الصوت"></button><button class="ib" type="button" onclick="closeAi()" aria-label="إغلاق"><i data-i="x"></i></button></div>
 <div class="aib"><div class="chat" id="al"></div><div class="err" id="aierr"></div></div>
-<div class="cin"><input id="ai" placeholder="اسأل مساعد Groq" maxlength="1500" autocomplete="off"><button class="btn" id="asend" type="button" onclick="askAi()" title="إرسال"><i data-i="send"></i></button></div>
+<div class="atray hide" id="atray"></div><div class="cin"><label class="ib attach" title="إرفاق ملف"><i data-i="clip"></i><input type="file" id="afile" multiple hidden accept="image/*,video/*,audio/*,.pdf,.txt,.md,.csv,.json,.js,.ts,.py,.html,.css,.java,.c,.cpp,.cs,.xml,.sql,.php,.log"></label><button class="ib attach" id="amic" type="button" title="تسجيل صوتي" onclick="aiMic()"><i data-i="mic"></i></button><input id="ai" placeholder="اسأل مساعد Groq" maxlength="1500" autocomplete="off"><button class="btn" id="asend" type="button" onclick="askAi()" title="إرسال"><i data-i="send"></i></button></div>
 <div class="aif"><small>قد يخطئ المساعد تحقق من المعلومات المهمة</small><button class="btn g" type="button" onclick="clearAi()"><i data-i="trash"></i><span>محادثة جديدة</span></button></div></div>
-<div class="mto hide" id="mto"><div class="card mtc"><div class="mti"><i data-i="wrench" data-s="34"></i></div><h2>الموقع تحت الصيانة</h2><p class="mtmsg" id="mtm"></p>
+<div class="mto hide" id="mto"><div class="card mtc"><div id="lapm"></div><h2>الموقع تحت الصيانة</h2><p class="mtmsg" id="mtm"></p>
 <div class="mtt"><small>الوقت المتوقع للعودة</small><b id="mtu"></b><span id="mtc"></span></div>
 <button class="btn" id="mth" type="button" onclick="maintHome()"><i data-i="home"></i><span>العودة للصفحة الرئيسية</span></button></div></div>
 <div class="ckb hide" id="ckb" role="dialog" aria-live="polite" aria-label="الكوكيز"><div><b>الكوكيز</b><p>يستخدم الموقع كوكيز أساسيا لتسجيل الدخول وتخزينا محليا لحفظ إعداداتك ولا نستخدم كوكيز إعلانية</p><a href="/legal#cookies" target="_blank" rel="noopener">سياسة الكوكيز</a></div><button class="btn" id="ckok" type="button">موافق</button></div>

@@ -3,88 +3,207 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const URI = process.env.MONGODB_URI || '';
 const DATA_DIR = path.join(__dirname, 'data');
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 const TICK_MS = 3000;
-const CHUNK = 4000000;
+const PING_MS = 10000;
+const STATS_MS = 60000;
+const CHUNK = 200000;
+const FREE_LIMIT = 512 * 1024 * 1024;
 const MAX_FILE = (Number(process.env.MAX_SYNC_MB) || 100) * 1024 * 1024;
 
-let client = null;
-let stateCol = null;
-let bucket = null;
+function collectUris() {
+    const list = [];
+    const first = process.env.MONGODB_URI || process.env.MONGODB_URI_1;
+    if (first && first.trim()) {
+        list.push(first.trim());
+    }
+    for (let i = 2; i <= 9; i++) {
+        const v = process.env['MONGODB_URI_' + i];
+        if (v && v.trim()) {
+            list.push(v.trim());
+        }
+    }
+    return list;
+}
+
+const URIS = collectUris();
+const shards = URIS.map((uri, i) => {
+    const host = (uri.match(/@([^/?]+)/) || [])[1] || 'mongodb';
+    const dbName = (uri.match(/@[^/]+\/([^?]*)/) || [])[1] || '';
+    return {
+        i, uri, host, dbName, label: 'MongoDB ' + (i + 1), client: null, col: null, bucket: null,
+        state: 'connecting', ms: 0, error: '', lastOk: 0, fails: 0, usedBytes: 0, syncErr: ''
+    };
+});
+
 let running = false;
 let dbStamp = '';
-const sentKeys = new Map();
+let started = false;
+const sentChunks = new Map();
+const where = new Map();
+const maxI = {};
 const sentFiles = new Map();
+const fileWhere = new Map();
 const skipped = new Set();
 
 const hash = s => crypto.createHash('sha1').update(s).digest('hex');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const stampOf = st => st.size + ':' + Math.round(st.mtimeMs);
+const shardOf = id => shards.length ? parseInt(hash(id).slice(0, 8), 16) % shards.length : 0;
+const withTimeout = (p, ms, msg) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg || 'timeout')), ms))]);
+const anyDown = () => shards.some(s => s.state === 'down' || s.state === 'connecting');
 
-async function connect() {
-    let lib;
-    try {
-        lib = require('mongodb');
-    }
-    catch (e) {
-        throw new Error('مكتبة mongodb غير مثبتة، خلي Build Command على Render: npm install');
-    }
+async function connectShard(sh, lib) {
     let last;
-    for (let i = 1; i <= 4; i++) {
+    for (let t = 1; t <= 4; t++) {
         try {
-            client = new lib.MongoClient(URI, { serverSelectionTimeoutMS: 15000 });
-            await client.connect();
-            const mdb = client.db();
-            stateCol = mdb.collection('state');
-            bucket = new lib.GridFSBucket(mdb, { bucketName: 'uploads' });
-            await stateCol.find({}).limit(1).toArray();
+            if (sh.client) {
+                try {
+                    await sh.client.close();
+                }
+                catch { }
+            }
+            sh.client = new lib.MongoClient(sh.uri, { serverSelectionTimeoutMS: 15000 });
+            await sh.client.connect();
+            const mdb = sh.client.db();
+            sh.col = mdb.collection('state');
+            sh.bucket = new lib.GridFSBucket(mdb, { bucketName: 'uploads' });
+            await sh.col.find({}).limit(1).toArray();
+            sh.state = 'ok';
+            sh.error = '';
+            sh.lastOk = Date.now();
             return;
         }
         catch (e) {
             last = e;
-            console.log('MongoDB محاولة ' + i + ' فشلت: ' + e.message);
+            sh.state = 'down';
+            sh.error = String(e.message || e).slice(0, 300);
+            console.log(sh.label + ' محاولة ' + t + ' فشلت: ' + sh.error);
             await sleep(3000);
         }
     }
     throw last;
 }
 
+async function pingShard(sh) {
+    if (!sh.client) {
+        return;
+    }
+    const t0 = Date.now();
+    try {
+        await withTimeout(sh.client.db().command({ ping: 1 }), 5000, 'انتهت مهلة الاتصال (5 ثواني)');
+        sh.ms = Date.now() - t0;
+        sh.lastOk = Date.now();
+        sh.fails = 0;
+        sh.error = '';
+        if (sh.usedBytes > FREE_LIMIT * 0.98) {
+            sh.state = 'down';
+            sh.error = 'مساحة قاعدة البيانات شبه ممتلئة';
+        }
+        else if (sh.usedBytes > FREE_LIMIT * 0.9) {
+            sh.state = 'slow';
+            sh.error = 'مساحة قاعدة البيانات أكثر من 90%';
+        }
+        else if (sh.syncErr) {
+            sh.state = 'slow';
+            sh.error = 'فشلت مزامنة سابقة: ' + sh.syncErr;
+        }
+        else if (sh.ms >= 900) {
+            sh.state = 'slow';
+            sh.error = 'الاتصال بطيء';
+        }
+        else {
+            sh.state = 'ok';
+        }
+    }
+    catch (e) {
+        sh.fails++;
+        sh.state = 'down';
+        sh.error = String(e.message || e).slice(0, 300);
+    }
+}
+
+async function statsShard(sh) {
+    if (!sh.client || sh.state === 'down') {
+        return;
+    }
+    try {
+        const s = await withTimeout(sh.client.db().command({ dbStats: 1 }), 8000);
+        sh.usedBytes = (s.dataSize || 0) + (s.indexSize || 0);
+    }
+    catch { }
+}
+
 async function restore() {
     fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-    const docs = await stateCol.find({}).toArray();
-    if (docs.length) {
+    const all = [];
+    for (const sh of shards) {
+        const docs = await sh.col.find({}).toArray();
+        docs.forEach(d => all.push({ d, s: sh.i }));
+    }
+    if (all.length) {
         const parts = {};
-        for (const d of docs) {
-            (parts[d.k] = parts[d.k] || []).push(d);
+        for (const { d, s } of all) {
+            where.set(d._id, s);
+            const cur = (parts[d.k] = parts[d.k] || {});
+            const old = cur[d.i];
+            if (!old || s === shardOf(d._id)) {
+                cur[d.i] = { d, s };
+            }
         }
         const db = {};
         for (const k of Object.keys(parts)) {
-            const v = parts[k].sort((a, b) => a.i - b.i).map(d => d.v).join('');
-            db[k] = JSON.parse(v);
-            sentKeys.set(k, hash(v));
+            const idx = Object.keys(parts[k]).map(Number).sort((a, b) => a - b);
+            const v = idx.map(i => parts[k][i].d.v).join('');
+            maxI[k] = idx[idx.length - 1];
+            try {
+                db[k] = JSON.parse(v);
+            }
+            catch (e) {
+                console.log('تعذر قراءة القسم ' + k + ' من MongoDB: ' + e.message);
+                continue;
+            }
+            for (const i of idx) {
+                const { d, s } = parts[k][i];
+                if (s === shardOf(d._id)) {
+                    sentChunks.set(d._id, hash(d.v));
+                }
+            }
         }
         fs.writeFileSync(DB_FILE, JSON.stringify(db));
-        console.log('تم استرجاع البيانات من MongoDB');
+        console.log('تم استرجاع البيانات من MongoDB (' + shards.length + ' قواعد)');
     }
-    const files = await bucket.find({}).toArray();
-    for (const f of files) {
-        const name = path.basename(f.filename);
+    const found = new Map();
+    for (const sh of shards) {
+        const files = await sh.bucket.find({}).toArray();
+        for (const f of files) {
+            const name = path.basename(f.filename);
+            const cur = found.get(name);
+            fileWhere.set(name, cur ? cur.s : sh.i);
+            if (!cur || sh.i === shardOf(name)) {
+                found.set(name, { f, s: sh.i });
+                fileWhere.set(name, sh.i);
+            }
+        }
+    }
+    for (const [name, { f, s }] of found) {
         const p = path.join(UPLOAD_DIR, name);
         await new Promise((res, rej) => {
             const out = fs.createWriteStream(p);
-            const inp = bucket.openDownloadStream(f._id);
+            const inp = shards[s].bucket.openDownloadStream(f._id);
             inp.on('error', rej);
             out.on('error', rej);
             out.on('finish', res);
             inp.pipe(out);
         });
-        sentFiles.set(name, stampOf(fs.statSync(p)));
+        if (s === shardOf(name)) {
+            sentFiles.set(name, stampOf(fs.statSync(p)));
+        }
     }
-    if (files.length) {
-        console.log('تم استرجاع ' + files.length + ' ملف من MongoDB');
+    if (found.size) {
+        console.log('تم استرجاع ' + found.size + ' ملف من MongoDB');
     }
 }
 
@@ -106,12 +225,9 @@ async function pushDb() {
     catch {
         return;
     }
+    let allOk = true;
     for (const k of Object.keys(db)) {
         const v = JSON.stringify(db[k]);
-        const h = hash(v);
-        if (sentKeys.get(k) === h) {
-            continue;
-        }
         const chunks = [];
         for (let i = 0; i < v.length; i += CHUNK) {
             chunks.push(v.slice(i, i + CHUNK));
@@ -119,17 +235,73 @@ async function pushDb() {
         if (!chunks.length) {
             chunks.push('');
         }
-        await stateCol.bulkWrite(chunks.map((c, i) => ({
-            replaceOne: {
-                filter: { _id: k + '#' + i },
-                replacement: { _id: k + '#' + i, k, i, n: chunks.length, v: c },
-                upsert: true
+        const ops = shards.map(() => []);
+        const pend = [];
+        chunks.forEach((c, i) => {
+            const id = k + '#' + i;
+            const hc = hash(c);
+            if (sentChunks.get(id) === hc) {
+                return;
             }
-        })));
-        await stateCol.deleteMany({ k, i: { $gte: chunks.length } });
-        sentKeys.set(k, h);
+            const t = shardOf(id);
+            ops[t].push({ replaceOne: { filter: { _id: id }, replacement: { _id: id, k, i, v: c }, upsert: true } });
+            pend.push([id, hc, t]);
+        });
+        const stale = (maxI[k] === undefined ? -1 : maxI[k]) >= chunks.length;
+        if (!pend.length && !stale) {
+            continue;
+        }
+        try {
+            for (let t = 0; t < shards.length; t++) {
+                if (ops[t].length) {
+                    try {
+                        await shards[t].col.bulkWrite(ops[t]);
+                        shards[t].syncErr = '';
+                    }
+                    catch (e) {
+                        shards[t].syncErr = String(e.message || e).slice(0, 200);
+                        throw e;
+                    }
+                }
+            }
+            for (const [id, hc, t] of pend) {
+                sentChunks.set(id, hc);
+                const old = where.get(id);
+                if (old !== undefined && old !== t) {
+                    await shards[old].col.deleteOne({ _id: id }).catch(() => { });
+                }
+                where.set(id, t);
+            }
+            if (stale) {
+                for (const sh of shards) {
+                    await sh.col.deleteMany({ k, i: { $gte: chunks.length } });
+                }
+                for (const id of [...where.keys()]) {
+                    const m = id.match(/^(.*)#(\d+)$/);
+                    if (m && m[1] === k && +m[2] >= chunks.length) {
+                        where.delete(id);
+                        sentChunks.delete(id);
+                    }
+                }
+            }
+            maxI[k] = chunks.length - 1;
+        }
+        catch (e) {
+            allOk = false;
+            console.log('MongoDB مزامنة فشلت (' + k + '): ' + e.message);
+        }
     }
-    dbStamp = stampOf(st);
+    if (allOk) {
+        dbStamp = stampOf(st);
+    }
+}
+
+async function dropFrom(shardIdx, name) {
+    const sh = shards[shardIdx];
+    const old = await sh.bucket.find({ filename: name }).toArray();
+    for (const o of old) {
+        await sh.bucket.delete(o._id);
+    }
 }
 
 async function pushFiles() {
@@ -165,27 +337,40 @@ async function pushFiles() {
             }
             continue;
         }
-        const old = await bucket.find({ filename: n }).toArray();
-        for (const o of old) {
-            await bucket.delete(o._id);
+        const t = shardOf(n);
+        try {
+            await dropFrom(t, n);
+            await new Promise((res, rej) => {
+                const inp = fs.createReadStream(p);
+                const out = shards[t].bucket.openUploadStream(n);
+                inp.on('error', rej);
+                out.on('error', rej);
+                out.on('finish', res);
+                inp.pipe(out);
+            });
+            const old = fileWhere.get(n);
+            if (old !== undefined && old !== t) {
+                await dropFrom(old, n).catch(() => { });
+            }
+            fileWhere.set(n, t);
+            sentFiles.set(n, stamp);
+            shards[t].syncErr = '';
         }
-        await new Promise((res, rej) => {
-            const inp = fs.createReadStream(p);
-            const out = bucket.openUploadStream(n);
-            inp.on('error', rej);
-            out.on('error', rej);
-            out.on('finish', res);
-            inp.pipe(out);
-        });
-        sentFiles.set(n, stamp);
+        catch (e) {
+            shards[t].syncErr = String(e.message || e).slice(0, 200);
+            console.log('MongoDB رفع ملف فشل (' + n + '): ' + e.message);
+        }
     }
     for (const n of [...sentFiles.keys()]) {
         if (!seen.has(n)) {
-            const old = await bucket.find({ filename: n }).toArray();
-            for (const o of old) {
-                await bucket.delete(o._id);
+            try {
+                for (let s = 0; s < shards.length; s++) {
+                    await dropFrom(s, n);
+                }
+                sentFiles.delete(n);
+                fileWhere.delete(n);
             }
-            sentFiles.delete(n);
+            catch { }
         }
     }
 }
@@ -196,8 +381,10 @@ async function tick() {
     }
     running = true;
     try {
-        await pushDb();
-        await pushFiles();
+        if (!anyDown()) {
+            await pushDb();
+            await pushFiles();
+        }
     }
     catch (e) {
         console.log('MongoDB مزامنة فشلت: ' + e.message);
@@ -205,29 +392,91 @@ async function tick() {
     running = false;
 }
 
+function status() {
+    return {
+        configured: shards.length > 0,
+        shards: shards.map(s => ({
+            id: s.i, label: s.label, host: s.host, db: s.dbName, state: s.state, ms: s.ms, error: s.error,
+            lastOk: s.lastOk, usedMB: Math.round(s.usedBytes / 1048576 * 10) / 10, limitMB: Math.round(FREE_LIMIT / 1048576)
+        })),
+        ok: shards.filter(s => s.state === 'ok').length,
+        slow: shards.filter(s => s.state === 'slow').length,
+        down: shards.filter(s => s.state === 'down' || s.state === 'connecting').length
+    };
+}
+
+async function retry() {
+    let lib = null;
+    try {
+        lib = require('mongodb');
+    }
+    catch { }
+    for (const sh of shards) {
+        if (sh.state === 'down' && lib) {
+            try {
+                await connectShardOnce(sh, lib);
+            }
+            catch { }
+        }
+        await pingShard(sh);
+        await statsShard(sh);
+    }
+    return status();
+}
+
+async function connectShardOnce(sh, lib) {
+    if (sh.client) {
+        try {
+            await sh.client.close();
+        }
+        catch { }
+    }
+    sh.client = new lib.MongoClient(sh.uri, { serverSelectionTimeoutMS: 8000 });
+    await sh.client.connect();
+    const mdb = sh.client.db();
+    sh.col = mdb.collection('state');
+    sh.bucket = new lib.GridFSBucket(mdb, { bucketName: 'uploads' });
+}
+
 async function start() {
-    if (!URI) {
+    if (!shards.length) {
         console.log('MONGODB_URI غير مضبوط: البيانات محلية فقط وبتضيع عند إعادة تشغيل Render');
         return;
     }
-    await connect();
+    let lib;
+    try {
+        lib = require('mongodb');
+    }
+    catch (e) {
+        throw new Error('مكتبة mongodb غير مثبتة، خلي Build Command على Render: npm install');
+    }
+    await Promise.all(shards.map(sh => connectShard(sh, lib)));
     await restore();
-    console.log('MongoDB متصل: البيانات محفوظة');
+    for (const sh of shards) {
+        await statsShard(sh);
+        await pingShard(sh);
+    }
+    started = true;
+    console.log('MongoDB متصل (' + shards.length + '): البيانات محفوظة وموزعة');
     setInterval(tick, TICK_MS);
+    setInterval(() => shards.forEach(sh => pingShard(sh)), PING_MS);
+    setInterval(() => shards.forEach(sh => statsShard(sh)), STATS_MS);
     const bye = async () => {
         await sleep(2000);
         while (running) {
             await sleep(100);
         }
         await tick();
-        try {
-            await client.close();
+        for (const sh of shards) {
+            try {
+                await sh.client.close();
+            }
+            catch { }
         }
-        catch { }
         process.exit(0);
     };
     process.on('SIGTERM', bye);
     process.on('SIGINT', bye);
 }
 
-module.exports = { start };
+module.exports = { start, status, retry };
