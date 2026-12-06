@@ -14,10 +14,14 @@ const store = require('./store');
 const CAPTCHA = {
     provider: (process.env.CAPTCHA_PROVIDER || 'recaptcha').toLowerCase(),
     turnstile: { site: process.env.TURNSTILE_SITE || '1x00000000000000000000AA', secret: process.env.TURNSTILE_SECRET || '1x0000000000000000000000000000000AA' },
-    recaptcha: { site: process.env.RECAPTCHA_SITE || '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI', secret: process.env.RECAPTCHA_SECRET || '6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe' }
+    recaptcha: { site: process.env.RECAPTCHA_SITE || '6Lce9EAuAAAAACPMP2mUlB5UESYb90a39If2wLtU', secret: process.env.RECAPTCHA_SECRET || '' }
 };
 if (!['none', 'turnstile', 'recaptcha'].includes(CAPTCHA.provider)) {
     CAPTCHA.provider = 'recaptcha';
+}
+if (CAPTCHA.provider === 'recaptcha' && !CAPTCHA.recaptcha.secret) {
+    console.log('تنبيه: RECAPTCHA_SECRET غير مضبوط على الخادم، الكابتشا معطلة حتى تضيفه');
+    CAPTCHA.provider = 'none';
 }
 async function verifyCap(token, ip) {
     if (CAPTCHA.provider === 'none') {
@@ -179,7 +183,37 @@ db.users.forEach(u => {
     }
 });
 saveDb();
-const sessions = new Map();
+if (!db.sessions) {
+    db.sessions = {};
+}
+const sKey = sid => crypto.createHash('sha256').update(String(sid || '')).digest('hex');
+const sessions = {
+    get: sid => db.sessions[sKey(sid)],
+    set: (sid, v) => {
+        const mine = Object.keys(db.sessions).filter(k => db.sessions[k].id === v.id);
+        if (mine.length >= 12) {
+            mine.sort((a, b) => db.sessions[a].exp - db.sessions[b].exp);
+            mine.slice(0, mine.length - 11).forEach(k => delete db.sessions[k]);
+        }
+        db.sessions[sKey(sid)] = v;
+        saveSoon();
+    },
+    delete: sid => {
+        if (db.sessions[sKey(sid)]) {
+            delete db.sessions[sKey(sid)];
+            saveSoon();
+        }
+    },
+    deleteKey: k => {
+        delete db.sessions[k];
+        saveSoon();
+    },
+    *[Symbol.iterator]() {
+        for (const k of Object.keys(db.sessions)) {
+            yield [k, db.sessions[k]];
+        }
+    }
+};
 const streamClients = new Set();
 const voiceRooms = new Map();
 const voiceStates = new Map();
@@ -189,7 +223,7 @@ setInterval(() => {
     const n = Date.now();
     for (const [k, v] of sessions) {
         if (v.exp < n) {
-            sessions.delete(k);
+            sessions.deleteKey(k);
         }
     }
     for (const [k, v] of loginFailures) {
@@ -828,8 +862,9 @@ async function handleRequest(req, res) {
         saveDb();
         logEv('login', u, 'دخول من ' + k);
         const sid = crypto.randomBytes(32).toString('hex');
-        sessions.set(sid, { id: u.id, exp: Date.now() + 43200000 });
-        res.setHeader('Set-Cookie', 'sid=' + sid + '; Path=/; HttpOnly; SameSite=Strict; Max-Age=43200' + (req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''));
+        const life = u.role === 'student' ? 30 * 86400 : 7 * 86400;
+        sessions.set(sid, { id: u.id, exp: Date.now() + life * 1000 });
+        res.setHeader('Set-Cookie', 'sid=' + sid + '; Path=/; HttpOnly; SameSite=Strict; Max-Age=' + life + (req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''));
         return sendJson(res, { ok: 1 });
     }
     if (!user) {
@@ -928,7 +963,7 @@ async function handleRequest(req, res) {
             db.users = db.users.filter(x => x.id !== id);
             for (const [k, v] of sessions) {
                 if (v.id === id) {
-                    sessions.delete(k);
+                    sessions.deleteKey(k);
                 }
             }
             saveDb();
@@ -950,7 +985,7 @@ async function handleRequest(req, res) {
             tg.ph = hashPassword(pw);
             for (const [k, v] of sessions) {
                 if (v.id === id) {
-                    sessions.delete(k);
+                    sessions.deleteKey(k);
                 }
             }
             saveDb();
@@ -1243,6 +1278,14 @@ async function handleRequest(req, res) {
             broadcast({ t: 'chatDel', ids: [id] });
             return sendJson(res, { ok: 1 });
         }
+    }
+    if (pathname === '/api/voice/ice' && req.method === 'GET') {
+        const servers = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
+        const urls = String(process.env.TURN_URLS || '').split(',').map(x => x.trim()).filter(Boolean);
+        if (urls.length && process.env.TURN_USER && process.env.TURN_PASS) {
+            servers.push({ urls, username: process.env.TURN_USER, credential: process.env.TURN_PASS });
+        }
+        return sendJson(res, { iceServers: servers, turn: urls.length > 0 });
     }
     if (pathname === '/api/ai' && isPost) {
         if (guard('ai')) {

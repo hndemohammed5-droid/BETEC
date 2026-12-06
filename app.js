@@ -70,6 +70,7 @@ var ICONS = {
     clearfmt: "<path d=\"M4 7V4h16v3\"/><path d=\"M5 20h6\"/><path d=\"M13 4 8 20\"/><path d=\"m15 15 5 5\"/><path d=\"m20 15-5 5\"/>",
     database: "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>",
     alert: "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>",
+    pip: "<path d=\"M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4\"/><rect width=\"10\" height=\"7\" x=\"12\" y=\"13\" rx=\"2\"/>",
     rtl: "<path d=\"M4 12h12\"/><path d=\"m11 7 5 5-5 5\"/><path d=\"M20 4v16\"/>"
 };
 function icon(n, s) {
@@ -221,6 +222,10 @@ function copyText(t) {
         a.remove();
     });
     toast('تم النسخ');
+}
+
+function cp(t) {
+    copyText(t);
 }
 
 function formatSize(n) {
@@ -1803,7 +1808,13 @@ async function maintHome() {
         location.href = '/';
         return;
     }
-    toast('الموقع ما زال تحت الصيانة');
+    clearInterval(maintTimer);
+    if (me) {
+        await fetch('/api/logout', { method: 'POST' }).catch(function () { });
+    }
+    $('#mto').classList.add('hide');
+    location.hash = '#admin';
+    location.reload();
 }
 
 function gmOpen(title, html) {
@@ -2235,6 +2246,9 @@ function aiMsg(role, text) {
 }
 
 var aiFiles = [];
+var aiClips = [];
+var aiClipUrls = [];
+var aiIdle = null;
 var aiVoice = false;
 try {
     aiVoice = localStorage.getItem('aiVoice') === '1';
@@ -2368,10 +2382,18 @@ async function ttsSpeak(text) {
 
 function aiTray() {
     var t = $('#atray');
-    t.classList.toggle('hide', !aiFiles.length);
-    t.innerHTML = aiFiles.map(function (a, i) {
+    t.classList.toggle('hide', !aiFiles.length && !aiClips.length);
+    t.innerHTML = aiClips.map(function (u, i) {
+        return '<span class="achip vclip">' + icon('mic', 14) + '<audio controls src="' + u + '"></audio><button type="button" onclick="aiClipDrop(' + i + ')" aria-label="x">' + icon('x', 12) + '</button></span>';
+    }).join('') + aiFiles.map(function (a, i) {
         return '<span class="achip">' + (a.kind === 'img' ? '<img src="' + a.data + '" alt="">' : icon('file', 14)) + '<em>' + escapeHtml(a.name) + '</em><button type="button" onclick="aiDrop(' + i + ')" aria-label="x">' + icon('x', 12) + '</button></span>';
     }).join('');
+}
+
+function aiClipDrop(i) {
+    URL.revokeObjectURL(aiClips[i]);
+    aiClips.splice(i, 1);
+    aiTray();
 }
 
 function aiDrop(i) {
@@ -2597,6 +2619,8 @@ async function aiMic() {
         var i = $('#ai');
         i.value = ((i.value ? i.value + ' ' : '') + r.text).slice(0, 1500);
         i.focus();
+        aiClips.push(URL.createObjectURL(blob));
+        aiTray();
     };
     aiRec.start();
     $('#amic').classList.add('rec');
@@ -2610,6 +2634,7 @@ async function aiMic() {
 async function askAi() {
     var v = $('#ai').value.trim();
     var atts = aiFiles.slice();
+    var clips = aiClips.slice();
     if (!v && !atts.length) {
         return;
     }
@@ -2617,6 +2642,7 @@ async function askAi() {
         v = LANG === 'en' ? 'Please look at the attached file(s) and tell me what they contain.' : 'انظر إلى الملفات المرفقة وأخبرني بما فيها.';
     }
     ttsStop();
+    aiTouch();
     var imgs = atts.filter(function (a) {
         return a.kind === 'img';
     });
@@ -2630,9 +2656,16 @@ async function askAi() {
     }) ? '\n\n(المرفقات لقطات من فيديو بالترتيب الزمني)' : '';
     $('#ai').value = '';
     aiFiles = [];
+    aiClips = [];
     aiTray();
     $('#aierr').textContent = '';
     var um = aiMsg('user', v);
+    if (clips.length) {
+        um.insertAdjacentHTML('beforeend', '<div class="aiat">' + clips.map(function (u) {
+            return '<span class="achip vclip">' + icon('mic', 14) + '<em>' + translate('تسجيل صوتي') + '</em><audio controls src="' + u + '"></audio></span>';
+        }).join('') + '</div>');
+        aiClipUrls = aiClipUrls.concat(clips);
+    }
     if (atts.length) {
         um.insertAdjacentHTML('beforeend', '<div class="aiat">' + atts.map(function (a) {
             return '<span class="achip">' + (a.kind === 'img' ? '<img src="' + a.data + '" alt="">' : icon('file', 14)) + '<em>' + escapeHtml(a.name) + '</em></span>';
@@ -2677,6 +2710,11 @@ document.addEventListener('keydown', function (e) {
 function clearAi() {
     ttsStop();
     aiFiles = [];
+    aiClips.concat(aiClipUrls).forEach(function (u) {
+        URL.revokeObjectURL(u);
+    });
+    aiClips = [];
+    aiClipUrls = [];
     aiTray();
     aiHist = [];
     $('#al').innerHTML = '';
@@ -2695,6 +2733,16 @@ $('#afile').addEventListener('change', function () {
 });
 aiVoiceUi();
 clearAi();
+function aiTouch() {
+    clearTimeout(aiIdle);
+    aiIdle = setTimeout(function () {
+        if (aiHist.length || aiClipUrls.length || aiFiles.length) {
+            clearAi();
+        }
+    }, 20 * 60 * 1000);
+}
+$('#aiw').addEventListener('input', aiTouch);
+$('#aiw').addEventListener('click', aiTouch);
 $('#ci').addEventListener('input', function () {
     var v = this.value;
     var sl = $('#slash');
@@ -2939,7 +2987,7 @@ setInterval(function () {
 async function getMic() {
     raw = await navigator.mediaDevices.getUserMedia({
         audio: {
-            deviceId: opt.dev ? { exact: opt.dev } : undefined, noiseSuppression: opt.ns, echoCancellation: opt.ec, autoGainControl: opt.ag
+            deviceId: opt.dev ? { exact: opt.dev } : undefined, noiseSuppression: opt.ns, echoCancellation: opt.ec, autoGainControl: opt.ag, channelCount: 1, sampleRate: { ideal: 48000 }
         }
     });
 }
@@ -2972,11 +3020,11 @@ function addScr(id, label, st) {
     if (!w) {
         w = document.createElement('div');
         w.id = 'v' + id;
-        w.className = 'sv';
-        w.innerHTML = '<div class="sl"></div><video autoplay playsinline muted controls></video><button class="g" onclick="fs(this)">' + icon('maximize', 14) + '<span>تكبير</span></button>';
+        w.className = 'svp';
+        w.innerHTML = '<video autoplay playsinline muted ondblclick="fs(this)"></video><span class="slive"><i></i>' + translate('مباشر') + '</span><div class="sbar"><b class="spl"></b><div class="sact"><button type="button" onclick="svPip(this)" title="' + translate('نافذة عائمة') + '">' + icon('pip', 16) + '</button><button type="button" onclick="fs(this)" title="' + translate('ملء الشاشة') + '">' + icon('maximize', 16) + '</button>' + (id === me.id ? '<button type="button" class="stp" onclick="stopShare()" title="' + translate('إيقاف المشاركة') + '">' + icon('x', 16) + '</button>' : '') + '</div></div>';
         $('#scr').appendChild(w);
     }
-    w.querySelector('.sl').textContent = label;
+    w.querySelector('.spl').textContent = label;
     var v = w.querySelector('video');
     v.srcObject = st;
     v.play().catch(function () { });
@@ -2984,9 +3032,23 @@ function addScr(id, label, st) {
 }
 
 function fs(b) {
-    var v = b.parentNode.querySelector('video');
-    if (v.requestFullscreen) {
-        v.requestFullscreen();
+    var v = b.closest('.svp').querySelector('video');
+    var box = b.closest('.svp');
+    if (document.fullscreenElement) {
+        document.exitFullscreen();
+    }
+    else if (box.requestFullscreen) {
+        box.requestFullscreen();
+    }
+}
+
+function svPip(b) {
+    var v = b.closest('.svp').querySelector('video');
+    if (document.pictureInPictureElement) {
+        document.exitPictureInPicture().catch(function () { });
+    }
+    else if (document.pictureInPictureEnabled && v.requestPictureInPicture) {
+        v.requestPictureInPicture().catch(function () { });
     }
 }
 
@@ -3000,15 +3062,57 @@ function rmScr(id) {
     }
 }
 
+var iceServers = [{ urls: 'stun:stun.l.google.com:19302' }];
+var hpN = null;
+var compN = null;
+
+function tuneOpus(sdp) {
+    var m = sdp.match(/a=rtpmap:(\d+) opus\/48000\/2/);
+    if (!m) {
+        return sdp;
+    }
+    var pt = m[1];
+    var re = new RegExp('a=fmtp:' + pt + ' ([^\\r\\n]*)');
+    var extra = ['stereo=0', 'sprop-stereo=0', 'useinbandfec=1', 'usedtx=0', 'maxaveragebitrate=48000', 'maxplaybackrate=48000', 'cbr=0'];
+    if (re.test(sdp)) {
+        return sdp.replace(re, function (all, p) {
+            var base = p.split(';').filter(function (x) {
+                return !/^(stereo|sprop-stereo|useinbandfec|usedtx|maxaveragebitrate|maxplaybackrate|cbr)=/.test(x.trim());
+            });
+            return 'a=fmtp:' + pt + ' ' + base.concat(extra).join(';');
+        });
+    }
+    return sdp.replace(m[0], m[0] + '\r\na=fmtp:' + pt + ' ' + extra.join(';'));
+}
+
+function tuneSender(pc, track, bps) {
+    pc.getSenders().forEach(function (s) {
+        if (s.track === track && s.getParameters && s.setParameters) {
+            try {
+                var p = s.getParameters();
+                if (!p.encodings || !p.encodings.length) {
+                    p.encodings = [{}];
+                }
+                p.encodings[0].maxBitrate = bps;
+                s.setParameters(p).catch(function () { });
+            }
+            catch (e) { }
+        }
+    });
+}
+
 function mk(id) {
-    var pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+    var pc = new RTCPeerConnection({ iceServers: iceServers });
+    pc.pn = { making: false, ignore: false, queue: [], polite: String(me.id) < String(id) };
     pcs[id] = pc;
     stream.getTracks().forEach(function (t) {
         pc.addTrack(t, stream);
+        tuneSender(pc, t, 48000);
     });
     if (screen) {
         screen.getTracks().forEach(function (t) {
             pc.addTrack(t, screen);
+            tuneSender(pc, t, 2500000);
         });
     }
     pc.onicecandidate = function (e) {
@@ -3018,38 +3122,84 @@ function mk(id) {
             });
         }
     };
+    pc.oniceconnectionstatechange = function () {
+        var st = pc.iceConnectionState;
+        if (st === 'failed') {
+            try {
+                pc.restartIce();
+            }
+            catch (e) { }
+            offer(id, true);
+        }
+        else if (st === 'disconnected') {
+            setTimeout(function () {
+                if (pcs[id] === pc && pc.iceConnectionState === 'disconnected') {
+                    offer(id, true);
+                }
+            }, 3000);
+        }
+    };
     pc.ontrack = function (e) {
         var t = e.track;
+        var st = e.streams[0] || new MediaStream([t]);
         if (t.kind === 'audio') {
             var a = document.getElementById('a' + id) || document.createElement('audio');
             a.id = 'a' + id;
             a.autoplay = true;
-            a.srcObject = e.streams[0];
+            a.playsInline = true;
+            a.srcObject = st;
             a.muted = deaf;
             if (opt.spk && a.setSinkId) {
                 a.setSinkId(opt.spk).catch(function () { });
             }
             document.body.appendChild(a);
             applyVol();
-            watch(id, e.streams[0]);
+            watch(id, st);
+            var pr = a.play();
+            if (pr && pr.catch) {
+                pr.catch(function () {
+                    toast('اضغط في أي مكان لتشغيل الصوت');
+                });
+            }
         }
         else {
-            addScr(id, 'شاشة ' + ((people[id] || {}).name || ''), e.streams[0]);
+            addScr(id, 'شاشة ' + ((people[id] || {}).name || ''), st);
         }
     };
     return pc;
 }
 
-async function offer(id) {
+async function offer(id, restart) {
     var pc = pcs[id];
-    if (!pc) {
+    if (!pc || pc.pn.making) {
         return;
     }
-    var o = await pc.createOffer();
-    await pc.setLocalDescription(o);
-    api('/api/voice', {
-        t: 'sig', to: id, data: { o: pc.localDescription }
-    });
+    pc.pn.making = true;
+    try {
+        var o = await pc.createOffer(restart ? { iceRestart: true } : undefined);
+        if (pc.signalingState !== 'stable') {
+            return;
+        }
+        o.sdp = tuneOpus(o.sdp);
+        await pc.setLocalDescription(o);
+        api('/api/voice', {
+            t: 'sig', to: id, data: { o: pc.localDescription }
+        });
+    }
+    catch (e) { }
+    finally {
+        pc.pn.making = false;
+    }
+}
+
+async function flushIce(pc) {
+    var q = pc.pn.queue.splice(0);
+    for (var i = 0; i < q.length; i++) {
+        try {
+            await pc.addIceCandidate(q[i]);
+        }
+        catch (e) { }
+    }
 }
 
 async function onSig(from, d) {
@@ -3058,28 +3208,55 @@ async function onSig(from, d) {
     }
     var fresh = !pcs[from];
     var pc = pcs[from] || mk(from);
-    if (d.o) {
-        await pc.setRemoteDescription(d.o);
-        var a = await pc.createAnswer();
-        await pc.setLocalDescription(a);
-        api('/api/voice', {
-            t: 'sig', to: from, data: { a: pc.localDescription }
-        });
-        if (fresh && screen) {
-            setTimeout(function () {
-                offer(from);
-            }, 800);
+    var pn = pc.pn;
+    try {
+        if (d.o) {
+            var collision = pn.making || pc.signalingState !== 'stable';
+            pn.ignore = !pn.polite && collision;
+            if (pn.ignore) {
+                return;
+            }
+            if (collision) {
+                try {
+                    await pc.setLocalDescription({ type: 'rollback' });
+                }
+                catch (e) { }
+            }
+            await pc.setRemoteDescription(d.o);
+            await flushIce(pc);
+            var a = await pc.createAnswer();
+            a.sdp = tuneOpus(a.sdp);
+            await pc.setLocalDescription(a);
+            api('/api/voice', {
+                t: 'sig', to: from, data: { a: pc.localDescription }
+            });
+            if (fresh && screen) {
+                setTimeout(function () {
+                    offer(from);
+                }, 800);
+            }
+        }
+        else if (d.a) {
+            await pc.setRemoteDescription(d.a);
+            await flushIce(pc);
+        }
+        else if (d.c) {
+            if (pc.remoteDescription && pc.remoteDescription.type) {
+                try {
+                    await pc.addIceCandidate(d.c);
+                }
+                catch (e) {
+                    if (!pn.ignore) {
+                        pn.queue.push(d.c);
+                    }
+                }
+            }
+            else {
+                pn.queue.push(d.c);
+            }
         }
     }
-    else if (d.a) {
-        await pc.setRemoteDescription(d.a);
-    }
-    else if (d.c) {
-        try {
-            await pc.addIceCandidate(d.c);
-        }
-        catch (e) { }
-    }
+    catch (e) { }
 }
 
 function setState() {
@@ -3141,12 +3318,16 @@ async function toggleShare() {
         return;
     }
     try {
-        screen = await navigator.mediaDevices.getDisplayMedia({ video: true });
+        screen = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: { ideal: 30, max: 30 }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
     }
     catch (e) {
         return;
     }
-    screen.getVideoTracks()[0].onended = stopShare;
+    var vt = screen.getVideoTracks()[0];
+    if ('contentHint' in vt) {
+        vt.contentHint = 'detail';
+    }
+    vt.onended = stopShare;
     addScr(me.id, 'شاشتك', screen);
     $('#shb').className = 'vbtn r';
     await api('/api/voice', {
@@ -3154,7 +3335,11 @@ async function toggleShare() {
     });
     Object.keys(pcs).forEach(function (id) {
         screen.getTracks().forEach(function (t) {
-            pcs[id].addTrack(t, screen);
+            try {
+                pcs[id].addTrack(t, screen);
+                tuneSender(pcs[id], t, 2500000);
+            }
+            catch (e) { }
         });
         offer(id);
     });
@@ -3224,17 +3409,49 @@ async function leaveVoice() {
     await api('/api/voice', { t: 'leave', room: rm });
 }
 
+document.addEventListener('click', function () {
+    if (ctx && ctx.state === 'suspended') {
+        ctx.resume();
+    }
+    document.querySelectorAll('audio').forEach(function (a) {
+        if (a.paused && a.srcObject) {
+            a.play().catch(function () { });
+        }
+    });
+}, true);
+
 async function toggleVoice() {
     if (stream) {
         leaveVoice();
         return;
     }
     try {
-        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        var AC = window.AudioContext || window.webkitAudioContext;
+        try {
+            ctx = new AC({ sampleRate: 48000, latencyHint: 'interactive' });
+        }
+        catch (e2) {
+            ctx = new AC();
+        }
+        if (ctx.state === 'suspended') {
+            ctx.resume();
+        }
         gainN = ctx.createGain();
         gainN.gain.value = opt.gain;
+        hpN = ctx.createBiquadFilter();
+        hpN.type = 'highpass';
+        hpN.frequency.value = 90;
+        hpN.Q.value = 0.7;
+        compN = ctx.createDynamicsCompressor();
+        compN.threshold.value = -20;
+        compN.knee.value = 12;
+        compN.ratio.value = 6;
+        compN.attack.value = 0.005;
+        compN.release.value = 0.2;
         dest = ctx.createMediaStreamDestination();
-        gainN.connect(dest);
+        gainN.connect(hpN);
+        hpN.connect(compN);
+        compN.connect(dest);
         stream = dest.stream;
         var la = ctx.createAnalyser();
         la.fftSize = 256;
@@ -3247,6 +3464,10 @@ async function toggleVoice() {
         cleanup();
         alert(translate('اسمح باستخدام الميكروفون'));
         return;
+    }
+    var ic = await api('/api/voice/ice');
+    if (ic && ic.iceServers) {
+        iceServers = ic.iceServers;
     }
     vRoom = 'main';
     muted = false;
@@ -3431,7 +3652,12 @@ var ENGLISH = {
     "من Atlas افتح Network Access وتأكد من السماح للعنوان 0.0.0.0/0.": "In Atlas open Network Access and allow 0.0.0.0/0.",
     "تأكد أن الكلستر شغال وليس متوقفا (Paused) من لوحة Atlas.": "Make sure the cluster is running and not paused in Atlas.",
     "اضغط إعادة المحاولة بعد الإصلاح.": "Press Retry after fixing it.",
-    "الذكاء الاصطناعي لم يقرأ الصور": "The AI could not read the images"
+    "الذكاء الاصطناعي لم يقرأ الصور": "The AI could not read the images",
+    "مباشر": "LIVE",
+    "نافذة عائمة": "Picture in picture",
+    "ملء الشاشة": "Fullscreen",
+    "إيقاف المشاركة": "Stop sharing",
+    "اضغط في أي مكان لتشغيل الصوت": "Tap anywhere to start the sound"
 };
 function translate(t) {
     if (LANG !== 'en') {

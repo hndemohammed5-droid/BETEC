@@ -2859,6 +2859,137 @@ textarea {
     font-size: .88rem;
 }
 
+#scr {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+}
+
+.svp {
+    position: relative;
+    background: #000;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    box-shadow: 0 14px 34px -16px #000b;
+}
+
+.svp:fullscreen {
+    border-radius: 0;
+    aspect-ratio: auto;
+}
+
+.svp video {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+    background: #000;
+    display: block;
+}
+
+.svp .slive {
+    position: absolute;
+    top: .7rem;
+    inset-inline-start: .7rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    background: #ef4444;
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 700;
+    padding: .15rem .6rem;
+    border-radius: 99px;
+    z-index: 2;
+}
+
+.svp .slive i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fff;
+    animation: recp 1.4s ease-in-out infinite;
+}
+
+.svp .sbar {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+    padding: 1.6rem .9rem .7rem;
+    background: linear-gradient(transparent, #000c);
+    color: #fff;
+    opacity: 0;
+    transition: opacity .2s;
+    z-index: 2;
+}
+
+.svp:hover .sbar,
+.svp:focus-within .sbar {
+    opacity: 1;
+}
+
+.svp .spl {
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.svp .sact {
+    display: flex;
+    gap: .35rem;
+}
+
+.svp .sact button {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: 0;
+    background: #ffffff26;
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+}
+
+.svp .sact button:hover {
+    background: #ffffff44;
+}
+
+.svp .sact .stp {
+    background: #ef4444;
+}
+
+@media (hover: none) {
+    .svp .sbar {
+        opacity: 1;
+    }
+}
+
+html[dir] .chat .msg.dc {
+    align-self: stretch;
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+html[dir=ltr] .chat .msg.dc .mh,
+html[dir=ltr] .chat .msg.dc .dcb {
+    text-align: left;
+}
+
+.achip.vclip {
+    border-radius: 14px;
+    padding: .2rem .5rem;
+}
+
+.achip.vclip audio {
+    height: 28px;
+    max-width: 190px;
+}
+
 .lbg {
     margin: 1.1rem 0 .3rem;
     font-size: .95rem;
