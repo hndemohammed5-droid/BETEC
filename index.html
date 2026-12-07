@@ -2990,6 +2990,790 @@ html[dir=ltr] .chat .msg.dc .dcb {
     max-width: 190px;
 }
 
+.vmsg {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+}
+
+.vmsg audio {
+    height: 34px;
+    max-width: 210px;
+}
+
+/* ===== file cards, voice notes ===== */
+.dlc {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    padding: .55rem .7rem;
+    margin: .3rem 0;
+    max-width: 380px;
+    border: 1px solid var(--b);
+    border-radius: 12px;
+    background: var(--bg);
+}
+
+.dlx {
+    flex-shrink: 0;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 .3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .02em;
+}
+
+.dlt {
+    flex: 1;
+    min-width: 0;
+}
+
+.dlt b {
+    display: block;
+    font-size: .88rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dlt small {
+    color: var(--m);
+}
+
+.dlb {
+    padding: .4rem .8rem;
+    font-size: .8rem;
+    flex-shrink: 0;
+}
+
+.vn {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    min-width: 230px;
+    max-width: 100%;
+    padding: .4rem .7rem .4rem .5rem;
+    border-radius: 99px;
+    background: var(--c2);
+    color: var(--c);
+}
+
+.vnp {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 0;
+    background: var(--c);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.vnw {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 30px;
+    cursor: pointer;
+}
+
+.vnw i {
+    flex: 1;
+    min-width: 2px;
+    max-width: 4px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: .35;
+}
+
+.vnw i.pl {
+    opacity: 1;
+}
+
+.vn.on .vnw i {
+    transition: opacity .15s;
+}
+
+.vnt {
+    font-size: .74rem;
+    min-width: 2.4em;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}
+
+.vn audio {
+    display: none;
+}
+
+/* ===== typing, reply, mentions ===== */
+.typ {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .15rem 1rem;
+    font-size: .78rem;
+    color: var(--m);
+    min-height: 1.4rem;
+}
+
+.typ.hide {
+    display: none;
+}
+
+.dots {
+    display: inline-flex;
+    gap: 3px;
+}
+
+.dots i {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: dotb 1.2s infinite ease-in-out;
+}
+
+.dots i:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.dots i:nth-child(3) {
+    animation-delay: .3s;
+}
+
+@keyframes dotb {
+    0%, 80%, 100% {
+        opacity: .25;
+        transform: translateY(0);
+    }
+
+    40% {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+}
+
+.rbar {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin: 0 .8rem;
+    padding: .4rem .7rem;
+    border-radius: 10px 10px 0 0;
+    background: var(--bg);
+    border: 1px solid var(--b);
+    border-bottom: 0;
+    font-size: .8rem;
+    color: var(--m);
+}
+
+.rbar.hide {
+    display: none;
+}
+
+.rbar div {
+    flex: 1;
+    min-width: 0;
+}
+
+.rbar b {
+    display: block;
+    color: var(--c);
+}
+
+.rbar span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rq {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    max-width: 100%;
+    margin-bottom: .2rem;
+    padding: .15rem .6rem;
+    border-inline-start: 3px solid var(--c);
+    border-radius: 6px;
+    background: var(--c2);
+    font-size: .78rem;
+    color: var(--m);
+    cursor: pointer;
+}
+
+.rq b {
+    color: var(--c);
+}
+
+.rq span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.msg.flash {
+    animation: flashm 1.6s ease;
+}
+
+@keyframes flashm {
+    0%, 60% {
+        background: #5865f244;
+    }
+}
+
+.mention {
+    background: #5865f233;
+    color: #4752c4;
+    border-radius: 4px;
+    padding: 0 3px;
+    font-weight: 600;
+}
+
+[data-theme=dark] .mention {
+    background: #5865f24d;
+    color: #c9cdfb;
+}
+
+.mention.me {
+    background: #5865f2;
+    color: #fff;
+}
+
+.chat .msg.dc.mm {
+    background: #faa61a14;
+    box-shadow: inset 3px 0 0 #faa61a;
+}
+
+.cin {
+    position: relative;
+}
+
+.cinw {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+}
+
+.cinw input {
+    flex: 1;
+    width: 100%;
+}
+
+.mir {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    white-space: pre;
+    color: transparent;
+    border-color: transparent;
+    z-index: 2;
+}
+
+.mir .mention {
+    color: transparent;
+    background: #5865f259;
+    padding: 0;
+    border-radius: 4px;
+}
+
+.mnt {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    inset-inline: 0;
+    max-height: 290px;
+    overflow: auto;
+    padding: .35rem;
+    border: 1px solid var(--b);
+    border-radius: 14px;
+    background: var(--w);
+    box-shadow: 0 14px 34px -14px #000a;
+    z-index: 20;
+    animation: mnin .14s ease;
+}
+
+.mnt.hide {
+    display: none;
+}
+
+@keyframes mnin {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+
+.mnh {
+    padding: .3rem .6rem;
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--m);
+}
+
+.mni {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    width: 100%;
+    padding: .4rem .6rem;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--t);
+    text-align: start;
+    cursor: pointer;
+}
+
+.mni.on,
+.mni:hover {
+    background: var(--c2);
+}
+
+.mni small {
+    margin-inline-start: auto;
+    color: var(--m);
+}
+
+/* ===== library menu (hamburger) ===== */
+.lbmw {
+    position: relative;
+    display: inline-block;
+    margin: 0 0 1rem;
+}
+
+.lbmb {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .5rem .9rem;
+    border: 1px solid var(--b);
+    border-radius: 12px;
+    background: var(--w);
+    color: var(--t);
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.lbmb:hover,
+.lbmw.open .lbmb {
+    border-color: var(--c);
+    box-shadow: 0 6px 18px -10px var(--c);
+}
+
+.lbmb svg {
+    transition: transform .3s;
+}
+
+.lbmw.open .lbmb svg {
+    transform: rotate(90deg);
+}
+
+.lbp {
+    position: absolute;
+    top: calc(100% + 8px);
+    inset-inline-start: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    min-width: 250px;
+    max-height: 60vh;
+    overflow: auto;
+    padding: .4rem;
+    border: 1px solid var(--b);
+    border-radius: 16px;
+    background: var(--w);
+    box-shadow: 0 24px 50px -18px #000b;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-14px) scale(.97);
+    transform-origin: top;
+    transition: opacity .22s ease, transform .28s cubic-bezier(.2, .9, .3, 1.2), visibility .22s;
+}
+
+.lbmw.open .lbp {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.lbi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .55rem .8rem;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--t);
+    font-size: .9rem;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: background .15s, opacity .25s ease, transform .3s ease;
+}
+
+.lbmw.open .lbi {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i) * 28ms);
+}
+
+.lbi:hover {
+    background: var(--c2);
+}
+
+.lbi.on {
+    background: var(--c);
+    color: #fff;
+}
+
+.lbi em {
+    font-style: normal;
+    font-size: .74rem;
+    opacity: .7;
+}
+
+/* ===== MongoDB page ===== */
+.mgp {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    overflow: auto;
+    background: #f4f8f6;
+    color: #1c2d38;
+    display: none;
+}
+
+.mgp.open {
+    display: block;
+    animation: mgin .28s ease;
+}
+
+@keyframes mgin {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+
+body.mgo {
+    overflow: hidden;
+}
+
+.mgh {
+    background: linear-gradient(135deg, #001e2b 0%, #003d2b 55%, #00684a 100%);
+    color: #fff;
+    padding: 1.4rem 0 1.6rem;
+    box-shadow: 0 12px 30px -18px #000a;
+}
+
+.mgwrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+main.mgwrap {
+    display: block;
+    padding-top: 1.4rem;
+    padding-bottom: 3rem;
+}
+
+.mgbrand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.mgbrand img {
+    height: 74px;
+    width: auto;
+    filter: drop-shadow(0 8px 18px #00ed6455);
+}
+
+.mgbrand h1 {
+    margin: 0;
+    font-size: 2.1rem;
+    font-weight: 600;
+    letter-spacing: -.02em;
+}
+
+.mgbrand h1 span {
+    color: #00ed64;
+}
+
+.mgbrand p {
+    margin: .1rem 0 0;
+    color: #b7e4cf;
+}
+
+.mgacts {
+    display: flex;
+    gap: .6rem;
+}
+
+.mgbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .5rem 1rem;
+    border-radius: 10px;
+    border: 1px solid #00ed64;
+    background: #00ed64;
+    color: #001e2b;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mgbtn.g {
+    background: transparent;
+    color: #fff;
+    border-color: #ffffff55;
+}
+
+.mgc {
+    background: #fff;
+    border: 1px solid #dbe7e1;
+    border-radius: 16px;
+    padding: 1.2rem 1.3rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 10px 28px -22px #003d2b;
+}
+
+.mgrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: .9rem;
+}
+
+.mgc h2,
+.mgc h3 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.mgc h3 em {
+    font-style: normal;
+    font-size: .74rem;
+    margin-inline-start: .4rem;
+    padding: .1rem .55rem;
+    border-radius: 99px;
+    background: #e8f5ee;
+    color: #00684a;
+}
+
+.mgc p {
+    margin: .15rem 0 0;
+    color: #5c6c75;
+    font-size: .85rem;
+}
+
+.mgt {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+}
+
+.mgdot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #94a3b8;
+}
+
+.mgdb.ok .mgdot {
+    background: #00ed64;
+    box-shadow: 0 0 0 5px #00ed6433;
+}
+
+.mgdb.warn .mgdot {
+    background: #f59e0b;
+    box-shadow: 0 0 0 5px #f59e0b33;
+}
+
+.mgdb.warn h3 em {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.mgdb.bad .mgdot {
+    background: #ef4444;
+    box-shadow: 0 0 0 5px #ef444433;
+}
+
+.mgdb.bad h3 em {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.mgpills {
+    display: flex;
+    gap: .4rem;
+    flex-wrap: wrap;
+}
+
+.mgpill {
+    padding: .2rem .7rem;
+    border-radius: 99px;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.mgpill.ok {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.mgpill.warn {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.mgpill.bad {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.mgbar {
+    position: relative;
+    height: 16px;
+    border-radius: 99px;
+    background: #e5efe9;
+    overflow: hidden;
+}
+
+.mgfill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #00a35c, #00ed64);
+    transition: width .8s cubic-bezier(.2, .8, .2, 1);
+}
+
+.mgbar.warn .mgfill {
+    background: linear-gradient(90deg, #d97706, #fbbf24);
+}
+
+.mgbar.bad .mgfill {
+    background: linear-gradient(90deg, #dc2626, #f87171);
+}
+
+.mgbar i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #ffffffaa;
+}
+
+.mgbl {
+    display: flex;
+    justify-content: space-between;
+    margin-top: .3rem;
+    font-size: .78rem;
+    color: #5c6c75;
+}
+
+.mgbl b {
+    color: #1c2d38;
+}
+
+.mgkv {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: .6rem;
+    margin-top: 1rem;
+}
+
+.mgkv div {
+    padding: .6rem .8rem;
+    border-radius: 12px;
+    background: #f4f8f6;
+}
+
+.mgkv span {
+    display: block;
+    font-size: .72rem;
+    color: #5c6c75;
+}
+
+.mgkv b {
+    font-size: .95rem;
+}
+
+.mgerr {
+    margin-top: .8rem;
+    padding: .6rem .8rem;
+    border-radius: 10px;
+    background: #fee2e2;
+    color: #991b1b;
+    font-size: .85rem;
+}
+
+.mgnote {
+    text-align: center;
+    color: #5c6c75;
+    font-size: .82rem;
+}
+
+.mgopen {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    margin: 0 0 .9rem;
+    background: linear-gradient(135deg, #001e2b, #00684a);
+    color: #fff;
+    border: 0;
+}
+
+.mgopen img {
+    height: 24px;
+}
+
+[data-theme=dark] .mgp {
+    background: #0b1a15;
+    color: #dbe9e2;
+}
+
+[data-theme=dark] .mgc {
+    background: #10241d;
+    border-color: #1d3a2f;
+}
+
+[data-theme=dark] .mgkv div {
+    background: #0b1a15;
+}
+
+[data-theme=dark] .mgbar {
+    background: #1d3a2f;
+}
+
+[data-theme=dark] .mgbl b {
+    color: #dbe9e2;
+}
+
 .lbg {
     margin: 1.1rem 0 .3rem;
     font-size: .95rem;
@@ -3347,7 +4131,8 @@ html[dir=ltr] .chat .msg.dc .dcb {
 <section class="sec" id="v2"><div class="card chatc" id="cdrop"><div class="chat" id="cl"></div>
 <div class="slash hide" id="slash"></div>
 <div class="ctray hide" id="ctray"></div>
-<div class="cin"><label class="ib attach" title="إرفاق صورة أو فيديو"><i data-i="clip"></i><input type="file" id="cfiles" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip" multiple hidden></label><button class="ib attach" id="cmic" type="button" title="رسالة صوتية" onclick="startRec()"><i data-i="mic"></i></button><input id="ci" placeholder="اكتب رسالة" maxlength="1000" autocomplete="off"><button class="btn" id="csend" onclick="sendChat()" title="إرسال"><i data-i="send"></i></button></div><div class="crec hide" id="crec"><button class="ib d" type="button" onclick="cancelRec()" title="إلغاء"><i data-i="trash"></i></button><span class="rt" id="rtime">0:00</span><span class="wave"></span><button class="btn" type="button" onclick="finishRec()" title="إرسال"><i data-i="send"></i></button></div><div class="err" id="cerr"></div></div></section>
+<div class="typ hide" id="typ"></div><div class="rbar hide" id="rbar"></div>
+<div class="cin"><div class="mnt hide" id="mnt"></div><label class="ib attach" title="إرفاق صورة أو فيديو"><i data-i="clip"></i><input type="file" id="cfiles" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip" multiple hidden></label><button class="ib attach" id="cmic" type="button" title="رسالة صوتية" onclick="startRec()"><i data-i="mic"></i></button><div class="cinw"><input id="ci" placeholder="اكتب رسالة" maxlength="1000" autocomplete="off"><div class="mir" id="cmir" aria-hidden="true"></div></div><button class="btn" id="csend" onclick="sendChat()" title="إرسال"><i data-i="send"></i></button></div><div class="crec hide" id="crec"><button class="ib d" type="button" onclick="cancelRec()" title="إلغاء"><i data-i="trash"></i></button><span class="rt" id="rtime">0:00</span><span class="wave"></span><button class="btn" type="button" onclick="finishRec()" title="إرسال"><i data-i="send"></i></button></div><div class="err" id="cerr"></div></div></section>
 
 <section class="sec" id="v3"><div class="ph" style="justify-content:flex-end"><span class="tag" id="vc">0 متصل</span></div>
 <div class="card"><div id="scr" class="hide"></div><div class="vg" id="vp"></div>
@@ -3364,6 +4149,7 @@ html[dir=ltr] .chat .msg.dc .dcb {
 <button class="tile" type="button" onclick="openRooms()"><i data-i="door"></i><b>صيانة الغرف</b><small>إغلاق غرفة مؤقتا</small></button>
 <button class="tile" type="button" onclick="openReset()"><i data-i="rotate"></i><b>إعادة التعيين</b><small>الشات والواجبات والتصويتات</small></button>
 <button class="tile" type="button" onclick="openReqs()"><i data-i="award"></i><b>طلبات معايير D</b><small id="rqs">لا توجد طلبات</small></button></div>
+<button class="btn mgopen adm2" type="button" onclick="mgOpen()"><img id="mgleaf2" alt=""><span>فتح صفحة MongoDB</span></button>
 <h3 class="sh adm2">حالة قواعد البيانات <small id="dbn"></small></h3><div class="dbs adm2" id="dbs"></div>
 <h3 class="sh">الحسابات</h3>
 <div class="seg adm2" id="atabs" style="margin-bottom:1rem"><button class="on" data-v="ps">الطلاب</button><button data-v="tp">المعلمون</button></div>
@@ -3380,7 +4166,7 @@ html[dir=ltr] .chat .msg.dc .dcb {
 </section>
 
 <section class="sec" id="v6"><div class="card cred"><div class="moe-slot"></div><h3>BtecLab</h3><p>منصة رسمية لتسهيل التواصل بين الطلاب والمعلمين ومتابعة الواجبات<br>جميع الحقوق محفوظة © 2026</p><div class="by"><span>صنع من قبل</span><br>محمد نضال عبد الحليم الإبراهيم</div><div class="legl2"><a href="/legal#privacy" target="_blank" rel="noopener">سياسة الخصوصية</a><a href="/legal#terms" target="_blank" rel="noopener">شروط الاستخدام</a><a href="/legal#cookies" target="_blank" rel="noopener">سياسة الكوكيز</a></div></div></section>
-<section class="sec" id="v7"><div class="ph" style="justify-content:flex-end"><span class="tag" id="lbc">0</span></div><p class="sub">كتب ومراجع تكنولوجيا المعلومات والبرمجة وبيتك، الروابط تفتح الموقع الأصلي</p><div class="seg" id="lbt" style="margin:1rem 0;flex-wrap:wrap"><button class="on" data-v="rec">ينصح بها</button><button data-v="g10">الصف العاشر</button><button data-v="all">الكل</button><button data-v="k">مكتبة كفرنجه</button><button data-v="w">مصادر خارجية</button></div><div class="frow" style="gap:.6rem;flex-wrap:wrap;margin-bottom:.8rem"><div class="srch"><i data-i="search"></i><input id="lbq" placeholder="ابحث باسم الكتاب" autocomplete="off"></div><select id="lbs"><option value="def">الترتيب الافتراضي</option><option value="used">آخر استخدام</option><option value="visits">الأعلى زيارات</option><option value="stars">الأعلى تقييماً</option></select></div><div class="chips" id="lbch"></div><div id="lbl"></div></section>
+<section class="sec" id="v7"><div class="ph" style="justify-content:flex-end"><span class="tag" id="lbc">0</span></div><p class="sub">كتب ومراجع تكنولوجيا المعلومات والبرمجة وبيتك، الروابط تفتح الموقع الأصلي</p><div class="seg" id="lbt" style="margin:1rem 0;flex-wrap:wrap"><button class="on" data-v="rec">ينصح بها</button><button data-v="g10">الصف العاشر</button><button data-v="all">الكل</button><button data-v="k">مكتبة كفرنجه</button><button data-v="w">مصادر خارجية</button></div><div class="frow" style="gap:.6rem;flex-wrap:wrap;margin-bottom:.8rem"><div class="srch"><i data-i="search"></i><input id="lbq" placeholder="ابحث باسم الكتاب" autocomplete="off"></div><select id="lbs"><option value="def">الترتيب الافتراضي</option><option value="used">آخر استخدام</option><option value="visits">الأعلى زيارات</option><option value="stars">الأعلى تقييماً</option></select></div><div class="lbmw" id="lbmw"><button type="button" class="lbmb" id="lbmb" onclick="libMenu()"><i data-i="menu3"></i><span id="lbmt">كل الأقسام</span></button><div class="lbp" id="lbp"></div></div><div id="lbl"></div></section>
 </main></div>
 
 <div class="aiw hide" id="aiw" role="dialog" aria-label="المساعد الذكي"><div class="aih"><img class="ailogo" src="/ai-logo" alt=""><div><b>مساعد Groq الذكي</b><small>يعمل بنموذج Llama عبر Groq</small></div><button class="ib" id="avoice" type="button" onclick="aiVoiceToggle()" aria-label="الصوت"></button><button class="ib" type="button" onclick="closeAi()" aria-label="إغلاق"><i data-i="x"></i></button></div>
@@ -3418,4 +4204,5 @@ html[dir=ltr] .chat .msg.dc .dcb {
 <div class="srow"><span>كتم الصوت</span><button class="btn g kb" id="kbd" type="button" onclick="capKey('deaf')">تحديد</button></div>
 <button class="btn wide" style="margin-top:1rem" onclick="closeM('sm')"><span>تم</span></button></div></div>
 
+<div class="mgp" id="mgp"><header class="mgh"><div class="mgwrap"><div class="mgbrand"><img id="mgleaf" alt=""><div><h1>mongo<span>DB</span></h1><p>لوحة قواعد البيانات</p></div></div><div class="mgacts"><button class="mgbtn" type="button" onclick="loadDbs()"><i data-i="refresh"></i><span>تحديث</span></button><button class="mgbtn g" type="button" onclick="mgClose()"><i data-i="back"></i><span>رجوع</span></button></div></div></header><main class="mgwrap" id="mgb"></main></div>
 <script src="/app.js"></script></body></html>

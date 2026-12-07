@@ -14,7 +14,7 @@ const store = require('./store');
 const CAPTCHA = {
     provider: (process.env.CAPTCHA_PROVIDER || 'recaptcha').toLowerCase(),
     turnstile: { site: process.env.TURNSTILE_SITE || '1x00000000000000000000AA', secret: process.env.TURNSTILE_SECRET || '1x0000000000000000000000000000000AA' },
-    recaptcha: { site: process.env.RECAPTCHA_SITE || '6Lce9EAuAAAAACPMP2mUlB5UESYb90a39If2wLtU', secret: process.env.RECAPTCHA_SECRET || '' }
+    recaptcha: { site: process.env.RECAPTCHA_SITE || '6Lce9EAuAAAAACPMP2mUlB5UESYb90a39If2wLtU', secret: process.env.RECAPTCHA_SECRET || '6Lce9EAuAAAAAPzuehTu7PQH3WZi-VWlaE2-tsDo' }
 };
 if (!['none', 'turnstile', 'recaptcha'].includes(CAPTCHA.provider)) {
     CAPTCHA.provider = 'recaptcha';
@@ -215,6 +215,7 @@ const sessions = {
     }
 };
 const streamClients = new Set();
+const typingAt = new Map();
 const voiceRooms = new Map();
 const voiceStates = new Map();
 const loginFailures = new Map();
@@ -756,7 +757,26 @@ async function groqSpeak(text) {
     }
 }
 
-const chatView = m => ({ ...m, files: (m.files || []).filter(f => db.files[f]).map(f => ({ id: f, name: db.files[f].name, size: db.files[f].size })) });
+const CHAT_FILE_DAYS = Number(process.env.CHAT_FILE_DAYS) || 7;
+const chatView = m => ({ ...m, files: (m.files || []).filter(f => db.files[f]).map(f => ({ id: f, name: db.files[f].name, size: db.files[f].size, exp: db.files[f].chat && db.files[f].at ? db.files[f].at + CHAT_FILE_DAYS * 86400000 : 0 })) });
+const sweepFiles = () => {
+    const cut = Date.now() - CHAT_FILE_DAYS * 86400000;
+    let n = 0;
+    Object.keys(db.files).forEach(id => {
+        const f = db.files[id];
+        if (f.chat && f.at && f.at < cut) {
+            fs.unlink(path.join(UPLOAD_DIR, id), () => { });
+            delete db.files[id];
+            n++;
+        }
+    });
+    if (n) {
+        db.chat = db.chat.filter(m => m.text || (m.files || []).some(f => db.files[f]));
+        saveSoon();
+    }
+};
+setTimeout(sweepFiles, 20000);
+setInterval(sweepFiles, 3600000);
 function dropFile(f) {
     if (db.files[f] && !db.posts.some(x => x.files.includes(f)) && !db.chat.some(m => (m.files || []).includes(f))) {
         fs.unlink(path.join(UPLOAD_DIR, f), () => { });
@@ -1076,7 +1096,7 @@ async function handleRequest(req, res) {
             if (bad) {
                 return;
             }
-            db.files[id] = { name, size: n, by: user.id };
+            db.files[id] = { name, size: n, by: user.id, at: Date.now(), chat: forChat };
             saveDb();
             logEv('upload', user, name + (forChat ? ' (شات)' : ''));
             sendJson(res, { id });
@@ -1190,6 +1210,16 @@ async function handleRequest(req, res) {
     if (pathname.startsWith('/api/chat') && guard('chat')) {
         return;
     }
+    if (pathname === '/api/chat/typing' && isPost) {
+        const data = await readJson(req, 500);
+        const now = Date.now();
+        if (now - (typingAt.get(user.id) || 0) > 800) {
+            typingAt.set(user.id, now);
+            const s = data.s === 'recording' ? 'recording' : data.s === 'typing' ? 'typing' : '';
+            broadcast({ t: 'typing', id: user.id, name: user.name, s });
+        }
+        return sendJson(res, { ok: 1 });
+    }
     if (pathname === '/api/chat' && req.method === 'GET') {
         return sendJson(res, db.chat.slice(-100).map(chatView));
     }
@@ -1203,6 +1233,10 @@ async function handleRequest(req, res) {
         const m = {
             id: crypto.randomUUID(), by: user.name, byId: user.id, role: user.role, text: t.slice(0, 1000), files: ids, at: Date.now()
         };
+        const orig = data.reply ? db.chat.find(x => x.id === String(data.reply)) : null;
+        if (orig) {
+            m.reply = { id: orig.id, by: orig.by, byId: orig.byId, text: String(orig.text || ((orig.files || []).length ? 'ملف' : '')).slice(0, 80) };
+        }
         db.chat.push(m);
         dropOldChat();
         saveDb();

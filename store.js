@@ -6,26 +6,25 @@ const crypto = require('crypto');
 const DATA_DIR = path.join(__dirname, 'data');
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
-const TICK_MS = 3000;
+const TICK_MS = 5000;
 const PING_MS = 10000;
 const STATS_MS = 60000;
 const CHUNK = 200000;
 const FREE_LIMIT = 512 * 1024 * 1024;
-const MAX_FILE = (Number(process.env.MAX_SYNC_MB) || 100) * 1024 * 1024;
+const MAX_FILE = (Number(process.env.MAX_SYNC_MB) || 25) * 1024 * 1024;
 
 function collectUris() {
-    const list = [];
-    const first = process.env.MONGODB_URI || process.env.MONGODB_URI_1;
-    if (first && first.trim()) {
-        list.push(first.trim());
-    }
-    for (let i = 2; i <= 9; i++) {
-        const v = process.env['MONGODB_URI_' + i];
-        if (v && v.trim()) {
-            list.push(v.trim());
+    const found = [];
+    Object.keys(process.env).forEach(k => {
+        const m = k.match(/^MONGODB_URI(?:_(\d+))?$/);
+        const v = (process.env[k] || '').trim();
+        if (m && v) {
+            found.push({ n: m[1] ? +m[1] : 1, v });
         }
-    }
-    return list;
+    });
+    found.sort((a, b) => a.n - b.n);
+    const seen = new Set();
+    return found.map(x => x.v).filter(v => !seen.has(v) && seen.add(v));
 }
 
 const URIS = collectUris();
@@ -34,7 +33,7 @@ const shards = URIS.map((uri, i) => {
     const dbName = (uri.match(/@[^/]+\/([^?]*)/) || [])[1] || '';
     return {
         i, uri, host, dbName, label: 'MongoDB ' + (i + 1), client: null, col: null, bucket: null,
-        state: 'connecting', ms: 0, error: '', lastOk: 0, fails: 0, usedBytes: 0, syncErr: ''
+        state: 'connecting', ms: 0, error: '', lastOk: 0, fails: 0, usedBytes: 0, syncErr: '', stats: {}, since: 0
     };
 });
 
@@ -74,6 +73,7 @@ async function connectShard(sh, lib) {
             sh.state = 'ok';
             sh.error = '';
             sh.lastOk = Date.now();
+            sh.since = Date.now();
             return;
         }
         catch (e) {
@@ -132,6 +132,7 @@ async function statsShard(sh) {
     try {
         const s = await withTimeout(sh.client.db().command({ dbStats: 1 }), 8000);
         sh.usedBytes = (s.dataSize || 0) + (s.indexSize || 0);
+        sh.stats = { collections: s.collections || 0, objects: s.objects || 0, avgObjSize: Math.round(s.avgObjSize || 0), dataSize: s.dataSize || 0, storageSize: s.storageSize || 0, indexes: s.indexes || 0, indexSize: s.indexSize || 0 };
     }
     catch { }
 }
@@ -393,12 +394,27 @@ async function tick() {
 }
 
 function status() {
+    const chunks = shards.map(() => 0);
+    const filesN = shards.map(() => 0);
+    where.forEach(v => {
+        if (chunks[v] !== undefined) {
+            chunks[v]++;
+        }
+    });
+    fileWhere.forEach(v => {
+        if (filesN[v] !== undefined) {
+            filesN[v]++;
+        }
+    });
     return {
         configured: shards.length > 0,
         shards: shards.map(s => ({
-            id: s.i, label: s.label, host: s.host, db: s.dbName, state: s.state, ms: s.ms, error: s.error,
-            lastOk: s.lastOk, usedMB: Math.round(s.usedBytes / 1048576 * 10) / 10, limitMB: Math.round(FREE_LIMIT / 1048576)
+            id: s.i, label: s.label, host: s.host, db: s.dbName, state: s.state, ms: s.ms, error: s.error, fails: s.fails, since: s.since,
+            lastOk: s.lastOk, usedMB: Math.round(s.usedBytes / 1048576 * 10) / 10, limitMB: Math.round(FREE_LIMIT / 1048576),
+            stats: s.stats, chunks: chunks[s.i], files: filesN[s.i]
         })),
+        totalUsedMB: Math.round(shards.reduce((a, x) => a + x.usedBytes, 0) / 1048576 * 10) / 10,
+        totalLimitMB: Math.round(shards.length * FREE_LIMIT / 1048576),
         ok: shards.filter(s => s.state === 'ok').length,
         slow: shards.filter(s => s.state === 'slow').length,
         down: shards.filter(s => s.state === 'down' || s.state === 'connecting').length
