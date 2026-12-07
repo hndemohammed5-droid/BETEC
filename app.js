@@ -714,9 +714,7 @@ function go(v) {
     if (v === 'v7') {
         loadLib();
     }
-    if (v === 'v4' && me && me.role === 'admin') {
-        loadDbs();
-    }
+
     if (v === 'v4' && me.role === 'admin') {
         refreshAdminTiles();
     }
@@ -4234,7 +4232,7 @@ async function loadDbs() {
     }
     if (!dbTimer) {
         dbTimer = setInterval(function () {
-            if ((cur === 'v4' || $('#mgp').classList.contains('open')) && me && me.role === 'admin') {
+            if ($('#mgp').classList.contains('open') && me && me.role === 'admin') {
                 loadDbs();
             }
         }, 15000);
