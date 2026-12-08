@@ -3774,6 +3774,74 @@ main.mgwrap {
     color: #dbe9e2;
 }
 
+.gqp .mgh {
+    background: linear-gradient(135deg, #0d0d0e 0%, #2b130d 55%, #f55036 100%);
+}
+
+.gqp .mgbrand img {
+    height: 70px;
+    border-radius: 18px;
+    filter: drop-shadow(0 8px 20px #f5503655);
+}
+
+.gqp .mgbrand h1 {
+    letter-spacing: .02em;
+    text-transform: lowercase;
+}
+
+.gqp .mgbtn {
+    background: #f55036;
+    border-color: #f55036;
+    color: #fff;
+}
+
+.gqp .mgbtn.g {
+    background: transparent;
+    border-color: #ffffff55;
+}
+
+.gqp .mgfill {
+    background: linear-gradient(90deg, #f55036, #ff9b7a);
+}
+
+.gqp .mgbar.warn .mgfill {
+    background: linear-gradient(90deg, #d97706, #fbbf24);
+}
+
+.gqp .mgbar.bad .mgfill {
+    background: linear-gradient(90deg, #991b1b, #ef4444);
+}
+
+.gqp .mgdb.ok .mgdot {
+    background: #22c55e;
+    box-shadow: 0 0 0 5px #22c55e33;
+}
+
+.gqact {
+    background: #f55036 !important;
+    color: #fff !important;
+}
+
+.gqrl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: .4rem;
+}
+
+.gqrl > div > span {
+    font-size: .78rem;
+    color: #5c6c75;
+}
+
+.gqopen {
+    background: linear-gradient(135deg, #0d0d0e, #f55036);
+}
+
+.gqopen img {
+    border-radius: 7px;
+}
+
 .lbg {
     margin: 1.1rem 0 .3rem;
     font-size: .95rem;
@@ -4150,6 +4218,7 @@ main.mgwrap {
 <button class="tile" type="button" onclick="openReset()"><i data-i="rotate"></i><b>إعادة التعيين</b><small>الشات والواجبات والتصويتات</small></button>
 <button class="tile" type="button" onclick="openReqs()"><i data-i="award"></i><b>طلبات معايير D</b><small id="rqs">لا توجد طلبات</small></button></div>
 <button class="btn mgopen adm2" type="button" onclick="mgOpen()"><img id="mgleaf2" alt=""><span>فتح صفحة MongoDB</span></button>
+<button class="btn mgopen gqopen adm2" type="button" onclick="gqOpen()"><img id="gqlogo2" alt=""><span>فتح صفحة Groq</span></button>
 <h3 class="sh">الحسابات</h3>
 <div class="seg adm2" id="atabs" style="margin-bottom:1rem"><button class="on" data-v="ps">الطلاب</button><button data-v="tp">المعلمون</button></div>
 <div id="ps"><div class="card"><h3>إضافة طالب</h3><p class="sub">اكتب اسم الطالب فقط وسينشأ له رمز دخول تلقائيا</p>
@@ -4204,4 +4273,5 @@ main.mgwrap {
 <button class="btn wide" style="margin-top:1rem" onclick="closeM('sm')"><span>تم</span></button></div></div>
 
 <div class="mgp" id="mgp"><header class="mgh"><div class="mgwrap"><div class="mgbrand"><img id="mgleaf" alt=""><div><h1>mongo<span>DB</span></h1><p>لوحة قواعد البيانات</p></div></div><div class="mgacts"><button class="mgbtn" type="button" onclick="loadDbs()"><i data-i="refresh"></i><span>تحديث</span></button><button class="mgbtn g" type="button" onclick="mgClose()"><i data-i="back"></i><span>رجوع</span></button></div></div></header><main class="mgwrap" id="mgb"></main></div>
+<div class="mgp gqp" id="gqp"><header class="mgh"><div class="mgwrap"><div class="mgbrand"><img id="gqlogo" alt=""><div><h1>groq</h1><p>مفاتيح الذكاء الاصطناعي</p></div></div><div class="mgacts"><button class="mgbtn" type="button" onclick="loadGroq()"><i data-i="refresh"></i><span>تحديث</span></button><button class="mgbtn g" type="button" onclick="gqClose()"><i data-i="back"></i><span>رجوع</span></button></div></div></header><main class="mgwrap" id="gqb"></main></div>
 <script src="/app.js"></script></body></html>

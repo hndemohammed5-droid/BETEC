@@ -277,30 +277,58 @@ function fileBadge(n, w) {
     return logoHtml(f[0], f[1], f[2], w || 46, false);
 }
 
-var EXT_COL = { pdf: '#ef4444', doc: '#2563eb', docx: '#2563eb', xls: '#16a34a', xlsx: '#16a34a', csv: '#16a34a', ppt: '#f97316', pptx: '#f97316', zip: '#64748b', rar: '#64748b', txt: '#64748b', py: '#3b82f6', js: '#eab308', html: '#f97316', png: '#a855f7', jpg: '#a855f7', jpeg: '#a855f7', gif: '#a855f7', webp: '#a855f7', mp4: '#ec4899', mov: '#ec4899', webm: '#ec4899', mp3: '#14b8a6', wav: '#14b8a6', weba: '#14b8a6', ogg: '#14b8a6', m4a: '#14b8a6' };
-function dlCard(x) {
-    var e = x.name.split('.').pop().toLowerCase();
-    var left = x.exp ? Math.max(0, Math.ceil((x.exp - Date.now()) / 86400000)) : 0;
-    return '<div class="dlc"><span class="dlx" style="background:' + (EXT_COL[e] || '#64748b') + '">' + escapeHtml(e.slice(0, 4).toUpperCase()) + '</span><div class="dlt"><b title="' + escapeHtml(x.name) + '">' + escapeHtml(x.name) + '</b><small>' + formatSize(x.size) + (left ? ' · ' + translate('يُحذف بعد') + ' ' + left + ' ' + translate('أيام') : '') + '</small></div><a class="btn dlb" href="/file/' + x.id + '?dl=1" download="' + escapeHtml(x.name) + '">' + icon('download', 16) + '<span>' + translate('تحميل') + '</span></a></div>';
-}
-
 function fileCard(x) {
-    return dlCard(x);
+    var n = x.name;
+    var e = n.split('.').pop().toLowerCase();
+    var u = '/file/' + x.id;
+    var m = '';
+    if (VID.indexOf(e) > -1) {
+        m = '<video controls playsinline preload="metadata" src="' + u + '"></video>';
+    }
+    else if (IMG.indexOf(e) > -1) {
+        m = '<img loading="lazy" src="' + u + '" alt="">';
+    }
+    else if (AUD.indexOf(e) > -1) {
+        m = '<audio controls src="' + u + '"></audio>';
+    }
+    if (!m) {
+        return docCard(x);
+    }
+    return m + '<div class="file">' + fileBadge(n) + '<div class="fi"><b>' + escapeHtml(n) + '</b><small>' + escapeHtml(e.toUpperCase()) + ' · ' + formatSize(x.size) + '</small></div><a class="btn g" href="' + u + '?dl=1" download>' + icon('download') + '<span>تنزيل</span></a></div>';
 }
 
 function chatMedia(x) {
     var e = x.name.split('.').pop().toLowerCase();
-    if (/^voice-/.test(x.name) && AUD.indexOf(e) > -1) {
-        return vnHtml('/file/' + x.id);
+    var u = '/file/' + x.id;
+    if (IMG.indexOf(e) > -1) {
+        return '<a href="' + u + '" target="_blank" rel="noopener"><img class="cimg" loading="lazy" src="' + u + '" alt=""></a>';
     }
-    return dlCard(x);
+    if (VID.indexOf(e) > -1) {
+        return '<video class="cvid" controls playsinline preload="metadata" src="' + u + '"></video>';
+    }
+    if (AUD.indexOf(e) > -1) {
+        return '<audio class="caud" controls src="' + u + '"></audio>';
+    }
+    return docCard(x);
 }
 
 function docCard(x) {
-    return dlCard(x);
+    var e = x.name.split('.').pop().toLowerCase();
+    var u = '/file/' + x.id;
+    return '<div class="docc" data-id="' + x.id + '" data-ext="' + e + '"><div class="dprev">' + fileBadge(x.name, 64) + '</div><div class="dmeta">' + fileBadge(x.name, 38) + '<div class="dtx"><b>' + escapeHtml(x.name) + '</b><small><span class="dpg"></span>' + escapeHtml(e.toUpperCase()) + ' · ' + formatSize(x.size) + '</small></div></div><div class="dact"><a href="' + u + '" target="_blank" rel="noopener">عرض</a><a href="' + u + '?dl=1" download>حفظ باسم</a></div></div>';
 }
 
-function loadThumbs() { }
+function loadThumbs(root) {
+    (root || document).querySelectorAll('.docc:not([data-t])').forEach(function (c) {
+        c.dataset.t = '1';
+        if (c.dataset.ext === 'pdf') {
+            pdfThumb(c);
+        }
+        else if (c.dataset.ext === 'txt') {
+            txtThumb(c);
+        }
+    });
+}
 
 function vnBars(seed) {
     var h = 7;
@@ -3082,7 +3110,10 @@ $('#ai').addEventListener('keydown', function (e) {
 });
 chatInputInit();
 document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && $('#mgp').classList.contains('open')) {
+    if (e.key === 'Escape' && $('#gqp').classList.contains('open')) {
+        gqClose();
+    }
+    else if (e.key === 'Escape' && $('#mgp').classList.contains('open')) {
         mgClose();
     }
 });
@@ -4051,7 +4082,30 @@ var ENGLISH = {
     "متصل منذ": "Connected for",
     "ث": "s",
     "الحد المجاني لكل قاعدة 512MB. أضف روابط جديدة بمتغيرات MONGODB_URI_2 و MONGODB_URI_3 وهكذا بدون حد، والداتا بتتوزع تلقائيا.": "Each free database has a 512MB limit. Add new links with MONGODB_URI_2, MONGODB_URI_3 and so on without a limit; data is spread automatically.",
-    "لم أفهم التسجيل حاول مرة أخرى": "I could not understand the recording, please try again"
+    "لم أفهم التسجيل حاول مرة أخرى": "I could not understand the recording, please try again",
+    "لا يوجد أي مفتاح مضبوط على الخادم": "No key is configured on the server",
+    "مفاتيح الذكاء الاصطناعي": "AI keys",
+    "مفتاح، ينتقل الموقع للتالي تلقائيا عند تعطل أي مفتاح": "keys, the site switches to the next one automatically when a key fails",
+    "جاهز": "Ready",
+    "محدود": "Limited",
+    "معطل": "Down",
+    "إعادة تفعيل الكل": "Re-enable all",
+    "مفتاح": "Key",
+    "محدود مؤقتا": "Temporarily limited",
+    "مفتاح غير صالح": "Invalid key",
+    "المفتاح النشط": "Active key",
+    "اختبار المفتاح": "Test key",
+    "الطلبات المتبقية": "Requests left",
+    "الرموز المتبقية": "Tokens left",
+    "الطلبات الناجحة": "Successful requests",
+    "الطلبات الفاشلة": "Failed requests",
+    "إجمالي الطلبات": "Total requests",
+    "آخر استخدام": "Last used",
+    "آخر رمز استجابة": "Last status code",
+    "إعادة المحاولة بعد": "Retry in",
+    "أضف مفاتيح جديدة بمتغيرات GROQ_API_KEY_2 و GROQ_API_KEY_3 وهكذا بدون حد.": "Add new keys with GROQ_API_KEY_2, GROQ_API_KEY_3 and so on without a limit.",
+    "تمت إعادة تفعيل كل المفاتيح": "All keys were re-enabled",
+    "فتح صفحة Groq": "Open the Groq page"
 };
 function translate(t) {
     if (LANG !== 'en') {
@@ -4213,6 +4267,101 @@ function renderMongo() {
             }).join('') + '</div></section>';
     }).join('');
     html += '<p class="mgnote">' + translate('الحد المجاني لكل قاعدة 512MB. أضف روابط جديدة بمتغيرات MONGODB_URI_2 و MONGODB_URI_3 وهكذا بدون حد، والداتا بتتوزع تلقائيا.') + '</p>';
+    box.innerHTML = html;
+}
+
+var gqSt = null;
+var gqTimer = null;
+var GQ_LBL = { ready: 'جاهز', limited: 'محدود مؤقتا', invalid: 'مفتاح غير صالح', down: 'معطل' };
+function gqCls(s) {
+    return s === 'ready' ? 'ok' : s === 'limited' ? 'warn' : 'bad';
+}
+
+function gqOpen() {
+    $('#gqp').classList.add('open');
+    document.body.classList.add('mgo');
+    loadGroq();
+    if (!gqTimer) {
+        gqTimer = setInterval(function () {
+            if ($('#gqp').classList.contains('open')) {
+                loadGroq();
+            }
+        }, 10000);
+    }
+}
+
+function gqClose() {
+    $('#gqp').classList.remove('open');
+    if (!$('#mgp').classList.contains('open')) {
+        document.body.classList.remove('mgo');
+    }
+}
+
+async function loadGroq() {
+    var r = await api('/api/admin/ai');
+    if (r && r.keys) {
+        gqSt = r;
+        renderGroq();
+    }
+}
+
+async function gqTest(i) {
+    var r = await api('/api/admin/ai/test', { i: i });
+    if (r && r.keys) {
+        gqSt = r;
+        renderGroq();
+    }
+}
+
+async function gqReset() {
+    var r = await api('/api/admin/ai/reset', {});
+    if (r && r.keys) {
+        gqSt = r;
+        renderGroq();
+        toast('تمت إعادة تفعيل كل المفاتيح');
+    }
+}
+
+function gqBar(left, max) {
+    var l = Number(left);
+    var m = Number(max);
+    if (!m || isNaN(l) || isNaN(m)) {
+        return '<div class="mgbar"><div class="mgfill" style="width:0"></div></div><div class="mgbl"><span>—</span></div>';
+    }
+    var pct = Math.max(0, Math.min(100, l / m * 100));
+    var cls = pct < 10 ? 'bad' : pct < 30 ? 'warn' : '';
+    return '<div class="mgbar ' + cls + '"><div class="mgfill" style="width:' + pct.toFixed(1) + '%"></div></div><div class="mgbl"><span>0</span><b dir="ltr">' + l + ' / ' + m + '</b><span dir="ltr">' + m + '</span></div>';
+}
+
+function renderGroq() {
+    var box = $('#gqb');
+    if (!box || !gqSt || !$('#gqp').classList.contains('open')) {
+        return;
+    }
+    if (!gqSt.keys.length) {
+        box.innerHTML = '<div class="mgc"><h3>Groq</h3><p>' + translate('لا يوجد أي مفتاح مضبوط على الخادم') + '</p></div>';
+        return;
+    }
+    var html = '<section class="mgc mgsum"><div class="mgrow"><div><h2>' + translate('مفاتيح الذكاء الاصطناعي') + '</h2><p>' + gqSt.keys.length + ' ' + translate('مفتاح، ينتقل الموقع للتالي تلقائيا عند تعطل أي مفتاح') + '</p></div><div class="mgpills"><span class="mgpill ok">' + gqSt.ready + ' ' + translate('جاهز') + '</span><span class="mgpill warn">' + gqSt.limited + ' ' + translate('محدود') + '</span><span class="mgpill bad">' + gqSt.bad + ' ' + translate('معطل') + '</span><button class="mgbtn" type="button" onclick="gqReset()">' + icon('refresh', 16) + '<span>' + translate('إعادة تفعيل الكل') + '</span></button></div></div></section>';
+    html += gqSt.keys.map(function (k) {
+        var c = gqCls(k.state);
+        var rl = k.rl || {};
+        var kv = [
+            ['الطلبات الناجحة', k.ok],
+            ['الطلبات الفاشلة', k.fail],
+            ['إجمالي الطلبات', k.req],
+            ['آخر استخدام', k.last ? mgAgo(k.last) : '—'],
+            ['آخر رمز استجابة', k.status || '—'],
+            ['إعادة المحاولة بعد', k.retryIn ? k.retryIn + ' ' + translate('ث') : '—']
+        ];
+        return '<section class="mgc mgdb ' + c + '"><div class="mgrow"><div class="mgt"><span class="mgdot"></span><div><h3>' + translate('مفتاح') + ' ' + (k.id + 1) + ' <em>' + translate(GQ_LBL[k.state] || 'معطل') + '</em>' + (k.active ? ' <em class="gqact">' + translate('المفتاح النشط') + '</em>' : '') + '</h3><p dir="ltr" style="text-align:start">' + escapeHtml(k.masked) + '</p></div></div><button class="mgbtn" type="button" onclick="gqTest(' + k.id + ')">' + icon('refresh', 16) + '<span>' + translate('اختبار المفتاح') + '</span></button></div>' +
+            '<div class="gqrl"><div><span>' + translate('الطلبات المتبقية') + '</span>' + gqBar(rl.reqLeft, rl.reqMax) + '</div><div><span>' + translate('الرموز المتبقية') + '</span>' + gqBar(rl.tokLeft, rl.tokMax) + '</div></div>' +
+            (k.err ? '<div class="mgerr">' + escapeHtml(k.err) + '</div>' : '') +
+            '<div class="mgkv">' + kv.map(function (x) {
+                return '<div><span>' + translate(x[0]) + '</span><b dir="ltr">' + x[1] + '</b></div>';
+            }).join('') + '</div></section>';
+    }).join('');
+    html += '<p class="mgnote">' + translate('أضف مفاتيح جديدة بمتغيرات GROQ_API_KEY_2 و GROQ_API_KEY_3 وهكذا بدون حد.') + '</p>';
     box.innerHTML = html;
 }
 
@@ -4585,5 +4734,7 @@ renderLib();
 $('#lapm').innerHTML = lapHtml();
 $('#mgleaf').src = MGLEAF;
 $('#mgleaf2').src = MGLEAF;
+$('#gqlogo').src = '/ai-logo';
+$('#gqlogo2').src = '/ai-logo';
 loadCap();
 boot();

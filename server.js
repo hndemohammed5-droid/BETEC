@@ -612,7 +612,110 @@ function applyCrit(r) {
     return false;
 }
 
-const groqKey = () => (process.env.GROQ_API_KEY || GROQ_API_KEY).trim();
+const GROQ_KEYS = (() => {
+    const found = [];
+    Object.keys(process.env).forEach(k => {
+        const m = k.match(/^GROQ_API_KEY(?:_(\d+))?$/);
+        const v = (process.env[k] || '').trim();
+        if (m && v) {
+            found.push({ n: m[1] ? +m[1] : 1, v });
+        }
+    });
+    found.sort((a, b) => a.n - b.n);
+    let list = found.map(x => x.v);
+    if (!list.length && GROQ_API_KEY) {
+        list = [GROQ_API_KEY];
+    }
+    return [...new Set(list)].map((key, i) => ({ i, key, state: 'ready', until: 0, req: 0, ok: 0, fail: 0, last: 0, status: 0, err: '', rl: {} }));
+})();
+let groqCur = 0;
+const groqKey = () => (GROQ_KEYS[0] || { key: '' }).key;
+const rlHead = h => ({
+    reqLeft: h.get('x-ratelimit-remaining-requests'), reqMax: h.get('x-ratelimit-limit-requests'), tokLeft: h.get('x-ratelimit-remaining-tokens'), tokMax: h.get('x-ratelimit-limit-tokens'), reset: h.get('x-ratelimit-reset-requests') || h.get('x-ratelimit-reset-tokens') || ''
+});
+function groqPick(skip) {
+    const now = Date.now();
+    const n = GROQ_KEYS.length;
+    for (let d = 0; d < n; d++) {
+        const k = GROQ_KEYS[(groqCur + d) % n];
+        if (!skip.has(k.i) && k.until <= now) {
+            return k;
+        }
+    }
+    const rest = GROQ_KEYS.filter(k => !skip.has(k.i)).sort((a, b) => a.until - b.until);
+    return rest[0] || null;
+}
+async function groqCall(makeReq) {
+    const tried = new Set();
+    let lastRes = null;
+    while (tried.size < GROQ_KEYS.length) {
+        const k = groqPick(tried);
+        if (!k) {
+            break;
+        }
+        tried.add(k.i);
+        k.req++;
+        k.last = Date.now();
+        let r;
+        try {
+            r = await makeReq(k.key);
+        }
+        catch (e) {
+            k.fail++;
+            k.state = 'down';
+            k.until = Date.now() + 15000;
+            k.err = String(e.message || e).slice(0, 120);
+            continue;
+        }
+        k.status = r.status;
+        k.rl = rlHead(r.headers);
+        if (r.ok) {
+            k.ok++;
+            k.state = 'ready';
+            k.until = 0;
+            k.err = '';
+            groqCur = k.i;
+            return { r, keyIdx: k.i };
+        }
+        lastRes = r;
+        if (r.status === 401 || r.status === 403) {
+            k.fail++;
+            k.state = 'invalid';
+            k.until = Date.now() + 3600000;
+            k.err = 'مفتاح غير صالح أو محظور';
+            continue;
+        }
+        if (r.status === 429) {
+            k.fail++;
+            k.state = 'limited';
+            const ra = Number(r.headers.get('retry-after'));
+            k.until = Date.now() + (ra > 0 ? Math.min(ra, 3600) * 1000 : 60000);
+            k.err = 'تم تجاوز حد الاستخدام';
+            continue;
+        }
+        if (r.status >= 500) {
+            k.fail++;
+            k.state = 'down';
+            k.until = Date.now() + 20000;
+            k.err = 'خطأ من خوادم Groq (' + r.status + ')';
+            continue;
+        }
+        k.ok++;
+        k.state = 'ready';
+        k.until = 0;
+        groqCur = k.i;
+        return { r, keyIdx: k.i };
+    }
+    return { r: lastRes, keyIdx: -1 };
+}
+const groqStatus = () => {
+    const now = Date.now();
+    const keys = GROQ_KEYS.map(k => ({
+        id: k.i, masked: 'gsk_…' + k.key.slice(-4), state: k.state === 'ready' || k.until <= now && k.state === 'limited' ? 'ready' : k.state, retryIn: Math.max(0, Math.ceil((k.until - now) / 1000)), active: k.i === groqCur,
+        req: k.req, ok: k.ok, fail: k.fail, last: k.last, status: k.status, err: k.err, rl: k.rl
+    }));
+    return { keys, ready: keys.filter(k => k.state === 'ready').length, limited: keys.filter(k => k.state === 'limited').length, bad: keys.filter(k => k.state === 'invalid' || k.state === 'down').length, active: groqCur };
+};
 const GROQ_MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'];
 const GROQ_BASE = (process.env.GROQ_BASE || 'https://api.groq.com').replace(/\/$/, '');
 const VISION_MODEL = process.env.GROQ_VISION_MODEL || 'qwen/qwen3.8-27b';
@@ -629,11 +732,12 @@ async function groqChat(key, model, messages, opts) {
         if (effort && attempt === 0) {
             body.reasoning_effort = effort;
         }
-        const r = await fetch(GROQ_BASE + '/openai/v1/chat/completions', {
-            method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+        const { r: rr } = await groqCall(kk => fetch(GROQ_BASE + '/openai/v1/chat/completions', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + kk },
             body: JSON.stringify(body), signal: AbortSignal.timeout(40000)
-        });
-        const j = await r.json().catch(() => ({}));
+        }));
+        const r = rr || { ok: false, status: 503 };
+        const j = rr ? await rr.json().catch(() => ({})) : {};
         if (r.status === 400 && attempt === 0 && effort) {
             continue;
         }
@@ -645,7 +749,7 @@ const AI_SYSTEM = 'أنت مساعد ذكاء اصطناعي يعمل بواسط
 const aiHits = new Map();
 async function askGroq(history, images) {
     const key = groqKey();
-    if (!key) {
+    if (!GROQ_KEYS.length) {
         return { error: 'المساعد غير مفعل لم يتم ضبط مفتاح Groq في الخادم' };
     }
     let models = GROQ_MODELS;
@@ -681,7 +785,7 @@ async function askGroq(history, images) {
 }
 async function fixSpelling(text) {
     const key = groqKey();
-    if (!key || !text) {
+    if (!GROQ_KEYS.length || !text) {
         return text;
     }
     try {
@@ -698,7 +802,7 @@ async function fixSpelling(text) {
 }
 async function groqTranscribe(buf, mime, ext, lang) {
     const key = groqKey();
-    if (!key) {
+    if (!GROQ_KEYS.length) {
         return { error: 'المساعد غير مفعل لم يتم ضبط مفتاح Groq في الخادم' };
     }
     const fd = new FormData();
@@ -710,8 +814,9 @@ async function groqTranscribe(buf, mime, ext, lang) {
         fd.append('language', lang);
     }
     try {
-        const r = await fetch(GROQ_BASE + '/openai/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: 'Bearer ' + key }, body: fd, signal: AbortSignal.timeout(60000) });
-        const j = await r.json().catch(() => ({}));
+        const { r: rr } = await groqCall(kk => fetch(GROQ_BASE + '/openai/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: 'Bearer ' + kk }, body: fd, signal: AbortSignal.timeout(60000) }));
+        const r = rr || { ok: false, status: 503 };
+        const j = rr ? await rr.json().catch(() => ({})) : {};
         if (r.ok && typeof j.text === 'string') {
             return { text: j.text.trim() };
         }
@@ -732,18 +837,19 @@ async function groqTranscribe(buf, mime, ext, lang) {
 }
 async function groqSpeak(text) {
     const key = groqKey();
-    if (!key) {
+    if (!GROQ_KEYS.length) {
         return { error: 'المساعد غير مفعل لم يتم ضبط مفتاح Groq في الخادم' };
     }
     try {
-        const r = await fetch(GROQ_BASE + '/openai/v1/audio/speech', {
-            method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+        const { r: rr } = await groqCall(kk => fetch(GROQ_BASE + '/openai/v1/audio/speech', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + kk },
             body: JSON.stringify({ model: TTS_MODEL, input: text, voice: TTS_VOICE, response_format: 'wav' }), signal: AbortSignal.timeout(40000)
-        });
+        }));
+        const r = rr || { ok: false, status: 503 };
         if (r.ok) {
             return { audio: Buffer.from(await r.arrayBuffer()) };
         }
-        const j = await r.json().catch(() => ({}));
+        const j = rr ? await rr.json().catch(() => ({})) : {};
         if (r.status === 401 || r.status === 403) {
             return { error: 'مفتاح Groq غير صالح' };
         }
@@ -775,8 +881,31 @@ const sweepFiles = () => {
         saveSoon();
     }
 };
-setTimeout(sweepFiles, 20000);
-setInterval(sweepFiles, 3600000);
+const CHAT_KEEP_DAYS = Number(process.env.CHAT_KEEP_DAYS) || 14;
+const sweepChat = () => {
+    const cut = Date.now() - CHAT_KEEP_DAYS * 86400000;
+    const n = db.chat.length;
+    const old = db.chat.filter(m => m.at < cut);
+    if (old.length) {
+        old.forEach(m => (m.files || []).forEach(f => {
+            if (db.files[f]) {
+                fs.unlink(path.join(UPLOAD_DIR, f), () => { });
+                delete db.files[f];
+            }
+        }));
+        db.chat = db.chat.filter(m => m.at >= cut);
+        db.log = db.log.filter(e => !(e.type === 'chat' && e.at < cut));
+        saveSoon();
+    }
+};
+setTimeout(() => {
+    sweepFiles();
+    sweepChat();
+}, 20000);
+setInterval(() => {
+    sweepFiles();
+    sweepChat();
+}, 3600000);
 function dropFile(f) {
     if (db.files[f] && !db.posts.some(x => x.files.includes(f)) && !db.chat.some(m => (m.files || []).includes(f))) {
         fs.unlink(path.join(UPLOAD_DIR, f), () => { });
@@ -1501,6 +1630,56 @@ async function handleRequest(req, res) {
             const qs = (url.searchParams.get('q') || '').trim().toLowerCase();
             const lim = Math.min(1000, +url.searchParams.get('limit') || 200);
             return sendJson(res, db.log.filter(e => (!type.length || type.includes(e.type)) && (!qs || (e.name + ' ' + e.text).toLowerCase().includes(qs))).slice(-lim).reverse());
+        }
+        if (pathname === '/api/admin/ai' && req.method === 'GET') {
+            return sendJson(res, groqStatus());
+        }
+        if (pathname === '/api/admin/ai/test' && isPost) {
+            const data = await readJson(req, 500);
+            const k = GROQ_KEYS[+data.i];
+            if (!k) {
+                return sendJson(res, { error: 'مفتاح غير موجود' }, 404);
+            }
+            try {
+                const r = await fetch(GROQ_BASE + '/openai/v1/models', { headers: { Authorization: 'Bearer ' + k.key }, signal: AbortSignal.timeout(10000) });
+                k.status = r.status;
+                k.last = Date.now();
+                k.rl = rlHead(r.headers);
+                if (r.ok) {
+                    k.state = 'ready';
+                    k.until = 0;
+                    k.err = '';
+                }
+                else if (r.status === 401 || r.status === 403) {
+                    k.state = 'invalid';
+                    k.until = Date.now() + 3600000;
+                    k.err = 'مفتاح غير صالح أو محظور';
+                }
+                else if (r.status === 429) {
+                    k.state = 'limited';
+                    k.until = Date.now() + 60000;
+                    k.err = 'تم تجاوز حد الاستخدام';
+                }
+                else {
+                    k.state = 'down';
+                    k.until = Date.now() + 20000;
+                    k.err = 'استجابة غير متوقعة (' + r.status + ')';
+                }
+            }
+            catch (e) {
+                k.state = 'down';
+                k.until = Date.now() + 15000;
+                k.err = String(e.message || e).slice(0, 120);
+            }
+            return sendJson(res, groqStatus());
+        }
+        if (pathname === '/api/admin/ai/reset' && isPost) {
+            GROQ_KEYS.forEach(k => {
+                k.state = 'ready';
+                k.until = 0;
+                k.err = '';
+            });
+            return sendJson(res, groqStatus());
         }
         if (pathname === '/api/admin/db' && req.method === 'GET') {
             return sendJson(res, store.status());
