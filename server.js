@@ -998,7 +998,7 @@ async function handleRequest(req, res) {
     if (pathname === '/api/upload' && req.method === 'PUT') {
         const forChat = url.searchParams.get('chat') === '1';
         const limit = forChat ? CHAT_MAX : MAXUP;
-        const tooBig = forChat ? 'الملف كبير جدا (الحد 100MB)' : 'الملف كبير جدا (الحد 10GB)';
+        const tooBig = 'الملف كبير جدا (الحد ' + (forChat ? '100' : '300') + 'MB)';
         if (forChat && guard('chat')) {
             req.resume();
             return;
