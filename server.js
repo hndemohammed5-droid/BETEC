@@ -12,7 +12,7 @@ const CHAT_MAX = 100 * 1024 * 1024;
 const CHAT_EXT = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'mp4', 'webm', 'mov', 'mp3', 'wav', 'ogg', 'm4a', 'weba', 'pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'txt', 'zip'];
 const store = require('./store');
 const CAPTCHA = {
-    provider: (process.env.CAPTCHA_PROVIDER || 'recaptcha').toLowerCase(),
+    provider: (process.env.CAPTCHA_PROVIDER || 'none').toLowerCase(),
     turnstile: { site: process.env.TURNSTILE_SITE || '1x00000000000000000000AA', secret: process.env.TURNSTILE_SECRET || '1x0000000000000000000000000000000AA' },
     recaptcha: { site: process.env.RECAPTCHA_SITE || '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI', secret: process.env.RECAPTCHA_SECRET || '6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe' }
 };
