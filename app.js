@@ -74,6 +74,7 @@ var ICONS = {
     reply: "<polyline points=\"9 17 4 12 9 7\"/><path d=\"M20 18v-2a4 4 0 0 0-4-4H4\"/>",
     menu3: "<line x1=\"4\" x2=\"20\" y1=\"12\" y2=\"12\"/><line x1=\"4\" x2=\"20\" y1=\"6\" y2=\"6\"/><line x1=\"4\" x2=\"20\" y1=\"18\" y2=\"18\"/>",
     pause: "<rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/>",
+    folder: "<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/>",
     rtl: "<path d=\"M4 12h12\"/><path d=\"m11 7 5 5-5 5\"/><path d=\"M20 4v16\"/>"
 };
 function icon(n, s) {
@@ -297,14 +298,14 @@ function fileCard(x) {
     return m + '<div class="file">' + fileBadge(n) + '<div class="fi"><b>' + escapeHtml(n) + '</b><small>' + escapeHtml(e.toUpperCase()) + ' · ' + formatSize(x.size) + '</small></div><a class="btn g" href="' + u + '?dl=1" download>' + icon('download') + '<span>تنزيل</span></a></div>';
 }
 
-function chatMedia(x) {
+function chatMedia(x, idx) {
     var e = x.name.split('.').pop().toLowerCase();
     var u = '/file/' + x.id;
     if (IMG.indexOf(e) > -1) {
         return '<a href="' + u + '" target="_blank" rel="noopener"><img class="cimg" loading="lazy" src="' + u + '" alt=""></a>';
     }
     if (VID.indexOf(e) > -1) {
-        return '<video class="cvid" controls playsinline preload="metadata" src="' + u + '"></video>';
+        return '<video class="cvid" controls playsinline preload="' + ((idx || 0) < 2 ? 'metadata' : 'none') + '" src="' + u + '"></video>';
     }
     if (AUD.indexOf(e) > -1) {
         return '<audio class="caud" controls src="' + u + '"></audio>';
@@ -316,18 +317,6 @@ function docCard(x) {
     var e = x.name.split('.').pop().toLowerCase();
     var u = '/file/' + x.id;
     return '<div class="docc" data-id="' + x.id + '" data-ext="' + e + '"><div class="dprev">' + fileBadge(x.name, 64) + '</div><div class="dmeta">' + fileBadge(x.name, 38) + '<div class="dtx"><b>' + escapeHtml(x.name) + '</b><small><span class="dpg"></span>' + escapeHtml(e.toUpperCase()) + ' · ' + formatSize(x.size) + '</small></div></div><div class="dact"><a href="' + u + '" target="_blank" rel="noopener">عرض</a><a href="' + u + '?dl=1" download>حفظ باسم</a></div></div>';
-}
-
-function loadThumbs(root) {
-    (root || document).querySelectorAll('.docc:not([data-t])').forEach(function (c) {
-        c.dataset.t = '1';
-        if (c.dataset.ext === 'pdf') {
-            pdfThumb(c);
-        }
-        else if (c.dataset.ext === 'txt') {
-            txtThumb(c);
-        }
-    });
 }
 
 function vnBars(seed) {
@@ -742,6 +731,9 @@ function go(v) {
     if (v === 'v7') {
         loadLib();
     }
+    if (v === 'v2') {
+        fileRules();
+    }
 
     if (v === 'v4' && me.role === 'admin') {
         refreshAdminTiles();
@@ -826,7 +818,7 @@ segTabs('rtabs', roomTab);
 var postFiles = [];
 $('#pfiles').onchange = function () {
     Array.prototype.forEach.call(this.files, function (f) {
-        if (postFiles.length < 20) {
+        if (postFiles.length < 200) {
             postFiles.push(f);
         }
     });
@@ -837,7 +829,7 @@ function renderPostTray() {
     var t = $('#ptray');
     t.classList.toggle('hide', !postFiles.length);
     t.innerHTML = postFiles.map(function (f, i) {
-        var pic = /^image\//.test(f.type) ? '<img class="tp" src="' + URL.createObjectURL(f) + '" alt="">' : fileBadge(f.name);
+        var pic = /^image\//.test(f.type) && i < 12 ? '<img class="tp" src="' + URL.createObjectURL(f) + '" alt="">' : fileBadge(f.name);
         return '<div class="tchip">' + pic + '<span>' + escapeHtml(f.name) + '</span><small>' + formatSize(f.size) + '</small><button class="ib" type="button" title="حذف الملف" onclick="unstagePost(' + i + ')">' + icon('x', 14) + '</button></div>';
     }).join('');
 }
@@ -1062,7 +1054,7 @@ function needPdf() {
 }
 
 function pdfThumb(c) {
-    needPdf().then(function (lib) {
+    return needPdf().then(function (lib) {
         return lib.getDocument('/file/' + c.dataset.id).promise;
     }).then(function (pdf) {
         c.querySelector('.dpg').textContent = pdf.numPages + ' ' + (pdf.numPages === 1 ? 'صفحة' : 'صفحات') + ' · ';
@@ -1083,7 +1075,7 @@ function pdfThumb(c) {
 }
 
 function txtThumb(c) {
-    fetch('/file/' + c.dataset.id, {
+    return fetch('/file/' + c.dataset.id, {
         headers: { Range: 'bytes=0-599' }
     }).then(function (r) {
         return r.text();
@@ -1375,7 +1367,7 @@ function msgEl(m) {
     }
     acts += '</span>';
     var q = m.reply ? '<div class="rq" onclick="jumpMsg(\'' + m.reply.id + '\')">' + icon('reply', 12) + '<b>' + escapeHtml(m.reply.by) + '</b><span>' + escapeHtml(m.reply.text || '') + '</span></div>' : '';
-    d.innerHTML = '<div class="dca">' + avatarHtml(m.byId, 40) + '</div><div class="dcb">' + q + '<div class="mh"><b class="nmc">' + escapeHtml(m.by) + '</b><span class="tag">' + ROLE_NAMES[m.role] + '</span><small class="tm">' + new Date(m.at).toLocaleTimeString(LANG === 'en' ? 'en-GB' : 'ar-JO', { hour: '2-digit', minute: '2-digit' }) + (m.edited ? ' · معدلة' : '') + '</small>' + acts + '</div>' + (m.files || []).map(chatMedia).join('') + (m.text ? '<div class="mt" data-raw="' + escapeHtml(m.text) + '">' + mentionize(linkify(m.text)) + '</div>' : '') + '</div>';
+    d.innerHTML = '<div class="dca">' + avatarHtml(m.byId, 40) + '</div><div class="dcb">' + q + '<div class="mh"><b class="nmc">' + escapeHtml(m.by) + '</b><span class="tag">' + ROLE_NAMES[m.role] + '</span><small class="tm">' + new Date(m.at).toLocaleTimeString(LANG === 'en' ? 'en-GB' : 'ar-JO', { hour: '2-digit', minute: '2-digit' }) + (m.edited ? ' · معدلة' : '') + '</small>' + acts + '</div>' + filesHtml(m.files) + (m.text ? '<div class="mt" data-raw="' + escapeHtml(m.text) + '">' + mentionize(linkify(m.text)) + '</div>' : '') + '</div>';
     return d;
 }
 
@@ -1448,20 +1440,312 @@ async function loadChat() {
 }
 
 var chatFiles = [];
+var STUDENT_FILE = 25 * 1024 * 1024;
+function fileRules() {
+    if (me && me.role !== 'student') {
+        $('#cfiles').removeAttribute('accept');
+    }
+}
+
 function stageFiles(list) {
+    var student = me.role === 'student';
+    var cap = student ? 2 : 200;
     Array.prototype.forEach.call(list, function (f) {
-        if (chatFiles.length < 6) {
-            chatFiles.push(f);
+        if (chatFiles.length >= cap) {
+            $('#cerr').textContent = translate(student ? 'الطالب يرسل ملفين كحد أقصى بالرسالة' : 'الحد الأقصى 200 ملف بالرسالة');
+            return;
         }
+        if (student && f.size > STUDENT_FILE) {
+            $('#cerr').textContent = translate('الملف أكبر من 25MB') + ': ' + f.name;
+            return;
+        }
+        chatFiles.push(f);
     });
     renderTray();
+}
+
+var CRC_T = null;
+function crcTable() {
+    if (CRC_T) {
+        return CRC_T;
+    }
+    CRC_T = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var k = 0; k < 8; k++) {
+            c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+        }
+        CRC_T[n] = c >>> 0;
+    }
+    return CRC_T;
+}
+
+async function crcFile(f, prog) {
+    var t = crcTable();
+    var crc = 0xFFFFFFFF;
+    var CH = 4 * 1024 * 1024;
+    for (var off = 0; off < f.size; off += CH) {
+        var buf = new Uint8Array(await f.slice(off, off + CH).arrayBuffer());
+        for (var i = 0; i < buf.length; i++) {
+            crc = t[(crc ^ buf[i]) & 255] ^ (crc >>> 8);
+        }
+        if (prog) {
+            prog(off + buf.length);
+        }
+    }
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+
+async function zipFolder(entries, rootName, prog) {
+    var enc = new TextEncoder();
+    var parts = [];
+    var central = [];
+    var offset = 0;
+    var total = entries.reduce(function (a, e) {
+        return a + e.file.size;
+    }, 0);
+    if (entries.length > 65000 || total > 4200000000) {
+        throw new Error('المجلد كبير جدا للضغط');
+    }
+    var done = 0;
+    for (var k = 0; k < entries.length; k++) {
+        var e = entries[k];
+        var name = enc.encode(e.path);
+        var base = done;
+        var crc = await crcFile(e.file, function (n) {
+            if (prog) {
+                prog((base + n) / (total || 1));
+            }
+        });
+        done += e.file.size;
+        var d = new Date(e.file.lastModified || Date.now());
+        var dt = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xFFFF;
+        var dd = (((Math.max(1980, d.getFullYear()) - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
+        var lh = new DataView(new ArrayBuffer(30));
+        lh.setUint32(0, 0x04034b50, true);
+        lh.setUint16(4, 20, true);
+        lh.setUint16(6, 0x0800, true);
+        lh.setUint16(10, dt, true);
+        lh.setUint16(12, dd, true);
+        lh.setUint32(14, crc, true);
+        lh.setUint32(18, e.file.size, true);
+        lh.setUint32(22, e.file.size, true);
+        lh.setUint16(26, name.length, true);
+        parts.push(lh.buffer, name, e.file);
+        var ch = new DataView(new ArrayBuffer(46));
+        ch.setUint32(0, 0x02014b50, true);
+        ch.setUint16(4, 20, true);
+        ch.setUint16(6, 20, true);
+        ch.setUint16(8, 0x0800, true);
+        ch.setUint16(12, dt, true);
+        ch.setUint16(14, dd, true);
+        ch.setUint32(16, crc, true);
+        ch.setUint32(20, e.file.size, true);
+        ch.setUint32(24, e.file.size, true);
+        ch.setUint16(28, name.length, true);
+        ch.setUint32(42, offset, true);
+        central.push(ch.buffer, name);
+        offset += 30 + name.length + e.file.size;
+    }
+    var cdSize = 0;
+    central.forEach(function (c) {
+        cdSize += c.byteLength !== undefined ? c.byteLength : c.length;
+    });
+    var end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, entries.length, true);
+    end.setUint16(10, entries.length, true);
+    end.setUint32(12, cdSize, true);
+    end.setUint32(16, offset, true);
+    return new File(parts.concat(central, [end.buffer]), rootName + '.zip', { type: 'application/zip' });
+}
+
+function entryFiles(entry, base) {
+    return new Promise(function (res) {
+        if (entry.isFile) {
+            entry.file(function (f) {
+                res([{ file: f, path: base + entry.name }]);
+            }, function () {
+                res([]);
+            });
+            return;
+        }
+        var out = [];
+        var rd = entry.createReader();
+        (function read() {
+            rd.readEntries(async function (list) {
+                if (!list.length) {
+                    res(out);
+                    return;
+                }
+                for (var i = 0; i < list.length; i++) {
+                    out = out.concat(await entryFiles(list[i], base + entry.name + '/'));
+                }
+                read();
+            }, function () {
+                res(out);
+            });
+        })();
+    });
+}
+
+var JUNK = /(^|\/)(\.DS_Store|Thumbs\.db|__MACOSX)(\/|$)/;
+async function stageFolder(entries, root, target) {
+    var errEl = target === 'post' ? $('#perr') : $('#cerr');
+    entries = entries.filter(function (e) {
+        return !JUNK.test(e.path);
+    });
+    if (!entries.length) {
+        errEl.textContent = translate('المجلد فاضي');
+        return;
+    }
+    try {
+        var zip = await zipFolder(entries, root, function (p) {
+            errEl.textContent = translate('جار تجهيز المجلد') + ' ' + root + ' · ' + Math.round(p * 100) + '%';
+        });
+        errEl.textContent = '';
+        if (target === 'post') {
+            postFiles.push(zip);
+            renderPostTray();
+        }
+        else {
+            stageFiles([zip]);
+        }
+    }
+    catch (e) {
+        errEl.textContent = translate(String(e.message || e));
+    }
+}
+
+function pickedFolder(files, target) {
+    var list = Array.prototype.slice.call(files);
+    if (!list.length) {
+        return;
+    }
+    var root = (list[0].webkitRelativePath || '').split('/')[0] || 'folder';
+    stageFolder(list.map(function (f) {
+        return { file: f, path: f.webkitRelativePath || f.name };
+    }), root, target);
+}
+
+async function dropAll(dt, target) {
+    var items = dt.items ? Array.prototype.slice.call(dt.items) : [];
+    var entries = items.map(function (it) {
+        return it.webkitGetAsEntry ? it.webkitGetAsEntry() : null;
+    });
+    if (!entries.length || entries.some(function (x) {
+        return !x;
+    })) {
+        if (target === 'post') {
+            Array.prototype.forEach.call(dt.files, function (f) {
+                postFiles.push(f);
+            });
+            renderPostTray();
+        }
+        else {
+            stageFiles(dt.files);
+        }
+        return;
+    }
+    var loose = [];
+    for (var i = 0; i < entries.length; i++) {
+        var en = entries[i];
+        if (en.isDirectory) {
+            await stageFolder(await entryFiles(en, ''), en.name, target);
+        }
+        else {
+            loose.push(await new Promise(function (res) {
+                en.file(res, function () {
+                    res(null);
+                });
+            }));
+        }
+    }
+    loose = loose.filter(Boolean);
+    if (loose.length) {
+        if (target === 'post') {
+            loose.forEach(function (f) {
+                postFiles.push(f);
+            });
+            renderPostTray();
+        }
+        else {
+            stageFiles(loose);
+        }
+    }
+}
+
+function filesHtml(files) {
+    files = files || [];
+    if (files.length <= 4) {
+        return files.map(function (x, i) {
+            return chatMedia(x, i);
+        }).join('');
+    }
+    return files.slice(0, 4).map(function (x, i) {
+        return chatMedia(x, i);
+    }).join('') + '<div class="fmore"><button type="button" class="btn g" onclick="fmoreOpen(this)"><span>' + translate('عرض') + ' ' + (files.length - 4) + ' ' + translate('ملفات إضافية') + '</span></button><div class="fmx hide">' + files.slice(4).map(function (x) {
+        return chatMedia(x, 9);
+    }).join('') + '</div></div>';
+}
+
+function fmoreOpen(b) {
+    var w = b.parentNode;
+    w.querySelector('.fmx').classList.remove('hide');
+    b.remove();
+    loadThumbs(w);
+}
+
+var thQ = [];
+var thBusy = 0;
+var thObs = null;
+function thPump() {
+    while (thBusy < 2 && thQ.length) {
+        var c = thQ.shift();
+        thBusy++;
+        c.dataset.t = '1';
+        var fin = (function () {
+            var once = false;
+            return function () {
+                if (!once) {
+                    once = true;
+                    thBusy--;
+                    thPump();
+                }
+            };
+        })();
+        setTimeout(fin, 8000);
+        Promise.resolve(c.dataset.ext === 'pdf' ? pdfThumb(c) : txtThumb(c)).then(fin, fin);
+    }
+}
+
+function loadThumbs(root) {
+    (root || document).querySelectorAll('.docc:not([data-t])').forEach(function (c) {
+        if (c.dataset.ext !== 'pdf' && c.dataset.ext !== 'txt') {
+            c.dataset.t = '1';
+            return;
+        }
+        c.dataset.t = '0';
+        if (!thObs) {
+            thObs = new IntersectionObserver(function (es) {
+                es.forEach(function (e) {
+                    if (e.isIntersecting) {
+                        thObs.unobserve(e.target);
+                        thQ.push(e.target);
+                        thPump();
+                    }
+                });
+            }, { rootMargin: '250px' });
+        }
+        thObs.observe(c);
+    });
 }
 
 function renderTray() {
     var t = $('#ctray');
     t.classList.toggle('hide', !chatFiles.length);
     t.innerHTML = chatFiles.map(function (f, i) {
-        var pic = /^image\//.test(f.type) ? '<img class="tp" src="' + URL.createObjectURL(f) + '" alt="">' : fileBadge(f.name);
+        var pic = /^image\//.test(f.type) && i < 12 ? '<img class="tp" src="' + URL.createObjectURL(f) + '" alt="">' : fileBadge(f.name);
         return '<div class="tchip">' + pic + '<span>' + escapeHtml(f.name) + '</span><button class="ib" type="button" onclick="unstage(' + i + ')">' + icon('x', 14) + '</button></div>';
     }).join('');
 }
@@ -1652,10 +1936,18 @@ $('#cdrop').addEventListener('dragover', function (e) {
 });
 $('#cdrop').addEventListener('drop', function (e) {
     e.preventDefault();
-    if (e.dataTransfer && e.dataTransfer.files.length) {
-        stageFiles(e.dataTransfer.files);
+    if (e.dataTransfer && (e.dataTransfer.files.length || e.dataTransfer.items.length)) {
+        dropAll(e.dataTransfer, 'chat');
     }
 });
+$('#cfolder').onchange = function () {
+    pickedFolder(this.files, 'chat');
+    this.value = '';
+};
+$('#pfolder').onchange = function () {
+    pickedFolder(this.files, 'post');
+    this.value = '';
+};
 $('#ci').onkeydown = function (e) {
     if (e.key === 'Enter') {
         sendChat();
@@ -4105,7 +4397,15 @@ var ENGLISH = {
     "إعادة المحاولة بعد": "Retry in",
     "أضف مفاتيح جديدة بمتغيرات GROQ_API_KEY_2 و GROQ_API_KEY_3 وهكذا بدون حد.": "Add new keys with GROQ_API_KEY_2, GROQ_API_KEY_3 and so on without a limit.",
     "تمت إعادة تفعيل كل المفاتيح": "All keys were re-enabled",
-    "فتح صفحة Groq": "Open the Groq page"
+    "فتح صفحة Groq": "Open the Groq page",
+    "الطالب يرسل ملفين كحد أقصى بالرسالة": "Students can send at most 2 files per message",
+    "الحد الأقصى 200 ملف بالرسالة": "Maximum 200 files per message",
+    "المجلد فاضي": "The folder is empty",
+    "جار تجهيز المجلد": "Preparing the folder",
+    "المجلد كبير جدا للضغط": "The folder is too large to compress",
+    "عرض": "View",
+    "ملفات إضافية": "more files",
+    "إرفاق مجلد": "Attach a folder"
 };
 function translate(t) {
     if (LANG !== 'en') {

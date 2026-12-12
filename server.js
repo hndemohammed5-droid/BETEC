@@ -8,6 +8,9 @@ const net = require('net');
 const GROQ_API_KEY = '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';
 const PORT = +process.env.PORT || 3000;
 const MAXUP = 300 * 1024 * 1024;
+const STUDENT_FILE_MB = Number(process.env.STUDENT_FILE_MB) || 25;
+const STUDENT_FILE_MAX = STUDENT_FILE_MB * 1024 * 1024;
+const upBusy = new Map();
 const CHAT_MAX = 100 * 1024 * 1024;
 const CHAT_EXT = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'mp4', 'webm', 'mov', 'mp3', 'wav', 'ogg', 'm4a', 'weba', 'pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'txt', 'zip'];
 const store = require('./store');
@@ -863,9 +866,12 @@ async function groqSpeak(text) {
     }
 }
 
-const CHAT_FILE_DAYS = Number(process.env.CHAT_FILE_DAYS) || 7;
+const CHAT_FILE_DAYS = process.env.CHAT_FILE_DAYS !== undefined && process.env.CHAT_FILE_DAYS !== '' ? Number(process.env.CHAT_FILE_DAYS) : 7;
 const chatView = m => ({ ...m, files: (m.files || []).filter(f => db.files[f]).map(f => ({ id: f, name: db.files[f].name, size: db.files[f].size, exp: db.files[f].chat && db.files[f].at ? db.files[f].at + CHAT_FILE_DAYS * 86400000 : 0 })) });
 const sweepFiles = () => {
+    if (!(CHAT_FILE_DAYS > 0)) {
+        return;
+    }
     const cut = Date.now() - CHAT_FILE_DAYS * 86400000;
     let n = 0;
     Object.keys(db.files).forEach(id => {
@@ -881,31 +887,8 @@ const sweepFiles = () => {
         saveSoon();
     }
 };
-const CHAT_KEEP_DAYS = Number(process.env.CHAT_KEEP_DAYS) || 14;
-const sweepChat = () => {
-    const cut = Date.now() - CHAT_KEEP_DAYS * 86400000;
-    const n = db.chat.length;
-    const old = db.chat.filter(m => m.at < cut);
-    if (old.length) {
-        old.forEach(m => (m.files || []).forEach(f => {
-            if (db.files[f]) {
-                fs.unlink(path.join(UPLOAD_DIR, f), () => { });
-                delete db.files[f];
-            }
-        }));
-        db.chat = db.chat.filter(m => m.at >= cut);
-        db.log = db.log.filter(e => !(e.type === 'chat' && e.at < cut));
-        saveSoon();
-    }
-};
-setTimeout(() => {
-    sweepFiles();
-    sweepChat();
-}, 20000);
-setInterval(() => {
-    sweepFiles();
-    sweepChat();
-}, 3600000);
+setTimeout(sweepFiles, 20000);
+setInterval(sweepFiles, 3600000);
 function dropFile(f) {
     if (db.files[f] && !db.posts.some(x => x.files.includes(f)) && !db.chat.some(m => (m.files || []).includes(f))) {
         fs.unlink(path.join(UPLOAD_DIR, f), () => { });
@@ -1181,8 +1164,9 @@ async function handleRequest(req, res) {
     }
     if (pathname === '/api/upload' && req.method === 'PUT') {
         const forChat = url.searchParams.get('chat') === '1';
-        const limit = forChat ? CHAT_MAX : MAXUP;
-        const tooBig = 'الملف كبير جدا (الحد ' + (forChat ? '100' : '300') + 'MB)';
+        const staff = user.role !== 'student';
+        const limit = staff ? Infinity : STUDENT_FILE_MAX;
+        const tooBig = 'الملف كبير جدا (الحد للطلاب ' + STUDENT_FILE_MB + 'MB)';
         if (forChat && guard('chat')) {
             req.resume();
             return;
@@ -1191,17 +1175,31 @@ async function handleRequest(req, res) {
             req.resume();
             return sendJson(res, { error: 'غير مسموح' }, 403);
         }
-        if ((+req.headers['content-length'] || 0) > limit) {
+        const clen = +req.headers['content-length'] || 0;
+        if (clen > limit) {
             req.resume();
             return sendJson(res, { error: tooBig }, 413);
         }
+        const busy = upBusy.get(user.id) || 0;
+        if (busy >= (staff ? 6 : 2)) {
+            req.resume();
+            return sendJson(res, { error: 'انتظر انتهاء الرفع الحالي ثم حاول' }, 429);
+        }
+        try {
+            const sf = fs.statfsSync(UPLOAD_DIR);
+            if (sf.bavail * sf.bsize - clen < 300 * 1024 * 1024) {
+                req.resume();
+                return sendJson(res, { error: 'مساحة الخادم ممتلئة، احذف ملفات قديمة أو قلل الحجم' }, 507);
+            }
+        }
+        catch { }
         let name = 'file';
         try {
             name = decodeURIComponent(req.headers['x-name'] || 'file');
         }
         catch { }
         name = name.replace(/[\x00-\x1f\\\/]/g, '').slice(0, 150) || 'file';
-        if (forChat && !CHAT_EXT.includes(name.split('.').pop().toLowerCase())) {
+        if (forChat && !staff && !CHAT_EXT.includes(name.split('.').pop().toLowerCase())) {
             req.resume();
             return sendJson(res, { error: 'نوع الملف غير مسموح' }, 400);
         }
@@ -1210,6 +1208,14 @@ async function handleRequest(req, res) {
         const ws = fs.createWriteStream(fp);
         let n = 0;
         let bad = false;
+        let freed = false;
+        const free = () => {
+            if (!freed) {
+                freed = true;
+                upBusy.set(user.id, Math.max(0, (upBusy.get(user.id) || 1) - 1));
+            }
+        };
+        upBusy.set(user.id, busy + 1);
         req.on('data', c => {
             n += c.length;
             if (n > limit && !bad) {
@@ -1217,11 +1223,27 @@ async function handleRequest(req, res) {
                 req.unpipe(ws);
                 ws.destroy();
                 fs.unlink(fp, () => { });
+                free();
                 sendJson(res, { error: tooBig }, 413);
             }
         });
+        req.on('error', () => {
+            bad = true;
+            ws.destroy();
+            fs.unlink(fp, () => { });
+            free();
+        });
+        req.on('close', () => {
+            if (!req.complete && !bad) {
+                bad = true;
+                ws.destroy();
+                fs.unlink(fp, () => { });
+            }
+            free();
+        });
         req.pipe(ws);
         ws.on('finish', () => {
+            free();
             if (bad) {
                 return;
             }
@@ -1230,7 +1252,14 @@ async function handleRequest(req, res) {
             logEv('upload', user, name + (forChat ? ' (شات)' : ''));
             sendJson(res, { id });
         });
-        ws.on('error', () => { });
+        ws.on('error', () => {
+            bad = true;
+            free();
+            fs.unlink(fp, () => { });
+            if (!res.writableEnded) {
+                sendJson(res, { error: 'فشل حفظ الملف على الخادم' }, 500);
+            }
+        });
         return;
     }
     if (pathname.startsWith('/file/')) {
@@ -1355,7 +1384,11 @@ async function handleRequest(req, res) {
     if (pathname === '/api/chat' && isPost) {
         const data = await readJson(req);
         const t = String(data.text || '').trim();
-        const ids = (Array.isArray(data.files) ? data.files : []).filter(f => db.files[f] && db.files[f].by === user.id).slice(0, 6);
+        const own = (Array.isArray(data.files) ? data.files : []).filter(f => db.files[f] && db.files[f].by === user.id);
+        if (user.role === 'student' && own.length > 2) {
+            return sendJson(res, { error: 'الطالب يرسل ملفين كحد أقصى بالرسالة' }, 400);
+        }
+        const ids = own.slice(0, user.role === 'student' ? 2 : 200);
         if (!t && !ids.length) {
             return sendJson(res, { ok: 1 });
         }

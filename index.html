@@ -3844,6 +3844,14 @@ main.mgwrap {
     border-radius: 7px;
 }
 
+.fmore {
+    margin: .3rem 0;
+}
+
+.fmx.hide {
+    display: none;
+}
+
 .lbg {
     margin: 1.1rem 0 .3rem;
     font-size: .95rem;
@@ -4189,7 +4197,7 @@ main.mgwrap {
 <div id="room" class="hide"><div class="ph"><div class="who" id="rn"></div><button class="btn g" onclick="backRooms()"><i data-i="back"></i><span>رجوع</span></button></div>
 <div class="seg" id="rtabs" style="margin-bottom:1rem"><button class="on" data-v="rw">الواجبات</button><button data-v="rpoll">التصويتات</button></div>
 <div id="rw"><div class="card hide" id="pform" style="margin-bottom:1rem"><h3>نشر واجب جديد</h3><input id="ptitle" placeholder="عنوان الواجب" maxlength="120"><textarea id="ptext" rows="4" placeholder="اكتب التعليمات هنا" maxlength="5000"></textarea>
-<div class="frow"><label class="btn g"><i data-i="clip"></i><span>إرفاق ملفات</span><input type="file" id="pfiles" multiple hidden></label><button class="btn" id="pbtn" onclick="publish()"><i data-i="send"></i><span>نشر</span></button></div><div class="ctray hide" id="ptray"></div><div class="err" id="perr"></div></div>
+<div class="frow"><label class="btn g"><i data-i="clip"></i><span>إرفاق ملفات</span><input type="file" id="pfiles" multiple hidden></label><label class="btn g"><i data-i="folder"></i><span>إرفاق مجلد</span><input type="file" id="pfolder" webkitdirectory multiple hidden></label><button class="btn" id="pbtn" onclick="publish()"><i data-i="send"></i><span>نشر</span></button></div><div class="ctray hide" id="ptray"></div><div class="err" id="perr"></div></div>
 <div id="pl"></div></div>
 <div id="rpoll" class="hide"><div class="card hide" id="qform" style="margin-bottom:1rem"><h3>إنشاء تصويت جديد</h3><p class="sub">اكتب عنوان التصويت وخياراته (اثنان أو أكثر) وحدد المدة</p>
 <label class="fl">عنوان التصويت</label><input id="qtitle" placeholder="مثال ما أنسب موعد للاختبار" maxlength="120">
@@ -4202,7 +4210,7 @@ main.mgwrap {
 <div class="slash hide" id="slash"></div>
 <div class="ctray hide" id="ctray"></div>
 <div class="typ hide" id="typ"></div><div class="rbar hide" id="rbar"></div>
-<div class="cin"><div class="mnt hide" id="mnt"></div><label class="ib attach" title="إرفاق صورة أو فيديو"><i data-i="clip"></i><input type="file" id="cfiles" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip" multiple hidden></label><button class="ib attach" id="cmic" type="button" title="رسالة صوتية" onclick="startRec()"><i data-i="mic"></i></button><div class="cinw"><input id="ci" placeholder="اكتب رسالة" maxlength="1000" autocomplete="off"><div class="mir" id="cmir" aria-hidden="true"></div></div><button class="btn" id="csend" onclick="sendChat()" title="إرسال"><i data-i="send"></i></button></div><div class="crec hide" id="crec"><button class="ib d" type="button" onclick="cancelRec()" title="إلغاء"><i data-i="trash"></i></button><span class="rt" id="rtime">0:00</span><span class="wave"></span><button class="btn" type="button" onclick="finishRec()" title="إرسال"><i data-i="send"></i></button></div><div class="err" id="cerr"></div></div></section>
+<div class="cin"><div class="mnt hide" id="mnt"></div><label class="ib attach" title="إرفاق صورة أو فيديو"><i data-i="clip"></i><input type="file" id="cfiles" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip" multiple hidden></label><label class="ib attach" title="إرفاق مجلد"><i data-i="folder"></i><input type="file" id="cfolder" webkitdirectory multiple hidden></label><button class="ib attach" id="cmic" type="button" title="رسالة صوتية" onclick="startRec()"><i data-i="mic"></i></button><div class="cinw"><input id="ci" placeholder="اكتب رسالة" maxlength="1000" autocomplete="off"><div class="mir" id="cmir" aria-hidden="true"></div></div><button class="btn" id="csend" onclick="sendChat()" title="إرسال"><i data-i="send"></i></button></div><div class="crec hide" id="crec"><button class="ib d" type="button" onclick="cancelRec()" title="إلغاء"><i data-i="trash"></i></button><span class="rt" id="rtime">0:00</span><span class="wave"></span><button class="btn" type="button" onclick="finishRec()" title="إرسال"><i data-i="send"></i></button></div><div class="err" id="cerr"></div></div></section>
 
 <section class="sec" id="v3"><div class="ph" style="justify-content:flex-end"><span class="tag" id="vc">0 متصل</span></div>
 <div class="card"><div id="scr" class="hide"></div><div class="vg" id="vp"></div>
